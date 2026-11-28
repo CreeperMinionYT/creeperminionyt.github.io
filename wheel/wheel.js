@@ -175,19 +175,36 @@
       img.alt=`${w.weapon} thumbnail`;img.loading='lazy';
       img.addEventListener('error',()=>{img.remove();});art.append(img);
     }
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) celebrate();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced) celebrate();
+    if(window.CMWeaponInfo){
+      if(openPopupTimer) clearTimeout(openPopupTimer);
+      openPopupTimer=setTimeout(()=>{
+        openPopupTimer=null;
+        window.CMWeaponInfo.open(w.id,{row:w});
+      },reduced?0:1100);
+    }
   }
   function celebrate() {
-    const box=$('confetti');box.replaceChildren();
-    const palette=['#b76aff','#f9d26f','#69e3e9','#ff899f','#9ee9a6'];
-    for(let i=0;i<28;i++){
-      const s=document.createElement('span');s.className='roulette-spark';
-      const a=Math.random()*Math.PI*2,d=130+Math.random()*210;
-      s.style.setProperty('--sx',`${Math.cos(a)*d}px`);s.style.setProperty('--sy',`${Math.sin(a)*d}px`);
-      s.style.setProperty('--spark',palette[i%palette.length]);s.style.animationDelay=`${Math.random()*.13}s`;
-      box.append(s);
+    const box=$('confetti'); box.replaceChildren();
+    const rect=frame.getBoundingClientRect();
+    const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+    const palette=['#bb73ff','#ffda6c','#75e1f3','#ff799a','#86e2ab','#fff'];
+    for(let i=0;i<130;i++){
+      const piece=document.createElement('span');
+      piece.className='roulette-spark';
+      const direction=Math.random()*Math.PI*2;
+      const reach=180+Math.random()*Math.max(innerWidth,innerHeight)*.7;
+      piece.style.left=cx+'px';piece.style.top=cy+'px';
+      piece.style.setProperty('--sx',Math.cos(direction)*reach+'px');
+      piece.style.setProperty('--sy',(Math.sin(direction)*reach+Math.random()*200)+'px');
+      piece.style.setProperty('--turn',(360+Math.random()*800)+'deg');
+      piece.style.setProperty('--spark',palette[i%palette.length]);
+      piece.style.setProperty('--duration',(1.15+Math.random()*.8)+'s');
+      piece.style.animationDelay=Math.random()*.13+'s';
+      box.append(piece);
     }
-    setTimeout(()=>box.replaceChildren(),1300);
+    setTimeout(()=>box.replaceChildren(),2400);
   }
   function setSpinning(value) {
     spinning=value;spin.disabled=value || !tickets.length;
@@ -200,6 +217,8 @@
   }
   function beginSpin() {
     if(spinning||!candidates.length)return;
+    if(openPopupTimer){clearTimeout(openPopupTimer);openPopupTimer=null;}
+    window.CMWeaponInfo?.close();
     // Draw a fresh random subset. Sampling tickets and then drawing a winner
     // uniformly yields exactly 1 / candidates.length odds for every weapon.
     const limit=wheelSize.value==='all'?candidates.length:Number(wheelSize.value);
