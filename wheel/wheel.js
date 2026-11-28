@@ -26,6 +26,7 @@
   let weapons = [], classes = [], selected = new Set(), candidates = [], tickets = [];
   let angle = 0, spinning = false, filterInputs = [], finishTimer = null;
   let hoverIndex = -1, needleFrame = 0, lastNeedleUpdate = 0;
+  let selectedWinner = null;
 
   function persist() {
     try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value})); } catch (_) { /* private mode */ }
@@ -311,8 +312,10 @@
       Math.floor(mod(theta + 90 - rotationDegrees(), 360) / (360 / tickets.length)));
     hoverIndex = i; if (tickets.length <= 75) drawWheel(); focusWeapon(tickets[i], 'SELECTED SLICE');
   });
-  function hideResult(){ $('result-placeholder').hidden=false; $('result-active').hidden=true; }
+  function hideResult(){ selectedWinner=null; $('result-placeholder').hidden=false; $('result-active').hidden=true; }
   function showResult(w) {
+    selectedWinner=w;
+    $('result-weapon-open').setAttribute('aria-label', 'Open details for '+w.weapon);
     $('result-placeholder').hidden=true; $('result-active').hidden=false;
     $('result-name').textContent=w.weapon;
     const meta=$('result-meta');meta.replaceChildren();
@@ -422,6 +425,11 @@
   unlockAll.addEventListener('change',()=>{rankInput.disabled=unlockAll.checked;updatePool();persist();});
   wheelSize.addEventListener('change',()=>{updatePool();persist();});
   spin.addEventListener('click',beginSpin);
+  $('result-weapon-open').addEventListener('click',()=>{
+    if (selectedWinner && !spinning) {
+      window.CMWeaponInfo?.open(selectedWinner.id,{row:selectedWinner});
+    }
+  });
 
   async function init() {
     try{
