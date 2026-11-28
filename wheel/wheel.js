@@ -276,12 +276,12 @@
   function clearHover() {
     if (hoverIndex < 0) return;
     hoverIndex = -1;
-    drawWheel();
+    if (tickets.length <= 75) drawWheel();
     if (!spinning) inspectPointer();
   }
   canvas.addEventListener('pointermove', event => {
     if (spinning || !tickets.length) return;
-    const rect = canvas.getBoundingClientRect();
+    const rect = frame.getBoundingClientRect();
     const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
     const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
     const distance = Math.hypot(x, y);
@@ -292,21 +292,21 @@
       Math.floor(mod(theta + 90 - rotationDegrees(), 360) / wedge));
     if (i === hoverIndex) return;
     hoverIndex = i;
-    drawWheel();
+    if (tickets.length <= 75) drawWheel(); // Inspector stays smooth on 100+ wedges.
     focusWeapon(tickets[i], 'HOVERED SLICE');
   });
   canvas.addEventListener('pointerleave', clearHover);
   canvas.addEventListener('pointerdown', event => {
     // Touchscreen users can inspect a slice without initiating a spin.
     if (spinning || !tickets.length) return;
-    const rect = canvas.getBoundingClientRect();
+    const rect = frame.getBoundingClientRect();
     const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
     const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
     if (Math.hypot(x, y) < .24 || Math.hypot(x, y) > .98) return;
     const theta = Math.atan2(y, x) * 180 / Math.PI;
     const i = Math.min(tickets.length - 1,
       Math.floor(mod(theta + 90 - rotationDegrees(), 360) / (360 / tickets.length)));
-    hoverIndex = i; drawWheel(); focusWeapon(tickets[i], 'SELECTED SLICE');
+    hoverIndex = i; if (tickets.length <= 75) drawWheel(); focusWeapon(tickets[i], 'SELECTED SLICE');
   });
   function hideResult(){ $('result-placeholder').hidden=false; $('result-active').hidden=true; }
   function showResult(w) {
