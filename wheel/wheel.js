@@ -19,9 +19,13 @@
   const unlockAll = $('unlock-all');
   const wheelSize = $('roulette-wheel-size');
   const fairness = $('roulette-fairness');
+  const wheelCountCaption = $('wheel-count-caption');
+  const focusName = $('roulette-focus-name');
+  const focusMeta = $('roulette-focus-meta');
   let openPopupTimer = null;
   let weapons = [], classes = [], selected = new Set(), candidates = [], tickets = [];
   let angle = 0, spinning = false, filterInputs = [], finishTimer = null;
+  let hoverIndex = -1, needleFrame = 0, lastNeedleUpdate = 0;
 
   function persist() {
     try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value})); } catch (_) { /* private mode */ }
@@ -94,71 +98,216 @@
       filterGroups.append(group);
     }
   }
+  const modulo = (a, b) => ((a % b) + b) % b;
+  function focusWeapon(w, label = '') {
+    focusName.textContent = w ? w.weapon : 'READY TO SPIN';
+    const rank = w ? (w.unlock === null ? 'Rank unknown' : 'Rank ' + w.unlock) : '';
+    focusMeta.textContent = w ? [w.class, rank, label].filter(Boolean).join('  ·  ')
+      : 'Hover a slice or spin the wheel';
+  }
+  function rotationDegrees() {
+    const transform = getComputedStyle(disc).transform;
+    if (!transform || transform === 'none') return 0;
+    try {
+      const m = new DOMMatrixReadOnly(transform);
+      return Math.atan2(m.b, m.a) * 180 / Math.PI;
+    } catch (_) { return angle; }
+  }
+  function indexUnderPointer(degrees) {
+    if (!tickets.length) return -1;
+    const index = Math.floor(mod(-degrees, 360) / (360 / tickets.length));
+    return Math.min(index, tickets.length - 1);
+  }
+  function inspectPointer() {
+    const i = indexUnderPointer(rotationDegrees());
+    focusWeapon(i < 0 ? null : tickets[i]);
+  }
+  function refreshNeedle(time) {
+    if (!spinning) { needleFrame = 0; return; }
+    if (time - lastNeedleUpdate >= 55) {
+      lastNeedleUpdate = time;
+      inspectPointer();
+    }
+    needleFrame = requestAnimationFrame(refreshNeedle);
+  }
   function updatePool() {
     if (spinning) return;
     const rank = getRank(), all = unlockAll.checked;
     const byRank = all ? weapons : rank === null ? []
       : weapons.filter(w => w.unlock !== null && w.unlock <= rank);
-    for (const item of filterInputs) {
-      item.number.textContent = byRank.filter(w => key(w) === item.entry.key).length;
-    }
+    const classCounts = new Map();
+    for (const w of byRank) classCounts.set(key(w), (classCounts.get(key(w)) || 0) + 1);
+    for (const item of filterInputs) item.number.textContent = classCounts.get(item.entry.key) || 0;
     candidates = byRank.filter(w => selected.has(key(w)));
     eligibleCount.textContent = !all && rank === null ? '—' : String(candidates.length);
+
     const limit = wheelSize.value === 'all' ? candidates.length : Number(wheelSize.value);
     tickets = chooseSubset(candidates, Math.min(candidates.length, limit));
-    angle=0; disc.style.transition='none'; disc.style.transform='rotate(0deg)';
+    angle = 0;
+    hoverIndex = -1;
+    disc.style.transition = 'none';
+    disc.style.transform = 'rotate(0deg)';
     drawWheel();
-    ticketLabel.textContent = tickets.length ? tickets.length + ' WHEEL SLOTS' : 'NO CANDIDATES';
-    spin.disabled = !tickets.length;
+
+    const visible = tickets.length;
+    ticketLabel.textContent = visible ? visible + ' ACTUAL SLICES' : 'NO CANDIDATES';
+    wheelCountCaption.textContent = candidates.length
+      ? (wheelSize.value === 'all' ? 'Every one of your ' + visible + ' eligible guns is on the wheel.'
+        : 'Showing ' + visible + ' of ' + candidates.length + ' eligible guns on the wheel.')
+      : 'Select categories and a rank to build your wheel.';
+    spin.disabled = !visible;
     if (!all && rank === null) setMessage('Enter a valid player rank, or include all weapons.',true);
     else if (!selected.size) setMessage('Select at least one weapon class.',true);
-    else if (!tickets.length) setMessage('No eligible weapons for these filters.',true);
-    else setMessage(candidates.length + (all ? ' weapons' : ' unlocked weapons') + ' in your selected categories.');
-    fairness.textContent = candidates.length > tickets.length
-      ? 'Fresh random ' + tickets.length + '-gun wheel each spin · Equal chance for all ' + candidates.length + ' eligible guns'
-      : 'All ' + tickets.length + ' eligible guns on the wheel · Every gun has an equal chance';
+    else if (!visible) setMessage('No eligible weapons for these filters.',true);
+    else setMessage(candidates.length + (all ? ' weapons' : ' unlocked weapons') + ' in your selected classes.');
+    fairness.textContent = candidates.length > visible
+      ? 'Each spin draws ' + visible + ' visible slices at random · Every eligible gun has equal odds'
+      : 'All ' + visible + ' eligible guns are visible on this wheel · Equal odds for every gun';
+    focusWeapon(null);
     hideResult();
-    spin.querySelector('span').textContent='SPIN';
-    spin.querySelector('small').textContent='THE WHEEL';
+    spin.querySelector('span').textContent = 'SPIN';
+    spin.querySelector('small').textContent = 'THE WHEEL';
   }
   function drawWheel() {
-    const size = canvas.width, cx=size/2, cy=size/2, r=size/2-9, n=tickets.length || 1;
-    ctx.clearRect(0,0,size,size);
-    ctx.save(); ctx.translate(cx,cy);
-    if (!tickets.length) {
-      ctx.fillStyle='#233047';ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle='#53607e';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,r-20,0,Math.PI*2);ctx.stroke();
-      ctx.fillStyle='#b4c3d7';ctx.font='bold 27px Arial';ctx.textAlign='center';ctx.fillText('CHOOSE YOUR WEAPONS',0,-145);
-      ctx.restore(); return;
-    }
-    const step=Math.PI*2/n;
-    for (let i=0;i<n;i++) {
-      const w=tickets[i], start=-Math.PI/2+i*step, end=start+step;
-      const tint=categoryColor(w);
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
-      ctx.fillStyle=tint;ctx.fill();
-      ctx.fillStyle=i%2===0?'#00000031':'#0000005e';ctx.fill();
-      ctx.lineWidth=3;ctx.strokeStyle='#d9e6f45b';ctx.stroke();
-      // Labels follow the radius, flipping on the left half to remain legible.
-      const mid=(start+end)/2;
-      ctx.save();ctx.rotate(mid);ctx.translate(r*.63,0);
-      // Radial labels are legible even with 24 slices; flip on the left.
-      if (Math.cos(mid) < 0) ctx.rotate(Math.PI);
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font='900 '+(n>130?8:n>90?10:n>60?11:n>40?12:n>28?14:n>18?17:n>12?20:n>7?25:31)+'px Arial';
-      const label=w.weapon.length>21 ? w.weapon.slice(0,19)+'…' : w.weapon;
-      const textWidth=ctx.measureText(label).width;
-      if (textWidth>r*.61) ctx.scale((r*.61)/textWidth,1);
-      ctx.shadowColor='#050812';ctx.shadowBlur=n>60?1:4;ctx.lineWidth=n>60?1.4:n>40?2.2:5;ctx.strokeStyle='#0b142bcc';ctx.strokeText(label,0,0);
-      ctx.fillStyle='#fbfcff';ctx.fillText(label,0,0);
+    const size = canvas.width, cx = size / 2, cy = size / 2;
+    const r = size / 2 - 12, n = tickets.length;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    if (!n) {
+      const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+      fill.addColorStop(0, '#172944');
+      fill.addColorStop(.85, '#263b5d');
+      fill.addColorStop(1, '#111c30');
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI); ctx.fill();
+      ctx.strokeStyle = '#829fbf'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(0, 0, r - 25, 0, 2 * Math.PI); ctx.stroke();
+      ctx.font = '900 43px Arial';
+      ctx.textAlign = 'center'; ctx.fillStyle = '#d0dff1';
+      ctx.fillText('CHOOSE YOUR WEAPONS', 0, -r * .32);
       ctx.restore();
+      return;
     }
-    const ring=ctx.createRadialGradient(0,0,r*.78,0,0,r);
-    ring.addColorStop(0,'#00000000');ring.addColorStop(1,'#091020bf');
-    ctx.fillStyle=ring;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle='#eef3ff8c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,r-14,0,Math.PI*2);ctx.stroke();
+
+    // Exactly one slice is drawn for every ticket, including ALL mode.
+    // At 193 weapons this is 193 separate wedges, NOT a 20-gun sample.
+    const step = 2 * Math.PI / n;
+    const crowded = n > 60;
+    for (let i = 0; i < n; i++) {
+      const w = tickets[i];
+      const start = -Math.PI / 2 + i * step;
+      const end = start + step;
+      const mid = (start + end) / 2;
+      const tint = categoryColor(w);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = tint; ctx.fill();
+      ctx.fillStyle = i % 2 ? 'rgba(3,8,21,.34)' : 'rgba(4,13,27,.19)';
+      ctx.fill();
+      ctx.lineWidth = crowded ? 2.0 : n > 32 ? 2.6 : 4;
+      ctx.strokeStyle = crowded ? 'rgba(239,247,255,.65)' : 'rgba(232,244,255,.53)';
+      ctx.stroke();
+
+      // Distinct luminous ticks on the outer rim show individual narrow slices.
+      if (crowded) {
+        const inner = r * .93;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(start) * inner, Math.sin(start) * inner);
+        ctx.lineTo(Math.cos(start) * r, Math.sin(start) * r);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = 'rgba(255,255,255,.82)';
+        ctx.stroke();
+      }
+
+      // Every slice also gets its real gun name. For a crowded ALL wheel
+      // the font scales with the slice's arc width; hover/readout makes
+      // those small labels inspectable rather than substituting fake names.
+      const nameRadius = crowded ? r * .79 : n > 32 ? r * .70 : r * .62;
+      const arcSpace = (2 * Math.PI * nameRadius) / n;
+      const fontSize = Math.max(7, Math.min(49, arcSpace * (crowded ? .68 : .64)));
+      ctx.save();
+      ctx.rotate(mid);
+      ctx.translate(nameRadius, 0);
+      if (Math.cos(mid) < 0) ctx.rotate(Math.PI);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + fontSize.toFixed(1) + 'px Arial, sans-serif';
+      const label = w.weapon;
+      const width = ctx.measureText(label).width;
+      const space = crowded ? r * .37 : r * .56;
+      if (width > space) ctx.scale(space / width, 1);
+      ctx.shadowColor = '#050b1c';
+      ctx.shadowBlur = crowded ? 1 : 6;
+      ctx.lineWidth = crowded ? 1.5 : 6;
+      ctx.strokeStyle = 'rgba(0,0,0,.79)';
+      ctx.strokeText(label, 0, 0);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, 0, 0);
+      ctx.restore();
+
+      if (!spinning && i === hoverIndex) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r - 1, start, end);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,.17)';
+        ctx.fill();
+        ctx.lineWidth = crowded ? 5 : 7;
+        ctx.strokeStyle = '#f9fcff';
+        ctx.stroke();
+      }
+    }
+    const finish = ctx.createRadialGradient(0, 0, r * .33, 0, 0, r);
+    finish.addColorStop(0, 'rgba(6,13,30,.65)');
+    finish.addColorStop(.55, 'rgba(2,8,19,.05)');
+    finish.addColorStop(1, 'rgba(5,10,23,.30)');
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI);
+    ctx.fillStyle = finish; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, r - 13, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'rgba(240,247,255,.66)';
+    ctx.lineWidth = 5; ctx.stroke();
     ctx.restore();
   }
+  function clearHover() {
+    if (hoverIndex < 0) return;
+    hoverIndex = -1;
+    drawWheel();
+    if (!spinning) inspectPointer();
+  }
+  canvas.addEventListener('pointermove', event => {
+    if (spinning || !tickets.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    const distance = Math.hypot(x, y);
+    if (distance < .24 || distance > .98) { clearHover(); return; }
+    const theta = Math.atan2(y, x) * 180 / Math.PI;
+    const wedge = 360 / tickets.length;
+    const i = Math.min(tickets.length - 1,
+      Math.floor(mod(theta + 90 - rotationDegrees(), 360) / wedge));
+    if (i === hoverIndex) return;
+    hoverIndex = i;
+    drawWheel();
+    focusWeapon(tickets[i], 'HOVERED SLICE');
+  });
+  canvas.addEventListener('pointerleave', clearHover);
+  canvas.addEventListener('pointerdown', event => {
+    // Touchscreen users can inspect a slice without initiating a spin.
+    if (spinning || !tickets.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    if (Math.hypot(x, y) < .24 || Math.hypot(x, y) > .98) return;
+    const theta = Math.atan2(y, x) * 180 / Math.PI;
+    const i = Math.min(tickets.length - 1,
+      Math.floor(mod(theta + 90 - rotationDegrees(), 360) / (360 / tickets.length)));
+    hoverIndex = i; drawWheel(); focusWeapon(tickets[i], 'SELECTED SLICE');
+  });
   function hideResult(){ $('result-placeholder').hidden=false; $('result-active').hidden=true; }
   function showResult(w) {
     $('result-placeholder').hidden=true; $('result-active').hidden=false;
@@ -222,10 +371,14 @@
     // Draw a fresh random subset. Sampling tickets and then drawing a winner
     // uniformly yields exactly 1 / candidates.length odds for every weapon.
     const limit=wheelSize.value==='all'?candidates.length:Number(wheelSize.value);
-    tickets=chooseSubset(candidates,Math.min(candidates.length,limit)); drawWheel();
+    tickets=chooseSubset(candidates,Math.min(candidates.length,limit));
+    hoverIndex = -1;
+    drawWheel();
     const winningIndex=Math.floor(Math.random()*tickets.length);
     const winningWeapon=tickets[winningIndex];
-    setSpinning(true);hideResult();
+    setSpinning(true);
+    hideResult();
+    focusWeapon(null);
     ticketLabel.textContent=`${tickets.length} WHEEL SLOTS`;
     setMessage('Spinning…');
     disc.style.transition='none';disc.style.transform=`rotate(${angle}deg)`;
@@ -241,7 +394,10 @@
       if(finished)return;finished=true;
       if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}
       disc.removeEventListener('transitionend',onEnd);
-      setSpinning(false);showResult(winningWeapon);
+      setSpinning(false);
+      if (needleFrame) { cancelAnimationFrame(needleFrame); needleFrame = 0; }
+      focusWeapon(winningWeapon, 'WINNER');
+      showResult(winningWeapon);
       setMessage(`Selected ${winningWeapon.weapon} from ${candidates.length} eligible weapons.`);
       spin.querySelector('span').textContent='AGAIN';
       spin.querySelector('small').textContent='RE-SPIN';
@@ -253,6 +409,7 @@
       disc.addEventListener('transitionend',onEnd);
       disc.style.transition='transform 5800ms cubic-bezier(.1,.74,.1,1)';
       disc.style.transform=`rotate(${angle}deg)`;
+      needleFrame = requestAnimationFrame(refreshNeedle);
       finishTimer=setTimeout(finish,6200);
     }
   }
