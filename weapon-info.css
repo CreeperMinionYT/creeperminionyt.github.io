@@ -72,3 +72,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cmwi-dialog::backdrop { backdrop-filter: none; }
 }
+/* Override page-level button/link typography without changing host pages. */
+.cmwi-dialog .cmwi-close { font: 32px/1 Arial, Helvetica, sans-serif; }
+.cmwi-dialog .cmwi-link { color: #e7eff9; }
+.cmwi-dialog .cmwi-link:hover, .cmwi-dialog .cmwi-link:focus-visible { color: #fff; }
