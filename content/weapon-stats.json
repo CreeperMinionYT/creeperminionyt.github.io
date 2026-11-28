@@ -892,7 +892,7 @@
     },
     {
       "id": "gerat90",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gerat90.webp",
       "weapon": "GERAT 90",
       "rating": "A",
       "unlock_rank": 211,
@@ -2887,7 +2887,7 @@
     },
     {
       "id": "qbu88",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/qbu88.webp",
       "weapon": "QBU-88",
       "rating": "C",
       "unlock_rank": 0,
@@ -2925,7 +2925,7 @@
     },
     {
       "id": "sks",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/sks.webp",
       "weapon": "SKS",
       "rating": "D",
       "unlock_rank": 13,
@@ -2944,7 +2944,7 @@
     },
     {
       "id": "pl8",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/pl8.webp",
       "weapon": "PL8",
       "rating": "B",
       "unlock_rank": 34,
@@ -2963,7 +2963,7 @@
     },
     {
       "id": "dragunovsvu",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/dragunovsvu.webp",
       "weapon": "DRAGUNOV SVU",
       "rating": "A",
       "unlock_rank": 38,
@@ -2982,7 +2982,7 @@
     },
     {
       "id": "vssvintorez",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/vssvintorez.webp",
       "weapon": "VSS VINTOREZ",
       "rating": "A",
       "unlock_rank": 46,
@@ -3001,7 +3001,7 @@
     },
     {
       "id": "jg90",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/jg90.webp",
       "weapon": "JG-90",
       "rating": "A",
       "unlock_rank": 59,
@@ -3020,7 +3020,7 @@
     },
     {
       "id": "m21",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m21.webp",
       "weapon": "M21",
       "rating": "B",
       "unlock_rank": 68,
@@ -3039,7 +3039,7 @@
     },
     {
       "id": "neowulftcr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/neowulftcr.webp",
       "weapon": "NEOWULF TCR",
       "rating": "C",
       "unlock_rank": 70,
@@ -3058,7 +3058,7 @@
     },
     {
       "id": "sa58spr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/sa58spr.webp",
       "weapon": "SA58 SPR",
       "rating": "D",
       "unlock_rank": 78,
@@ -3077,7 +3077,7 @@
     },
     {
       "id": "mk20ssr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mk20ssr.webp",
       "weapon": "MK20 SSR",
       "rating": "A",
       "unlock_rank": 85,
@@ -3096,7 +3096,7 @@
     },
     {
       "id": "r1022",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/r1022.webp",
       "weapon": "R-10/22",
       "rating": "F",
       "unlock_rank": 102,
@@ -3115,7 +3115,7 @@
     },
     {
       "id": "saigasar",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/saigasar.webp",
       "weapon": "SAIGA SAR",
       "rating": "A",
       "unlock_rank": 106,
@@ -3134,7 +3134,7 @@
     },
     {
       "id": "svk12",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/svk12.webp",
       "weapon": "SVK-12",
       "rating": "A",
       "unlock_rank": 116,
@@ -3153,7 +3153,7 @@
     },
     {
       "id": "vz806pps",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/vz806pps.webp",
       "weapon": "VZ. 806 PPS",
       "rating": "B",
       "unlock_rank": 135,
@@ -3172,7 +3172,7 @@
     },
     {
       "id": "uara3m2",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/uara3m2.webp",
       "weapon": "UAR A3M2",
       "rating": "A",
       "unlock_rank": 156,
@@ -3191,7 +3191,7 @@
     },
     {
       "id": "regulator",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/regulator.webp",
       "weapon": "REGULATOR",
       "rating": "C",
       "unlock_rank": 166,
@@ -3210,7 +3210,7 @@
     },
     {
       "id": "m28gdmr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m28gdmr.webp",
       "weapon": "M28 GDMR",
       "rating": "C",
       "unlock_rank": 182,
@@ -3229,7 +3229,7 @@
     },
     {
       "id": "mk12spr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mk12spr.webp",
       "weapon": "MK12 SPR",
       "rating": "D",
       "unlock_rank": 204,
@@ -3248,7 +3248,7 @@
     },
     {
       "id": "lsvm04",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/lsvm04.webp",
       "weapon": "LSV M/04",
       "rating": "A",
       "unlock_rank": 0,
@@ -3267,7 +3267,7 @@
     },
     {
       "id": "m249saw",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m249saw.webp",
       "weapon": "M249 SAW",
       "rating": "C",
       "unlock_rank": 0,
@@ -3286,7 +3286,7 @@
     },
     {
       "id": "m60e6",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m60e6.webp",
       "weapon": "M60E6",
       "rating": "S",
       "unlock_rank": 19,
@@ -3305,7 +3305,7 @@
     },
     {
       "id": "uarhbar",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/uarhbar.webp",
       "weapon": "UAR HBAR",
       "rating": "D",
       "unlock_rank": 27,
@@ -3324,7 +3324,7 @@
     },
     {
       "id": "iar36",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/iar36.webp",
       "weapon": "IAR36",
       "rating": "A",
       "unlock_rank": 33,
@@ -3343,7 +3343,7 @@
     },
     {
       "id": "rpk12",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rpk12.webp",
       "weapon": "RPK-12",
       "rating": "S",
       "unlock_rank": 37,
@@ -3362,7 +3362,7 @@
     },
     {
       "id": "l86a2lsw",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/l86a2lsw.webp",
       "weapon": "L86A2 LSW",
       "rating": "C",
       "unlock_rank": 43,
@@ -3381,7 +3381,7 @@
     },
     {
       "id": "ak12br",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/ak12br.webp",
       "weapon": "AK-12BR",
       "rating": "B",
       "unlock_rank": 44,
@@ -3400,7 +3400,7 @@
     },
     {
       "id": "rpk",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rpk.webp",
       "weapon": "RPK",
       "rating": "A",
       "unlock_rank": 54,
@@ -3419,7 +3419,7 @@
     },
     {
       "id": "mg80",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mg80.webp",
       "weapon": "MG80",
       "rating": "B",
       "unlock_rank": 67,
@@ -3438,7 +3438,7 @@
     },
     {
       "id": "hamriar",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/hamriar.webp",
       "weapon": "HAMR IAR",
       "rating": "A",
       "unlock_rank": 72,
@@ -3457,7 +3457,7 @@
     },
     {
       "id": "rpk74",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rpk74.webp",
       "weapon": "RPK-74",
       "rating": "A",
       "unlock_rank": 88,
@@ -3476,7 +3476,7 @@
     },
     {
       "id": "qjb95lsw",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/qjb95lsw.webp",
       "weapon": "QJB-95 LSW",
       "rating": "B",
       "unlock_rank": 95,
@@ -3495,7 +3495,7 @@
     },
     {
       "id": "mg3kws",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mg3kws.webp",
       "weapon": "MG3KWS",
       "rating": "D",
       "unlock_rank": 101,
@@ -3514,7 +3514,7 @@
     },
     {
       "id": "falo5041",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/falo5041.webp",
       "weapon": "FALO 50.41",
       "rating": "B",
       "unlock_rank": 109,
@@ -3533,7 +3533,7 @@
     },
     {
       "id": "m1918a2",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m1918a2.webp",
       "weapon": "M1918A2",
       "rating": "A",
       "unlock_rank": 118,
@@ -3552,7 +3552,7 @@
     },
     {
       "id": "m27iar",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m27iar.webp",
       "weapon": "M27 IAR",
       "rating": "D",
       "unlock_rank": 127,
@@ -3571,7 +3571,7 @@
     },
     {
       "id": "rpk16",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rpk16.webp",
       "weapon": "RPK-16",
       "rating": "D",
       "unlock_rank": 151,
@@ -3590,7 +3590,7 @@
     },
     {
       "id": "pkppecheneg",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/pkppecheneg.webp",
       "weapon": "PKP PECHENEG",
       "rating": "B",
       "unlock_rank": 161,
@@ -3609,7 +3609,7 @@
     },
     {
       "id": "mgv176",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mgv176.webp",
       "weapon": "MGV-176",
       "rating": "C",
       "unlock_rank": 176,
@@ -3628,7 +3628,7 @@
     },
     {
       "id": "pkm",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/pkm.webp",
       "weapon": "PKM",
       "rating": "S",
       "unlock_rank": 186,
@@ -3647,7 +3647,7 @@
     },
     {
       "id": "stoner96",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/stoner96.webp",
       "weapon": "STONER 96",
       "rating": "A",
       "unlock_rank": 196,
@@ -3666,7 +3666,7 @@
     },
     {
       "id": "aek999",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/aek999.webp",
       "weapon": "AEK-999",
       "rating": "A",
       "unlock_rank": 222,
@@ -3685,7 +3685,7 @@
     },
     {
       "id": "chainsaw",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/chainsaw.webp",
       "weapon": "CHAINSAW",
       "rating": "A",
       "unlock_rank": 226,
@@ -3704,7 +3704,7 @@
     },
     {
       "id": "mg42",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mg42.webp",
       "weapon": "MG42",
       "rating": "F",
       "unlock_rank": 242,
@@ -3723,7 +3723,7 @@
     },
     {
       "id": "reapr338",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/reapr338.webp",
       "weapon": "REAPR-338",
       "rating": "D",
       "unlock_rank": 266,
@@ -3742,7 +3742,7 @@
     },
     {
       "id": "kordr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/kordr.webp",
       "weapon": "KORD-R",
       "rating": "A",
       "unlock_rank": 362,
@@ -3761,7 +3761,7 @@
     },
     {
       "id": "intervention",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/intervention.webp",
       "weapon": "INTERVENTION",
       "rating": "S",
       "unlock_rank": 0,
