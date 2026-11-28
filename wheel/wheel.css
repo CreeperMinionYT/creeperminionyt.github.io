@@ -90,3 +90,39 @@ body.roulette-page{margin:0;min-height:100vh;background:radial-gradient(ellipse 
 @media(max-width:700px){.roulette-shell{padding:19px 13px 24px}.roulette-header{padding-left:43px}.roulette-brand{font-size:clamp(15px,4vw,22px)}.roulette-top-link{font-size:9px}.roulette-headline{margin:22px 0 18px}.roulette-layout{display:flex;flex-direction:column}.roulette-arena{order:1;width:100%}.roulette-controls{order:0;width:100%}.roulette-wheel-frame{width:min(100%,520px)}.roulette-spin span{font-size:clamp(13px,4.5vw,23px)}.roulette-spin small{font-size:7px}.roulette-result-art{width:66px;height:60px}.roulette-result-art img{max-width:63px;max-height:55px}.roulette-result-link{font-size:9px;padding:8px}.roulette-result-info h2{font-size:19px}.roulette-filter-groups{max-height:205px}.roulette-footer{flex-direction:column}.roulette-result{min-height:96px}}
 @media(max-width:410px){.roulette-result-art{display:none}.roulette-result-link{max-width:80px;white-space:normal;text-align:center}.roulette-headline h1{font-size:33px}.roulette-wheel-frame{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.roulette-wheel,.roulette-spin,.roulette-pointer,.roulette-spark{animation:none!important;transition:none!important}}
+
+/* ===== Pick My Weapon: rank override and wheel size ===== */
+.roulette-unlock-all{
+  display:flex;align-items:center;gap:8px;margin:10px 0 0;
+  font-size:11px;line-height:1.4;color:#d5c8ed;cursor:pointer;
+}
+.roulette-unlock-all input{width:14px;height:14px;flex:none;margin:0;accent-color:#b26afa}
+.roulette-rank-control:has(input:disabled){opacity:.43}
+.roulette-wheel-size-label{
+  display:block;font-size:10px;font-weight:850;letter-spacing:.13em;color:#aebed0;margin-bottom:9px
+}
+.roulette-wheel-size{
+  display:block;width:100%;padding:11px 12px;border:1px solid #526786;
+  background:#101d2e;color:#f4ecff;font-size:12px;font-weight:800;
+  outline-offset:3px;cursor:pointer;appearance:auto;
+}
+.roulette-wheel-size:focus-visible,.roulette-unlock-all input:focus-visible{
+  outline:2px solid #78dcf0;outline-offset:3px
+}
+.roulette-wheel-size:disabled{opacity:.5;cursor:not-allowed}
+/* Screen-wide winner celebration (the element is outside the spinning wheel). */
+.roulette-confetti{
+  position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none
+}
+.roulette-spark{
+  position:absolute;display:block;top:0;left:0;width:7px;height:13px;
+  background:var(--spark);border-radius:1px;opacity:0;
+  animation:cm-roulette-confetti var(--duration,1.5s) cubic-bezier(.12,.52,.4,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes cm-roulette-confetti{
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.7)}
+  8%{opacity:1}
+  70%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) rotate(var(--turn)) scale(.8)}
+}
