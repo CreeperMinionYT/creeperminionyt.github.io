@@ -195,7 +195,8 @@
 
     const actions = node('div', 'cmwi-actions');
     const id = cleanId(record?.id || curated?.id || name);
-    if (record) actions.append(link('STATISTICS ↗', '/statistics/?weapon=' + encodeURIComponent(id), false));
+    const onStatisticsPage = location.pathname === '/statistics' || location.pathname.startsWith('/statistics/');
+    if (record && !onStatisticsPage) actions.append(link('STATISTICS ↗', '/statistics/?weapon=' + encodeURIComponent(id), false));
     if (curated) actions.append(link('FIND IN ARMORY ↗', '/armory/?weapon=' + encodeURIComponent(id), false));
     if (actions.childElementCount) dialog.append(actions);
   }
