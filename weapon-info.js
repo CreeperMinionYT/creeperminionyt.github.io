@@ -72,7 +72,7 @@
     dialog = node('dialog', 'cmwi-dialog');
     dialog.setAttribute('aria-label', 'Weapon information');
     document.body.append(dialog);
-    dialog.addEventListener('close', release);
+    dialog.addEventListener('close', () => { if (!dialog.open) release(); });
     dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
     document.addEventListener('pointerdown', e => {
       if (dialog.open && dialog.classList.contains('cmwi-floating') && !dialog.contains(e.target)) close();
