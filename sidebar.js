@@ -12,6 +12,7 @@
   const items = [
     { label: 'Home', href: '/' },
     { label: 'Armory', href: '/armory/' },
+    { label: 'Pick My Weapon', href: '/wheel/' },
     { label: 'Builds', soon: true },
     { label: 'Tier Lists', soon: true },
     { label: 'Statistics', href: '/statistics/' },
