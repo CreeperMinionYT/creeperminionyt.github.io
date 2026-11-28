@@ -16,12 +16,15 @@
   const colors = ['#8b52b5','#3376a0','#2a9e88','#cf754c','#6b68ad','#b09a45','#267d8b','#ba4c76','#658c52','#a45858','#406fbc','#888fa5'];
   const safeId = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   const key = w => `${w.slot}\u0001${w.class}`;
-  const MAX_WEDGES = 24;
+  const unlockAll = $('unlock-all');
+  const wheelSize = $('roulette-wheel-size');
+  const fairness = $('roulette-fairness');
+  let openPopupTimer = null;
   let weapons = [], classes = [], selected = new Set(), candidates = [], tickets = [];
   let angle = 0, spinning = false, filterInputs = [], finishTimer = null;
 
   function persist() {
-    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected]})); } catch (_) { /* private mode */ }
+    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value})); } catch (_) { /* private mode */ }
   }
   function stored() {
     try { return JSON.parse(localStorage.getItem('cm-wheel-prefs-v1') || 'null'); } catch (_) { return null; }
@@ -93,23 +96,27 @@
   }
   function updatePool() {
     if (spinning) return;
-    const rank = getRank();
-    const availableByRank = rank === null ? [] : weapons.filter(w => w.unlock <= rank);
+    const rank = getRank(), all = unlockAll.checked;
+    const byRank = all ? weapons : rank === null ? []
+      : weapons.filter(w => w.unlock !== null && w.unlock <= rank);
     for (const item of filterInputs) {
-      item.number.textContent = availableByRank.filter(w => key(w) === item.entry.key).length;
+      item.number.textContent = byRank.filter(w => key(w) === item.entry.key).length;
     }
-    candidates = availableByRank.filter(w => selected.has(key(w)));
-    eligibleCount.textContent = rank === null ? '—' : String(candidates.length);
-    tickets = chooseSubset(candidates, MAX_WEDGES);
-    angle=0;
-    disc.style.transition='none'; disc.style.transform='rotate(0deg)';
+    candidates = byRank.filter(w => selected.has(key(w)));
+    eligibleCount.textContent = !all && rank === null ? '—' : String(candidates.length);
+    const limit = wheelSize.value === 'all' ? candidates.length : Number(wheelSize.value);
+    tickets = chooseSubset(candidates, Math.min(candidates.length, limit));
+    angle=0; disc.style.transition='none'; disc.style.transform='rotate(0deg)';
     drawWheel();
-    ticketLabel.textContent = tickets.length ? `${tickets.length} WHEEL SLOTS` : 'NO CANDIDATES';
+    ticketLabel.textContent = tickets.length ? tickets.length + ' WHEEL SLOTS' : 'NO CANDIDATES';
     spin.disabled = !tickets.length;
-    if (rank === null) setMessage('Enter a whole-number rank from 0 to 9999.', true);
-    else if (!selected.size) setMessage('Select at least one weapon class.', true);
-    else if (!tickets.length) setMessage('No eligible weapons for these filters.', true);
-    else setMessage(`${candidates.length} unlocked weapon${candidates.length===1?'':'s'} in your selected categories.`);
+    if (!all && rank === null) setMessage('Enter a valid player rank, or include all weapons.',true);
+    else if (!selected.size) setMessage('Select at least one weapon class.',true);
+    else if (!tickets.length) setMessage('No eligible weapons for these filters.',true);
+    else setMessage(candidates.length + (all ? ' weapons' : ' unlocked weapons') + ' in your selected categories.');
+    fairness.textContent = candidates.length > tickets.length
+      ? 'Fresh random ' + tickets.length + '-gun wheel each spin · Equal chance for all ' + candidates.length + ' eligible guns'
+      : 'All ' + tickets.length + ' eligible guns on the wheel · Every gun has an equal chance';
     hideResult();
     spin.querySelector('span').textContent='SPIN';
     spin.querySelector('small').textContent='THE WHEEL';
@@ -138,11 +145,11 @@
       // Radial labels are legible even with 24 slices; flip on the left.
       if (Math.cos(mid) < 0) ctx.rotate(Math.PI);
       ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font=`900 ${n>18?17:n>12?20:n>7?25:31}px Arial`;
+      ctx.font='900 '+(n>130?8:n>90?10:n>60?11:n>40?12:n>28?14:n>18?17:n>12?20:n>7?25:31)+'px Arial';
       const label=w.weapon.length>21 ? w.weapon.slice(0,19)+'…' : w.weapon;
       const textWidth=ctx.measureText(label).width;
       if (textWidth>r*.61) ctx.scale((r*.61)/textWidth,1);
-      ctx.shadowColor='#050812';ctx.shadowBlur=4;ctx.lineWidth=5;ctx.strokeStyle='#0b142bcc';ctx.strokeText(label,0,0);
+      ctx.shadowColor='#050812';ctx.shadowBlur=n>60?1:4;ctx.lineWidth=n>60?1.4:n>40?2.2:5;ctx.strokeStyle='#0b142bcc';ctx.strokeText(label,0,0);
       ctx.fillStyle='#fbfcff';ctx.fillText(label,0,0);
       ctx.restore();
     }
@@ -159,7 +166,7 @@
     const meta=$('result-meta');meta.replaceChildren();
     const tier=String(w.rating||'').toUpperCase();
     if(tierColors[tier]){const el=document.createElement('span');el.className='roulette-tier';el.style.backgroundColor=tierColors[tier];el.textContent=tier;el.title=`${tier} tier`;meta.append(el);}
-    const other=document.createElement('span');other.textContent=`${w.class} · ${w.slot} · Unlock ${w.unlock}`;meta.append(other);
+    const other=document.createElement('span');other.textContent=w.class+' · '+w.slot+' · Unlock '+(w.unlock===null?'unknown':w.unlock);meta.append(other);
     $('result-link').href=`/statistics/?weapon=${encodeURIComponent(w.id)}`;
     const art=$('result-art');art.replaceChildren();
     const source=w.thumbnail;
@@ -168,32 +175,54 @@
       img.alt=`${w.weapon} thumbnail`;img.loading='lazy';
       img.addEventListener('error',()=>{img.remove();});art.append(img);
     }
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) celebrate();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced) celebrate();
+    if(window.CMWeaponInfo){
+      if(openPopupTimer) clearTimeout(openPopupTimer);
+      openPopupTimer=setTimeout(()=>{
+        openPopupTimer=null;
+        window.CMWeaponInfo.open(w.id,{row:w});
+      },reduced?0:1100);
+    }
   }
   function celebrate() {
-    const box=$('confetti');box.replaceChildren();
-    const palette=['#b76aff','#f9d26f','#69e3e9','#ff899f','#9ee9a6'];
-    for(let i=0;i<28;i++){
-      const s=document.createElement('span');s.className='roulette-spark';
-      const a=Math.random()*Math.PI*2,d=130+Math.random()*210;
-      s.style.setProperty('--sx',`${Math.cos(a)*d}px`);s.style.setProperty('--sy',`${Math.sin(a)*d}px`);
-      s.style.setProperty('--spark',palette[i%palette.length]);s.style.animationDelay=`${Math.random()*.13}s`;
-      box.append(s);
+    const box=$('confetti'); box.replaceChildren();
+    const rect=frame.getBoundingClientRect();
+    const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+    const palette=['#bb73ff','#ffda6c','#75e1f3','#ff799a','#86e2ab','#fff'];
+    for(let i=0;i<130;i++){
+      const piece=document.createElement('span');
+      piece.className='roulette-spark';
+      const direction=Math.random()*Math.PI*2;
+      const reach=180+Math.random()*Math.max(innerWidth,innerHeight)*.7;
+      piece.style.left=cx+'px';piece.style.top=cy+'px';
+      piece.style.setProperty('--sx',Math.cos(direction)*reach+'px');
+      piece.style.setProperty('--sy',(Math.sin(direction)*reach+Math.random()*200)+'px');
+      piece.style.setProperty('--turn',(360+Math.random()*800)+'deg');
+      piece.style.setProperty('--spark',palette[i%palette.length]);
+      piece.style.setProperty('--duration',(1.15+Math.random()*.8)+'s');
+      piece.style.animationDelay=Math.random()*.13+'s';
+      box.append(piece);
     }
-    setTimeout(()=>box.replaceChildren(),1300);
+    setTimeout(()=>box.replaceChildren(),2400);
   }
   function setSpinning(value) {
     spinning=value;spin.disabled=value || !tickets.length;
-    rankInput.disabled=value;
+    rankInput.disabled=value || unlockAll.checked;
+    unlockAll.disabled=value;
+    wheelSize.disabled=value;
     filterInputs.forEach(x=>x.input.disabled=value);
     $('select-all').disabled=value;$('select-none').disabled=value;
     frame.classList.toggle('is-spinning',value);
   }
   function beginSpin() {
     if(spinning||!candidates.length)return;
+    if(openPopupTimer){clearTimeout(openPopupTimer);openPopupTimer=null;}
+    window.CMWeaponInfo?.close();
     // Draw a fresh random subset. Sampling tickets and then drawing a winner
     // uniformly yields exactly 1 / candidates.length odds for every weapon.
-    tickets=chooseSubset(candidates,MAX_WEDGES); drawWheel();
+    const limit=wheelSize.value==='all'?candidates.length:Number(wheelSize.value);
+    tickets=chooseSubset(candidates,Math.min(candidates.length,limit)); drawWheel();
     const winningIndex=Math.floor(Math.random()*tickets.length);
     const winningWeapon=tickets[winningIndex];
     setSpinning(true);hideResult();
@@ -230,6 +259,8 @@
   $('select-all').addEventListener('click',()=>{if(spinning)return;selected=new Set(classes.map(c=>c.key));filterInputs.forEach(i=>i.input.checked=true);updatePool();persist();});
   $('select-none').addEventListener('click',()=>{if(spinning)return;selected.clear();filterInputs.forEach(i=>i.input.checked=false);updatePool();persist();});
   rankInput.addEventListener('input',()=>{updatePool();persist();});
+  unlockAll.addEventListener('change',()=>{rankInput.disabled=unlockAll.checked;updatePool();persist();});
+  wheelSize.addEventListener('change',()=>{updatePool();persist();});
   spin.addEventListener('click',beginSpin);
 
   async function init() {
@@ -244,10 +275,10 @@
         const w={id,weapon:String(raw.weapon||'').trim(),slot:String(raw.slot||'').trim(),class:String(raw.class||'').trim(),rating:raw.rating,thumbnail:raw.thumbnail,unlock:knownRank(raw)};
         return w;
       }).filter(w=>{
-        if(!w.id||!w.weapon||!w.slot||!w.class||w.unlock===null||seen.has(w.id))return false;
+        if(!w.id||!w.weapon||!w.slot||!w.class||seen.has(w.id))return false;
         seen.add(w.id);return true;
       });
-      if(!weapons.length)throw Error('No weapon records with known unlock ranks and classes');
+      if(!weapons.length)throw Error('No usable weapon records');
       const seenClasses=new Set();
       classes=[];
       for(const w of weapons){const k=key(w);if(!seenClasses.has(k)){seenClasses.add(k);classes.push({key:k,slot:w.slot,name:w.class});}}
@@ -257,6 +288,9 @@
       });
       const saved=stored();
       if(saved&&typeof saved.rank==='string')rankInput.value=saved.rank;
+      unlockAll.checked=Boolean(saved?.includeAll);
+      wheelSize.value=['20','40','all'].includes(saved?.size)?saved.size:'20';
+      rankInput.disabled=unlockAll.checked;
       selected=new Set(saved&&Array.isArray(saved.selected)?saved.selected.filter(k=>seenClasses.has(k)):classes.map(c=>c.key));
       createFilterUI();updatePool();
     }catch(error){

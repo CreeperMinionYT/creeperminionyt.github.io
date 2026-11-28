@@ -198,6 +198,29 @@ function setUrlWeapon(id) {
 }
 
 function openPanel(item, updateUrl = true) {
+  // One shared source for notes, stats, and the Armory's curated video links.
+  // Retain this page's original small floating popup as a no-JS-module fallback.
+  if (window.CMWeaponInfo) {
+    selected = item;
+    hovered = null;
+    panel.hidden = true;
+    setAppearance();
+    if (updateUrl) setUrlWeapon(item.data.id);
+    window.CMWeaponInfo.open(item.data.id, {
+      mode: 'floating',
+      anchor: item.button,
+      armoryItem: item.data,
+      onClose: () => {
+        if (selected !== item) return;
+        selected = null;
+        hovered = null;
+        panel.hidden = true;
+        setAppearance();
+        setUrlWeapon(null);
+      }
+    });
+    return;
+  }
   selected = item;
   hovered = null;
   panelTitle.textContent = item.data.name;
@@ -214,6 +237,7 @@ function openPanel(item, updateUrl = true) {
 
 function closePanel() {
   if (!selected) return;
+  window.CMWeaponInfo?.close();
   selected = null;
   hovered = null;
   panel.hidden = true;
@@ -266,7 +290,7 @@ scene.addEventListener('click', event => {
   else closePanel(); // Clicking any empty part of the room closes the panel.
 });
 document.addEventListener('pointerdown', event => {
-  if (selected && !scene.contains(event.target) && !panel.contains(event.target)) closePanel();
+  if (selected && !scene.contains(event.target) && !panel.contains(event.target) && !event.target.closest('.cmwi-dialog')) closePanel();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closePanel();

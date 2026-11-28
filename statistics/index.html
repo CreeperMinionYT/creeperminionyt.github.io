@@ -10,7 +10,9 @@
   <base href="/">
   <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="statistics/statistics.css">
+  <link rel="stylesheet" href="weapon-info.css">
   <script src="sidebar.js" defer></script>
+  <script src="weapon-info.js" defer></script>
   <script src="statistics/statistics.js" defer></script>
 </head>
 <body class="stats-page">
@@ -63,21 +65,11 @@
           <tbody id="stats-body"><tr><td>Loading master database…</td></tr></tbody>
         </table>
       </section>
-      <p class="stats-help">Click any column heading to sort; click again to reverse. Click a <strong class="stats-example-link">purple weapon name</strong> to read its notes. Scroll sideways to see every statistic.</p>
+      <p class="stats-help">Click any column heading to sort; click again to reverse. Click a <strong class="stats-example-link">purple weapon name</strong> for its full weapon details, notes, and videos. Scroll sideways to see every statistic.</p>
       <p class="stats-footnote">Color reflects relative raw statistic values, not a complete weapon ranking. Classes with fewer than two comparable values are neutral. Unavailable values stay blank.</p>
       <p class="stats-source" id="stats-source"></p>
     </main>
   </div>
 
-  <!-- The note panel is populated safely with textContent, not raw HTML. -->
-  <dialog id="stats-notes" class="stats-dialog" aria-labelledby="stats-dialog-title">
-    <div class="stats-dialog-top">
-      <div><div class="stats-eyebrow">WEAPON NOTES</div><h2 id="stats-dialog-title"></h2></div>
-      <button type="button" id="stats-notes-close" class="stats-dialog-close" aria-label="Close notes">×</button>
-    </div>
-    <div class="stats-dialog-meta" id="stats-dialog-meta"></div>
-    <div class="stats-dialog-content" id="stats-dialog-body"></div>
-    <div class="stats-dialog-links" id="stats-dialog-links"></div>
-  </dialog>
 </body>
 </html>
