@@ -89,12 +89,14 @@
           <div class="roulette-result" id="roulette-result" aria-live="polite" aria-atomic="true">
             <div class="roulette-result-placeholder" id="result-placeholder"><span>NO WEAPON SELECTED</span><strong>LET FATE DECIDE</strong></div>
             <div class="roulette-result-active" id="result-active" hidden>
-              <div class="roulette-result-art" id="result-art"></div>
-              <div class="roulette-result-info">
-                <span class="roulette-result-kicker">YOUR WEAPON</span>
-                <h2 id="result-name"></h2>
-                <div class="roulette-result-meta" id="result-meta"></div>
-              </div>
+              <button type="button" class="roulette-result-open" id="result-weapon-open" aria-label="Open winning weapon details">
+                <span class="roulette-result-art" id="result-art"></span>
+                <span class="roulette-result-info">
+                  <span class="roulette-result-kicker">YOUR WEAPON</span>
+                  <span class="roulette-result-weapon-name" id="result-name"></span>
+                  <span class="roulette-result-meta" id="result-meta"></span>
+                </span>
+              </button>
               <a class="roulette-result-link" id="result-link" href="/statistics/">VIEW STATS ↗</a>
             </div>
           </div>
