@@ -295,7 +295,10 @@
     if (tickets.length <= 75) drawWheel(); // Inspector stays smooth on 100+ wedges.
     focusWeapon(tickets[i], 'HOVERED SLICE');
   });
-  canvas.addEventListener('pointerleave', clearHover);
+  canvas.addEventListener('pointerleave', event => {
+    // A tap should leave the selected slice readable on touch devices.
+    if (event.pointerType !== 'touch') clearHover();
+  });
   canvas.addEventListener('pointerdown', event => {
     // Touchscreen users can inspect a slice without initiating a spin.
     if (spinning || !tickets.length) return;
