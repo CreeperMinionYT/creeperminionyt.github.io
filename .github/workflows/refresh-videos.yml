@@ -1,63 +1,72 @@
-# CREEPERMINION — homepage + armory deployment and YouTube refresh.
-# IMPORTANT: Settings > Pages > Build and deployment > Source = GitHub Actions.
-# Unlike a branch-based Pages build, this deploys explicitly after a bot commit.
-name: Publish CreeperMinion site
+# CreeperMinion — scheduled YouTube feed refresh.
+# GitHub Pages source: Deploy from a branch > main > /(root).
+# Ordinary human commits publish through the normal branch-based Pages build.
+# Bot commits cannot trigger that build; request it explicitly after a feed change.
+name: Refresh CreeperMinion videos
 
 on:
-  push:
-    branches: [main]             # Normal website edits still publish automatically.
+  workflow_dispatch:
   schedule:
-    - cron: '23 1,7,13,19 * * *' # Four daily checks, times are UTC.
-  workflow_dispatch:            # Run manually from the Actions tab.
+    - cron: '23 1,7,13,19 * * *'
 
 permissions:
-  contents: write               # Commit updated video data if changed.
-  pages: write                  # Deploy static site to GitHub Pages.
-  id-token: write               # Required by actions/deploy-pages.
+  contents: write
+  pages: write
 
 concurrency:
-  group: creeperminion-pages
+  group: creeperminion-video-refresh
   cancel-in-progress: false
 
 jobs:
-  publish:
+  refresh:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Check out latest website
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh channel data (scheduled/manual runs only)
-        if: github.event_name != 'push'
+
+      - name: Refresh YouTube feed
         env:
-          # Optional secret for better (duration-based) long-video/Short split.
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/update_youtube.py
-      - name: Commit updated feed only when its selection changes
-        if: github.event_name != 'push'
+
+      - name: Check for changes
+        id: diff
+        shell: bash
         run: |
           if git diff --quiet -- content/latest-videos.json; then
-            echo "No video changes"
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'YouTube data unchanged.'
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content/latest-videos.json
-            git commit -m "Auto-update CreeperMinion homepage videos"
-            git push
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo 'YouTube data changed.'
           fi
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Package website
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Publish website
-        id: deploy
-        uses: actions/deploy-pages@v4
+
+      - name: Commit updated video data
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/latest-videos.json
+          git commit -m 'Auto-update CreeperMinion homepage videos'
+          git push origin HEAD:main
+
+      - name: Rebuild GitHub Pages from main
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --location \
+            --request POST \
+            --header 'Accept: application/vnd.github+json' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"
+          echo 'Requested a new GitHub Pages build.'
