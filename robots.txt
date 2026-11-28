@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creeperminionyt.github.io/sitemap.xml
