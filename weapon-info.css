@@ -1,0 +1,74 @@
+/* Shared, responsive weapon-info popup. Self-contained: no page styles replaced. */
+.cmwi-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(535px, calc(100vw - 24px));
+  max-height: min(86dvh, 760px);
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #edf3fa;
+  background: linear-gradient(155deg, #22344b 0%, #122031 62%, #0f1928 100%);
+  border: 1px solid #688aa4;
+  border-radius: 5px;
+  box-shadow: 0 25px 85px rgba(0,0,0,.8), 0 0 0 1px rgba(155,198,229,.08) inset;
+  font-family: Arial, Helvetica, sans-serif;
+  scrollbar-color: #57748d transparent;
+  z-index: 500;
+}
+.cmwi-dialog:not([open]) { display: none; }
+.cmwi-dialog::backdrop { background: rgba(3,7,16,.74); backdrop-filter: blur(3px); }
+.cmwi-dialog.cmwi-floating {
+  inset: auto;
+  margin: 0;
+  max-height: min(76dvh, 680px);
+  width: min(440px, calc(100vw - 24px));
+  box-shadow: 0 22px 65px rgba(0,0,0,.78);
+}
+.cmwi-dialog *, .cmwi-dialog *::before, .cmwi-dialog *::after { box-sizing: border-box; }
+.cmwi-header { display: flex; justify-content: space-between; gap: 14px; padding: 20px 21px 10px; }
+.cmwi-heading { min-width: 0; }
+.cmwi-eyebrow { display: block; color: #a4c6db; font-size: 10px; font-weight: 850; letter-spacing: .14em; }
+.cmwi-name { font-size: clamp(23px, 3vw, 33px); line-height: 1.04; margin: 9px 0 0; font-weight: 900; overflow-wrap: anywhere; color: #fff; }
+.cmwi-close { align-self: flex-start; cursor: pointer; padding: 0 5px; border: 0; background: none; color: #dfebf4; font: 32px/1 Arial, sans-serif; }
+.cmwi-close:hover, .cmwi-close:focus-visible { color: white; background: #304e68; outline: 2px solid #94c2e0; }
+.cmwi-intro { display: flex; align-items: center; gap: 14px; padding: 0 21px 16px; }
+.cmwi-art { flex: 0 0 115px; height: 75px; display: grid; place-items: center; background: #101d2c; border: 1px solid #32465a; }
+.cmwi-art img { max-width: 110px; max-height: 68px; object-fit: contain; filter: drop-shadow(0 3px 5px #0009); }
+.cmwi-meta { min-width: 0; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.cmwi-tier { display: inline-grid; min-width: 35px; padding: 4px 9px 2px; place-items: center; border-radius: 3px; color: #14171d; font: 900 25px/1 Impact, 'Arial Narrow Bold', sans-serif; }
+.cmwi-meta-text { color: #bad0e0; font-size: 12px; line-height: 1.55; }
+.cmwi-section { margin: 0 21px; padding: 15px 0; border-top: 1px solid #3d556d; }
+.cmwi-section h3 { color: #a4c6db; letter-spacing: .12em; font-size: 10px; font-weight: 850; margin: 0 0 12px; }
+.cmwi-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.cmwi-stat { background: #1c2f44; border: 1px solid #344e66; min-width: 0; padding: 10px 10px 9px; display: grid; gap: 6px; }
+.cmwi-stat small { color: #9bb3c9; font-size: 10px; overflow-wrap: anywhere; }
+.cmwi-stat strong { font-size: 18px; color: #f5faff; font-variant-numeric: tabular-nums; }
+.cmwi-notes { white-space: pre-wrap; margin: 0; color: #dbe6ef; font-size: 12px; line-height: 1.7; }
+.cmwi-videos { display: grid; gap: 7px; }
+.cmwi-link { display: flex; align-items: center; gap: 9px; min-height: 43px; padding: 8px 10px; color: #e7eff9; background: #29475e; border: 1px solid #41617c; font-size: 12px; font-weight: bold; text-decoration: none; }
+.cmwi-link:hover, .cmwi-link:focus-visible { background: #3a6683; color: #fff; border-color: #9bc7e5; }
+.cmwi-video-thumb { width: 84px; aspect-ratio: 16/9; object-fit: cover; flex: none; }
+.cmwi-actions { border-top: 1px solid #3d556d; margin: 0 21px 21px; padding-top: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cmwi-actions .cmwi-link { justify-content: center; flex: 1; background: #294261; min-width: 145px; letter-spacing: .07em; font-size: 10px; }
+@media (max-width: 700px) {
+  .cmwi-dialog, .cmwi-dialog.cmwi-floating {
+    inset: 0; margin: auto; width: min(535px, calc(100vw - 16px));
+    max-height: min(89dvh, 760px);
+  }
+  .cmwi-header { padding: 16px 15px 10px; }
+  .cmwi-intro { padding: 0 15px 13px; }
+  .cmwi-section { margin: 0 15px; }
+  .cmwi-actions { margin: 0 15px 15px; }
+  .cmwi-stats { gap: 5px; }
+  .cmwi-stat { padding: 8px; }
+  .cmwi-stat strong { font-size: 16px; }
+  .cmwi-art { flex-basis: 94px; height: 68px; }
+  .cmwi-art img { max-width: 92px; max-height: 61px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmwi-dialog::backdrop { backdrop-filter: none; }
+}
