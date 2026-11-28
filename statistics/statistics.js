@@ -14,12 +14,6 @@
   const head = $('stats-head');
   const body = $('stats-body');
   const count = $('stats-count');
-  const dialog = $('stats-notes');
-  const dialogTitle = $('stats-dialog-title');
-  const dialogMeta = $('stats-dialog-meta');
-  const dialogBody = $('stats-dialog-body');
-  const dialogLinks = $('stats-dialog-links');
-  const close = $('stats-notes-close');
   const state = { rows: [], columns: [], art: new Map(), sortKey: 'weapon', descending: false };
   const normId = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   const colByKey = key => state.columns.find(c => c.key === key);
@@ -96,21 +90,8 @@
     element.title = `${Math.abs(delta).toFixed(1)}% ${delta >= 0 ? 'above' : 'below'} reference mean (${summary.n} weapons). ${column.better === 'lower' ? 'Lower is favorable.' : 'Higher is favorable for this raw metric.'}`;
   }
   function openNotes(row) {
-    dialogTitle.textContent = row.weapon;
-    dialogMeta.textContent = `${row.slot || 'Unclassified'} · ${row.class || 'Unclassified'} · Rank ${display(row.unlock_rank)}`;
-    dialogBody.textContent = row.notes?.trim() || 'No notes have been added to the master spreadsheet for this weapon yet.';
-    dialogBody.classList.toggle('is-empty', !row.notes?.trim());
-    dialogLinks.replaceChildren();
-    const art = state.art.get(row.id);
-    if (art) {
-      const link = create('a', '', 'Find in Armory ↗');
-      link.href = `/armory/?weapon=${encodeURIComponent(art.id)}`;
-      dialogLinks.append(link);
-    }
-    // Deep link lets a future comparison/build page open the same note panel.
-    const u = new URL(location.href); u.searchParams.set('weapon', row.id);
-    history.replaceState(null, '', u);
-    dialog.showModal();
+    // Same weapon popup as Armory and Pick My Weapon.
+    window.CMWeaponInfo?.open(row.id, {row, syncUrl:true});
   }
   function renderHead() {
     const tr = document.createElement('tr');
@@ -187,15 +168,6 @@
     }
     body.replaceChildren(frag);
   }
-  function closeNotes() {
-    dialog.close();
-  }
-  close.addEventListener('click', closeNotes);
-  dialog.addEventListener('click', event => { if (event.target === dialog) closeNotes(); });
-  dialog.addEventListener('close', () => {
-    const u = new URL(location.href); u.searchParams.delete('weapon');
-    history.replaceState(null, '', u);
-  });
   [search, slotSelect, classSelect, referenceSelect].forEach(input => input.addEventListener(input === search ? 'input' : 'change', render));
   async function initialize() {
     try {
