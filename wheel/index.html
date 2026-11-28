@@ -52,22 +52,34 @@
           </div>
           <p id="roulette-feedback" role="status" class="roulette-small roulette-feedback">Loading database…</p>
           <div class="roulette-control-divider"></div>
-          <label class="roulette-wheel-size-label" for="roulette-wheel-size">GUNS ON THE WHEEL</label>
-          <select id="roulette-wheel-size" class="roulette-wheel-size">
-            <option value="20">20 weapons</option>
-            <option value="40">40 weapons</option>
-            <option value="all">ALL eligible weapons</option>
-          </select>
+          <div class="roulette-section-label"><span>03</span> WHEEL SIZE</div>
+          <div class="roulette-size-card">
+            <label class="roulette-wheel-size-label" for="roulette-wheel-size">GUNS ON THE WHEEL</label>
+            <div class="roulette-select-shell">
+              <select id="roulette-wheel-size" class="roulette-wheel-size">
+                <option value="20">20 weapons</option>
+                <option value="40">40 weapons</option>
+                <option value="all">ALL eligible weapons</option>
+              </select>
+              <span class="roulette-select-arrow" aria-hidden="true">▾</span>
+            </div>
+            <p id="wheel-count-caption" class="roulette-size-caption" aria-live="polite">Preparing your wheel…</p>
+          </div>
         </aside>
         <section class="roulette-arena" aria-label="Random weapon wheel">
           <div class="roulette-arena-top">
-            <span class="roulette-lamp"><span></span> WEAPON SELECTION ENGINE</span>
-            <span id="tickets-label">—</span>
+            <span class="roulette-lamp"><span></span> LIVE WEAPON DRAW</span>
+            <div class="roulette-focus" aria-label="Wheel slice inspection">
+              <span class="roulette-focus-eyebrow">UNDER THE POINTER</span>
+              <strong id="roulette-focus-name">READY TO SPIN</strong>
+              <small id="roulette-focus-meta">Hover over any slice to inspect it</small>
+            </div>
+            <span id="tickets-label" class="roulette-wedge-count">—</span>
           </div>
           <div class="roulette-wheel-frame" id="wheel-frame">
             <div class="roulette-pointer" aria-hidden="true"></div>
             <div class="roulette-wheel" id="wheel-disc">
-              <canvas id="wheel-canvas" width="880" height="880" role="img" aria-label="Wheel of eligible Phantom Forces weapons"></canvas>
+              <canvas id="wheel-canvas" width="1600" height="1600" role="img" aria-label="Weapon wheel: one colored slice for every gun displayed, including ALL mode"></canvas>
             </div>
             <div class="roulette-hub-ring" aria-hidden="true"></div>
             <button id="spin-button" class="roulette-spin" type="button" disabled aria-label="Spin weapon wheel">
@@ -87,6 +99,7 @@
             </div>
           </div>
           <p class="roulette-fairness" id="roulette-fairness">Every eligible gun has an equal chance to win.</p>
+          <p class="roulette-wheel-hint">Every colored segment is a real weapon. Hover over a slice to see its name.</p>
         </section>
       </div>
     </main>
