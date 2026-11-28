@@ -10,7 +10,9 @@
   <title>Phantom Forces Random Weapon Wheel | CreeperMinion</title>
   <link rel="stylesheet" href="/sidebar.css">
   <link rel="stylesheet" href="/wheel/wheel.css">
+  <link rel="stylesheet" href="/weapon-info.css">
   <script src="/sidebar.js" defer></script>
+  <script src="/weapon-info.js" defer></script>
   <script src="/wheel/wheel.js" defer></script>
 </head>
 <body class="roulette-page">
@@ -23,7 +25,7 @@
       <div class="roulette-headline">
         <p class="roulette-eyebrow">PHANTOM FORCES / RANDOMIZER</p>
         <h1>WEAPON <em>ROULETTE</em></h1>
-        <p class="roulette-subtitle">Your rank. Your weapon classes. The wheel decides.</p>
+        <p class="roulette-subtitle">Can't decide what gun to use? Let the wheel decide for you</p>
       </div>
       <div class="roulette-layout">
         <aside class="roulette-controls" aria-label="Weapon selection settings">
@@ -33,7 +35,8 @@
             <input id="player-rank" type="number" value="50" min="0" max="9999" step="1" inputmode="numeric" autocomplete="off">
             <span>RANK</span>
           </div>
-          <p class="roulette-small">Only weapons with a known unlock rank at or below yours.</p>
+          <label class="roulette-unlock-all"><input type="checkbox" id="unlock-all"> <span>Include all weapons (ignore rank)</span></label>
+          <p class="roulette-small">Only guns unlocked at your rank are included unless overridden.</p>
           <div class="roulette-control-divider"></div>
           <div class="roulette-section-label"><span>02</span> INCLUDED CATEGORIES</div>
           <div class="roulette-selection-row">
@@ -48,6 +51,13 @@
             <strong id="eligible-count" aria-live="polite">—</strong>
           </div>
           <p id="roulette-feedback" role="status" class="roulette-small roulette-feedback">Loading database…</p>
+          <div class="roulette-control-divider"></div>
+          <label class="roulette-wheel-size-label" for="roulette-wheel-size">GUNS ON THE WHEEL</label>
+          <select id="roulette-wheel-size" class="roulette-wheel-size">
+            <option value="20">20 weapons</option>
+            <option value="40">40 weapons</option>
+            <option value="all">ALL eligible weapons</option>
+          </select>
         </aside>
         <section class="roulette-arena" aria-label="Random weapon wheel">
           <div class="roulette-arena-top">
@@ -63,7 +73,6 @@
             <button id="spin-button" class="roulette-spin" type="button" disabled aria-label="Spin weapon wheel">
               <span>SPIN</span><small>THE WHEEL</small>
             </button>
-            <div id="confetti" class="roulette-confetti" aria-hidden="true"></div>
           </div>
           <div class="roulette-result" id="roulette-result" aria-live="polite" aria-atomic="true">
             <div class="roulette-result-placeholder" id="result-placeholder"><span>NO WEAPON SELECTED</span><strong>LET FATE DECIDE</strong></div>
@@ -77,10 +86,11 @@
               <a class="roulette-result-link" id="result-link" href="/statistics/">VIEW STATS ↗</a>
             </div>
           </div>
-          <p class="roulette-fairness">Equal chance for every eligible weapon · Up to 24 random candidates shown each spin</p>
+          <p class="roulette-fairness" id="roulette-fairness">Every eligible gun has an equal chance to win.</p>
         </section>
       </div>
     </main>
+    <div id="confetti" class="roulette-confetti" aria-hidden="true"></div>
     <footer class="roulette-footer"><a href="https://www.youtube.com/@creeper_minion" target="_blank" rel="noopener noreferrer">CREEPERMINION ON YOUTUBE ↗</a><span>Unofficial Phantom Forces fan resource</span></footer>
   </div>
 </body>
