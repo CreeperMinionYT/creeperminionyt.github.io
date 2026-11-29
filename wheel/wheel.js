@@ -20,16 +20,13 @@
   const wheelSize = $('roulette-wheel-size');
   const fairness = $('roulette-fairness');
   const wheelCountCaption = $('wheel-count-caption');
-  const focusName = $('roulette-focus-name');
-  const focusMeta = $('roulette-focus-meta');
   let openPopupTimer = null;
   let weapons = [], classes = [], selected = new Set(), candidates = [], tickets = [];
   let angle = 0, spinning = false, filterInputs = [], finishTimer = null;
-  let hoverIndex = -1, needleFrame = 0, lastNeedleUpdate = 0;
   let selectedWinner = null;
 
   function persist() {
-    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value})); } catch (_) { /* private mode */ }
+    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value, sizePreferenceVersion:2})); } catch (_) { /* private mode */ }
   }
   function stored() {
     try { return JSON.parse(localStorage.getItem('cm-wheel-prefs-v1') || 'null'); } catch (_) { return null; }
@@ -99,38 +96,6 @@
       filterGroups.append(group);
     }
   }
-  const modulo = (a, b) => ((a % b) + b) % b;
-  function focusWeapon(w, label = '') {
-    focusName.textContent = w ? w.weapon : 'READY TO SPIN';
-    const rank = w ? (w.unlock === null ? 'Rank unknown' : 'Rank ' + w.unlock) : '';
-    focusMeta.textContent = w ? [w.class, rank, label].filter(Boolean).join('  ·  ')
-      : 'Hover a slice or spin the wheel';
-  }
-  function rotationDegrees() {
-    const transform = getComputedStyle(disc).transform;
-    if (!transform || transform === 'none') return 0;
-    try {
-      const m = new DOMMatrixReadOnly(transform);
-      return Math.atan2(m.b, m.a) * 180 / Math.PI;
-    } catch (_) { return angle; }
-  }
-  function indexUnderPointer(degrees) {
-    if (!tickets.length) return -1;
-    const index = Math.floor(mod(-degrees, 360) / (360 / tickets.length));
-    return Math.min(index, tickets.length - 1);
-  }
-  function inspectPointer() {
-    const i = indexUnderPointer(rotationDegrees());
-    focusWeapon(i < 0 ? null : tickets[i]);
-  }
-  function refreshNeedle(time) {
-    if (!spinning) { needleFrame = 0; return; }
-    if (time - lastNeedleUpdate >= 55) {
-      lastNeedleUpdate = time;
-      inspectPointer();
-    }
-    needleFrame = requestAnimationFrame(refreshNeedle);
-  }
   function updatePool() {
     if (spinning) return;
     const rank = getRank(), all = unlockAll.checked;
@@ -145,13 +110,12 @@
     const limit = wheelSize.value === 'all' ? candidates.length : Number(wheelSize.value);
     tickets = chooseSubset(candidates, Math.min(candidates.length, limit));
     angle = 0;
-    hoverIndex = -1;
     disc.style.transition = 'none';
     disc.style.transform = 'rotate(0deg)';
     drawWheel();
 
     const visible = tickets.length;
-    ticketLabel.textContent = visible ? visible + ' ACTUAL SLICES' : 'NO CANDIDATES';
+    ticketLabel.textContent = visible ? visible + ' GUNS ON WHEEL' : 'NO GUNS';
     wheelCountCaption.textContent = candidates.length
       ? (wheelSize.value === 'all' ? 'Every one of your ' + visible + ' eligible guns is on the wheel.'
         : 'Showing ' + visible + ' of ' + candidates.length + ' eligible guns on the wheel.')
@@ -162,9 +126,8 @@
     else if (!visible) setMessage('No eligible weapons for these filters.',true);
     else setMessage(candidates.length + (all ? ' weapons' : ' unlocked weapons') + ' in your selected classes.');
     fairness.textContent = candidates.length > visible
-      ? 'Each spin draws ' + visible + ' visible slices at random · Every eligible gun has equal odds'
+      ? 'Each spin displays ' + visible + ' random guns · Every eligible gun has equal odds'
       : 'All ' + visible + ' eligible guns are visible on this wheel · Equal odds for every gun';
-    focusWeapon(null);
     hideResult();
     spin.querySelector('span').textContent = 'SPIN';
     spin.querySelector('small').textContent = 'THE WHEEL';
@@ -192,8 +155,7 @@
       return;
     }
 
-    // Exactly one slice is drawn for every ticket, including ALL mode.
-    // At 193 weapons this is 193 separate wedges, NOT a 20-gun sample.
+    // Draw one separate option for every eligible gun, including ALL mode.
     const step = 2 * Math.PI / n;
     const crowded = n > 60;
     for (let i = 0; i < n; i++) {
@@ -214,7 +176,7 @@
       ctx.strokeStyle = crowded ? 'rgba(239,247,255,.65)' : 'rgba(232,244,255,.53)';
       ctx.stroke();
 
-      // Distinct luminous ticks on the outer rim show individual narrow slices.
+      // Outer rim separators make individual options visible on crowded wheels.
       if (crowded) {
         const inner = r * .93;
         ctx.beginPath();
@@ -225,9 +187,7 @@
         ctx.stroke();
       }
 
-      // Every slice also gets its real gun name. For a crowded ALL wheel
-      // the font scales with the slice's arc width; hover/readout makes
-      // those small labels inspectable rather than substituting fake names.
+      // Every option has its real gun name. Font scales to fit crowded wheels.
       const nameRadius = crowded ? r * .79 : n > 32 ? r * .70 : r * .62;
       const arcSpace = (2 * Math.PI * nameRadius) / n;
       const fontSize = Math.max(7, Math.min(49, arcSpace * (crowded ? .68 : .64)));
@@ -251,17 +211,6 @@
       ctx.fillText(label, 0, 0);
       ctx.restore();
 
-      if (!spinning && i === hoverIndex) {
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.arc(0, 0, r - 1, start, end);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(255,255,255,.17)';
-        ctx.fill();
-        ctx.lineWidth = crowded ? 5 : 7;
-        ctx.strokeStyle = '#f9fcff';
-        ctx.stroke();
-      }
     }
     const finish = ctx.createRadialGradient(0, 0, r * .33, 0, 0, r);
     finish.addColorStop(0, 'rgba(6,13,30,.65)');
@@ -274,44 +223,6 @@
     ctx.lineWidth = 5; ctx.stroke();
     ctx.restore();
   }
-  function clearHover() {
-    if (hoverIndex < 0) return;
-    hoverIndex = -1;
-    if (tickets.length <= 75) drawWheel();
-    if (!spinning) inspectPointer();
-  }
-  canvas.addEventListener('pointermove', event => {
-    if (spinning || !tickets.length) return;
-    const rect = frame.getBoundingClientRect();
-    const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-    const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-    const distance = Math.hypot(x, y);
-    if (distance < .24 || distance > .98) { clearHover(); return; }
-    const theta = Math.atan2(y, x) * 180 / Math.PI;
-    const wedge = 360 / tickets.length;
-    const i = Math.min(tickets.length - 1,
-      Math.floor(mod(theta + 90 - rotationDegrees(), 360) / wedge));
-    if (i === hoverIndex) return;
-    hoverIndex = i;
-    if (tickets.length <= 75) drawWheel(); // Inspector stays smooth on 100+ wedges.
-    focusWeapon(tickets[i], 'HOVERED SLICE');
-  });
-  canvas.addEventListener('pointerleave', event => {
-    // A tap should leave the selected slice readable on touch devices.
-    if (event.pointerType !== 'touch') clearHover();
-  });
-  canvas.addEventListener('pointerdown', event => {
-    // Touchscreen users can inspect a slice without initiating a spin.
-    if (spinning || !tickets.length) return;
-    const rect = frame.getBoundingClientRect();
-    const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-    const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-    if (Math.hypot(x, y) < .24 || Math.hypot(x, y) > .98) return;
-    const theta = Math.atan2(y, x) * 180 / Math.PI;
-    const i = Math.min(tickets.length - 1,
-      Math.floor(mod(theta + 90 - rotationDegrees(), 360) / (360 / tickets.length)));
-    hoverIndex = i; if (tickets.length <= 75) drawWheel(); focusWeapon(tickets[i], 'SELECTED SLICE');
-  });
   function hideResult(){ selectedWinner=null; $('result-placeholder').hidden=false; $('result-active').hidden=true; }
   function showResult(w) {
     selectedWinner=w;
@@ -378,14 +289,12 @@
     // uniformly yields exactly 1 / candidates.length odds for every weapon.
     const limit=wheelSize.value==='all'?candidates.length:Number(wheelSize.value);
     tickets=chooseSubset(candidates,Math.min(candidates.length,limit));
-    hoverIndex = -1;
     drawWheel();
     const winningIndex=Math.floor(Math.random()*tickets.length);
     const winningWeapon=tickets[winningIndex];
     setSpinning(true);
     hideResult();
-    focusWeapon(null);
-    ticketLabel.textContent=`${tickets.length} WHEEL SLOTS`;
+    ticketLabel.textContent=`${tickets.length} GUNS ON WHEEL`;
     setMessage('Spinning…');
     disc.style.transition='none';disc.style.transform=`rotate(${angle}deg)`;
     // Force the reset to paint before the transition starts.
@@ -401,8 +310,6 @@
       if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}
       disc.removeEventListener('transitionend',onEnd);
       setSpinning(false);
-      if (needleFrame) { cancelAnimationFrame(needleFrame); needleFrame = 0; }
-      focusWeapon(winningWeapon, 'WINNER');
       showResult(winningWeapon);
       setMessage(`Selected ${winningWeapon.weapon} from ${candidates.length} eligible weapons.`);
       spin.querySelector('span').textContent='AGAIN';
@@ -415,7 +322,6 @@
       disc.addEventListener('transitionend',onEnd);
       disc.style.transition='transform 5800ms cubic-bezier(.1,.74,.1,1)';
       disc.style.transform=`rotate(${angle}deg)`;
-      needleFrame = requestAnimationFrame(refreshNeedle);
       finishTimer=setTimeout(finish,6200);
     }
   }
@@ -457,7 +363,10 @@
       const saved=stored();
       if(saved&&typeof saved.rank==='string')rankInput.value=saved.rank;
       unlockAll.checked=Boolean(saved?.includeAll);
-      wheelSize.value=['20','40','all'].includes(saved?.size)?saved.size:'20';
+      // Migrate older saved wheel-size settings once; ALL becomes the new default.
+      // Future user choices persist normally without resetting rank or categories.
+      wheelSize.value = saved?.sizePreferenceVersion === 2 && ['20','40','all'].includes(saved.size)
+        ? saved.size : 'all';
       rankInput.disabled=unlockAll.checked;
       selected=new Set(saved&&Array.isArray(saved.selected)?saved.selected.filter(k=>seenClasses.has(k)):classes.map(c=>c.key));
       createFilterUI();updatePool();
