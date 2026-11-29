@@ -369,3 +369,252 @@ body.roulette-page::before{
   .roulette-lamp{font-size:8px}
   .roulette-wedge-count{font-size:8px;padding:6px 7px}
 }
+
+
+/* ===== Compact roulette, instant spin toggle and descending history ===== */
+.roulette-wheel-frame{
+  width:min(100%,650px);
+  margin:12px auto 12px;
+}
+.roulette-arena-top{
+  align-items:flex-start;
+  min-height:66px;
+}
+.roulette-lamp{padding-top:12px}
+.roulette-arena-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:12px;
+}
+.roulette-instant-control{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:11px;
+  color:#bed0e2;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.085em;
+  white-space:nowrap;
+  cursor:pointer;
+  user-select:none;
+}
+.roulette-instant-control:hover{color:#f1e7ff}
+.roulette-toggle{
+  display:inline-block;
+  width:39px;
+  height:22px;
+  position:relative;
+  flex:none;
+}
+.roulette-toggle input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  cursor:pointer;
+  z-index:2;
+}
+.roulette-toggle-track{
+  position:absolute;
+  inset:0;
+  border:1px solid #617890;
+  border-radius:99px;
+  background:#0c182a;
+  box-shadow:inset 0 2px 5px #0008;
+  transition:background .18s,border-color .18s;
+}
+.roulette-toggle-track::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:#b7c4d5;
+  box-shadow:0 1px 5px #0008;
+  transition:transform .18s,background .18s;
+}
+.roulette-toggle input:checked + .roulette-toggle-track{
+  background:#624099;
+  border-color:#c494ff;
+}
+.roulette-toggle input:checked + .roulette-toggle-track::after{
+  transform:translateX(17px);
+  background:#f4e9ff;
+}
+.roulette-toggle input:focus-visible + .roulette-toggle-track{
+  outline:2px solid #8edcff;
+  outline-offset:3px;
+}
+.roulette-toggle input:disabled + .roulette-toggle-track{
+  opacity:.5;
+  cursor:not-allowed;
+}
+.roulette-result{
+  max-width:760px;
+}
+.roulette-history{
+  max-width:760px;
+  margin:20px auto 0;
+}
+.roulette-history[hidden]{display:none}
+.roulette-history-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:0 4px 12px;
+  border-bottom:1px solid rgba(123,151,185,.25);
+}
+.roulette-history-heading h2{
+  margin:0;
+  color:#bdd2e7;
+  font-size:11px;
+  line-height:1.4;
+  font-weight:900;
+  letter-spacing:.15em;
+}
+.roulette-history-clear{
+  padding:5px 8px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:#b895e5;
+  font:800 10px/1.4 Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  cursor:pointer;
+}
+.roulette-history-clear:hover,
+.roulette-history-clear:focus-visible{
+  color:white;
+  background:#302b4f;
+}
+.roulette-history-clear:disabled{opacity:.45;cursor:not-allowed}
+.roulette-history-list{
+  display:grid;
+  justify-items:center;
+  gap:7px;
+  margin:11px 0 0;
+  padding:0;
+  list-style:none;
+}
+.roulette-history-entry{
+  width:96%;
+  min-width:0;
+}
+.roulette-history-entry:nth-child(2){width:93%}
+.roulette-history-entry:nth-child(3){width:90%}
+.roulette-history-entry:nth-child(4){width:88%}
+.roulette-history-entry:nth-child(n+5){width:86%}
+.roulette-history-button{
+  width:100%;
+  min-height:61px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 14px;
+  color:#dce8f6;
+  border:1px solid #435b78;
+  border-radius:7px;
+  background:linear-gradient(105deg,#17263b,#111e30);
+  text-align:left;
+  font-family:Arial,Helvetica,sans-serif;
+  cursor:pointer;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.roulette-history-entry:nth-child(n+4) .roulette-history-button{
+  min-height:54px;
+  padding-top:6px;
+  padding-bottom:6px;
+  background:linear-gradient(105deg,#142135,#101b2b);
+}
+.roulette-history-button:hover,
+.roulette-history-button:focus-visible{
+  border-color:#9a81c8;
+  background:linear-gradient(105deg,#2b3558,#1b2c45);
+  transform:translateY(-1px);
+}
+.roulette-history-button:focus-visible{
+  outline:2px solid #8edcff;
+  outline-offset:3px;
+}
+.roulette-history-number{
+  flex:none;
+  width:27px;
+  font:800 11px/1 Arial,Helvetica,sans-serif;
+  letter-spacing:.07em;
+  color:#9a83c6;
+}
+.roulette-history-art{
+  flex:none;
+  width:65px;
+  height:41px;
+  display:grid;
+  place-items:center;
+  border:1px solid #334862;
+  border-radius:4px;
+  background:#101b2b;
+}
+.roulette-history-art img{
+  max-width:61px;
+  max-height:37px;
+  object-fit:contain;
+  filter:drop-shadow(1px 2px 3px #0009);
+}
+.roulette-history-entry:nth-child(n+4) .roulette-history-art{width:53px;height:34px}
+.roulette-history-entry:nth-child(n+4) .roulette-history-art img{max-width:50px;max-height:30px}
+.roulette-history-info{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.roulette-history-info strong{
+  color:#f1f6ff;
+  font-size:clamp(13px,1.2vw,16px);
+  font-weight:900;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.roulette-history-info small{
+  color:#99b0c8;
+  font-size:10px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.roulette-history-entry:nth-child(n+4) .roulette-history-info strong{font-size:13px}
+.roulette-history-tier{flex:none;font-size:16px;min-width:27px;height:27px}
+.roulette-fairness{
+  margin-top:17px;
+  font-size:10px;
+}
+@media(max-width:700px){
+  .roulette-wheel-frame{width:min(100%,520px);margin:14px auto 12px}
+  .roulette-arena-top{min-height:65px}
+  .roulette-lamp{padding-top:8px}
+  .roulette-arena-actions{gap:10px}
+  .roulette-instant-control{font-size:9px;gap:7px;letter-spacing:.025em}
+  .roulette-history{margin-top:17px}
+  .roulette-history-entry,
+  .roulette-history-entry:nth-child(2),
+  .roulette-history-entry:nth-child(3),
+  .roulette-history-entry:nth-child(4),
+  .roulette-history-entry:nth-child(n+5){width:100%}
+  .roulette-history-button{padding:8px 9px;gap:8px}
+  .roulette-history-number{width:18px}
+  .roulette-history-art{width:49px;height:35px}
+  .roulette-history-art img{max-width:46px;max-height:32px}
+  .roulette-history-info strong{font-size:13px}
+}
+@media(max-width:370px){
+  .roulette-instant-control{font-size:8px}
+  .roulette-wedge-count{font-size:8px}
+}
