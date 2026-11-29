@@ -69,7 +69,16 @@
         <section class="roulette-arena" aria-label="Random weapon wheel">
           <div class="roulette-arena-top">
             <span class="roulette-lamp"><span></span> RANDOM WEAPON SELECTER</span>
-            <span id="tickets-label" class="roulette-wedge-count">—</span>
+            <div class="roulette-arena-actions">
+              <span id="tickets-label" class="roulette-wedge-count">—</span>
+              <label class="roulette-instant-control" for="instant-spin">
+                <span>INSTANT SPIN MODE</span>
+                <span class="roulette-toggle">
+                  <input id="instant-spin" type="checkbox" aria-label="Instant spin mode; skip the spinning animation">
+                  <span class="roulette-toggle-track" aria-hidden="true"></span>
+                </span>
+              </label>
+            </div>
           </div>
           <div class="roulette-wheel-frame" id="wheel-frame">
             <div class="roulette-pointer" aria-hidden="true"></div>
@@ -95,6 +104,13 @@
               <a class="roulette-result-link" id="result-link" href="/statistics/">VIEW STATS ↗</a>
             </div>
           </div>
+          <section id="roulette-history" class="roulette-history" aria-label="Spin history" hidden>
+            <div class="roulette-history-heading">
+              <h2>SPIN HISTORY</h2>
+              <button id="clear-spin-history" class="roulette-history-clear" type="button">CLEAR HISTORY</button>
+            </div>
+            <ol id="roulette-history-list" class="roulette-history-list"></ol>
+          </section>
           <p class="roulette-fairness" id="roulette-fairness">Every eligible gun has an equal chance to win.</p>
                   </section>
       </div>

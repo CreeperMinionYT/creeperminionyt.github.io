@@ -20,13 +20,20 @@
   const wheelSize = $('roulette-wheel-size');
   const fairness = $('roulette-fairness');
   const wheelCountCaption = $('wheel-count-caption');
+  const instantSpin = $('instant-spin');
+  const historyPanel = $('roulette-history');
+  const historyList = $('roulette-history-list');
+  const historyClear = $('clear-spin-history');
+  const HISTORY_KEY = 'cm-wheel-history-v1';
+  const HISTORY_LIMIT = 9;
   let openPopupTimer = null;
   let weapons = [], classes = [], selected = new Set(), candidates = [], tickets = [];
   let angle = 0, spinning = false, filterInputs = [], finishTimer = null;
   let selectedWinner = null;
+  let historyIds = [];
 
   function persist() {
-    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value, sizePreferenceVersion:2})); } catch (_) { /* private mode */ }
+    try { localStorage.setItem('cm-wheel-prefs-v1', JSON.stringify({rank: rankInput.value, selected: [...selected], includeAll: unlockAll.checked, size: wheelSize.value, sizePreferenceVersion:2, instant: instantSpin.checked})); } catch (_) { /* private mode */ }
   }
   function stored() {
     try { return JSON.parse(localStorage.getItem('cm-wheel-prefs-v1') || 'null'); } catch (_) { return null; }
@@ -128,7 +135,7 @@
     fairness.textContent = candidates.length > visible
       ? 'Each spin displays ' + visible + ' random guns · Every eligible gun has equal odds'
       : 'All ' + visible + ' eligible guns are visible on this wheel · Equal odds for every gun';
-    hideResult();
+    if (!selectedWinner) hideResult();
     spin.querySelector('span').textContent = 'SPIN';
     spin.querySelector('small').textContent = 'THE WHEEL';
   }
@@ -223,32 +230,115 @@
     ctx.lineWidth = 5; ctx.stroke();
     ctx.restore();
   }
-  function hideResult(){ selectedWinner=null; $('result-placeholder').hidden=false; $('result-active').hidden=true; }
-  function showResult(w) {
-    selectedWinner=w;
-    $('result-weapon-open').setAttribute('aria-label', 'Open details for '+w.weapon);
-    $('result-placeholder').hidden=true; $('result-active').hidden=false;
-    $('result-name').textContent=w.weapon;
-    const meta=$('result-meta');meta.replaceChildren();
-    const tier=String(w.rating||'').toUpperCase();
-    if(tierColors[tier]){const el=document.createElement('span');el.className='roulette-tier';el.style.backgroundColor=tierColors[tier];el.textContent=tier;el.title=`${tier} tier`;meta.append(el);}
-    const other=document.createElement('span');other.textContent=w.class+' · '+w.slot+' · Unlock '+(w.unlock===null?'unknown':w.unlock);meta.append(other);
-    $('result-link').href=`/statistics/?weapon=${encodeURIComponent(w.id)}`;
-    const art=$('result-art');art.replaceChildren();
-    const source=w.thumbnail;
-    if (typeof source === 'string' && (/^https:\/\//i.test(source)||/^\/?assets\//.test(source))) {
-      const img=document.createElement('img');img.src=source.startsWith('assets/')?`/${source}`:source;
-      img.alt=`${w.weapon} thumbnail`;img.loading='lazy';
-      img.addEventListener('error',()=>{img.remove();});art.append(img);
+  function loadHistory() {
+    try {
+      const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      return Array.isArray(value)
+        ? value.filter(id => typeof id === 'string').slice(0, HISTORY_LIMIT)
+        : [];
+    } catch (_) { return []; }
+  }
+  function saveHistory() {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyIds)); }
+    catch (_) { /* Still usable if storage is unavailable. */ }
+  }
+  function imageForWeapon(w, parent) {
+    const source = w.thumbnail;
+    if (typeof source !== 'string' || !(/^https:\/\/|^\/?assets\//i.test(source))) return;
+    const img = document.createElement('img');
+    img.src = source.startsWith('assets/') ? '/' + source : source;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.addEventListener('error', () => img.remove());
+    parent.append(img);
+  }
+  function renderHistory() {
+    historyList.replaceChildren();
+    const previous = historyIds.slice(1)
+      .map(id => weapons.find(w => w.id === id))
+      .filter(Boolean);
+    historyPanel.hidden = previous.length === 0;
+    for (let i = 0; i < previous.length; i++) {
+      const w = previous[i];
+      const item = document.createElement('li');
+      item.className = 'roulette-history-entry';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'roulette-history-button';
+      button.setAttribute('aria-label', 'Open details for previous spin: ' + w.weapon);
+      const ordinal = document.createElement('span');
+      ordinal.className = 'roulette-history-number';
+      ordinal.textContent = String(i + 2).padStart(2, '0');
+      const art = document.createElement('span');
+      art.className = 'roulette-history-art';
+      imageForWeapon(w, art);
+      const info = document.createElement('span');
+      info.className = 'roulette-history-info';
+      const name = document.createElement('strong');
+      name.textContent = w.weapon;
+      const details = document.createElement('small');
+      details.textContent = w.class + ' · ' + w.slot;
+      info.append(name, details);
+      button.append(ordinal, art, info);
+      const tier = String(w.rating || '').toUpperCase();
+      if (tierColors[tier]) {
+        const badge = document.createElement('span');
+        badge.className = 'roulette-tier roulette-history-tier';
+        badge.style.backgroundColor = tierColors[tier];
+        badge.textContent = tier;
+        button.append(badge);
+      }
+      button.addEventListener('click', () => {
+        if (spinning) return;
+        if (openPopupTimer) { clearTimeout(openPopupTimer); openPopupTimer = null; }
+        window.CMWeaponInfo?.open(w.id, {row:w});
+      });
+      item.append(button);
+      historyList.append(item);
     }
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduced) celebrate();
-    if(window.CMWeaponInfo){
-      if(openPopupTimer) clearTimeout(openPopupTimer);
-      openPopupTimer=setTimeout(()=>{
-        openPopupTimer=null;
-        window.CMWeaponInfo.open(w.id,{row:w});
-      },reduced?0:1100);
+  }
+  function recordSpin(w) {
+    historyIds.unshift(w.id);
+    historyIds = historyIds.slice(0, HISTORY_LIMIT);
+    saveHistory();
+    renderHistory();
+  }
+
+  function hideResult(){ selectedWinner=null; $('result-placeholder').hidden=false; $('result-active').hidden=true; }
+  function showResult(w, {restore = false, instant = false} = {}) {
+    selectedWinner = w;
+    $('result-weapon-open').setAttribute('aria-label', 'Open details for ' + w.weapon);
+    $('result-placeholder').hidden = true;
+    $('result-active').hidden = false;
+    $('result-name').textContent = w.weapon;
+    const meta = $('result-meta');
+    meta.replaceChildren();
+    const tier = String(w.rating || '').toUpperCase();
+    if (tierColors[tier]) {
+      const badge = document.createElement('span');
+      badge.className = 'roulette-tier';
+      badge.style.backgroundColor = tierColors[tier];
+      badge.textContent = tier;
+      badge.title = tier + ' tier';
+      meta.append(badge);
+    }
+    const other = document.createElement('span');
+    other.textContent = w.class + ' · ' + w.slot + ' · Unlock ' + (w.unlock === null ? 'unknown' : w.unlock);
+    meta.append(other);
+    $('result-link').href = '/statistics/?weapon=' + encodeURIComponent(w.id);
+    const art = $('result-art');
+    art.replaceChildren();
+    imageForWeapon(w, art);
+    if (restore) return;
+    recordSpin(w);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && !instant) celebrate();
+    if (window.CMWeaponInfo) {
+      if (openPopupTimer) clearTimeout(openPopupTimer);
+      openPopupTimer = setTimeout(() => {
+        openPopupTimer = null;
+        window.CMWeaponInfo.open(w.id, {row:w});
+      }, instant || reduced ? 0 : 1100);
     }
   }
   function celebrate() {
@@ -277,6 +367,8 @@
     rankInput.disabled=value || unlockAll.checked;
     unlockAll.disabled=value;
     wheelSize.disabled=value;
+    instantSpin.disabled=value;
+    historyClear.disabled=value;
     filterInputs.forEach(x=>x.input.disabled=value);
     $('select-all').disabled=value;$('select-none').disabled=value;
     frame.classList.toggle('is-spinning',value);
@@ -290,6 +382,7 @@
     const limit=wheelSize.value==='all'?candidates.length:Number(wheelSize.value);
     tickets=chooseSubset(candidates,Math.min(candidates.length,limit));
     drawWheel();
+    const instant = instantSpin.checked;
     const winningIndex=Math.floor(Math.random()*tickets.length);
     const winningWeapon=tickets[winningIndex];
     setSpinning(true);
@@ -310,19 +403,19 @@
       if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}
       disc.removeEventListener('transitionend',onEnd);
       setSpinning(false);
-      showResult(winningWeapon);
+      showResult(winningWeapon, {instant});
       setMessage(`Selected ${winningWeapon.weapon} from ${candidates.length} eligible weapons.`);
       spin.querySelector('span').textContent='AGAIN';
       spin.querySelector('small').textContent='RE-SPIN';
     };
     const onEnd=e=>{if(e.target===disc&&e.propertyName==='transform')finish();};
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(instant || matchMedia('(prefers-reduced-motion: reduce)').matches){
       disc.style.transform=`rotate(${angle}deg)`;finish();
     }else{
       disc.addEventListener('transitionend',onEnd);
-      disc.style.transition='transform 5800ms cubic-bezier(.1,.74,.1,1)';
+      disc.style.transition='transform 5300ms cubic-bezier(.1,.74,.1,1)';
       disc.style.transform=`rotate(${angle}deg)`;
-      finishTimer=setTimeout(finish,6200);
+      finishTimer=setTimeout(finish,5700);
     }
   }
   $('select-all').addEventListener('click',()=>{if(spinning)return;selected=new Set(classes.map(c=>c.key));filterInputs.forEach(i=>i.input.checked=true);updatePool();persist();});
@@ -331,6 +424,15 @@
   unlockAll.addEventListener('change',()=>{rankInput.disabled=unlockAll.checked;updatePool();persist();});
   wheelSize.addEventListener('change',()=>{updatePool();persist();});
   spin.addEventListener('click',beginSpin);
+  instantSpin.addEventListener('change', persist);
+  historyClear.addEventListener('click', () => {
+    if (spinning) return;
+    if (openPopupTimer) { clearTimeout(openPopupTimer); openPopupTimer = null; }
+    historyIds = [];
+    saveHistory();
+    renderHistory();
+    hideResult();
+  });
   $('result-weapon-open').addEventListener('click',()=>{
     if (selectedWinner && !spinning) {
       window.CMWeaponInfo?.open(selectedWinner.id,{row:selectedWinner});
@@ -363,13 +465,21 @@
       const saved=stored();
       if(saved&&typeof saved.rank==='string')rankInput.value=saved.rank;
       unlockAll.checked=Boolean(saved?.includeAll);
+      instantSpin.checked=Boolean(saved?.instant);
       // Migrate older saved wheel-size settings once; ALL becomes the new default.
       // Future user choices persist normally without resetting rank or categories.
       wheelSize.value = saved?.sizePreferenceVersion === 2 && ['20','40','all'].includes(saved.size)
         ? saved.size : 'all';
       rankInput.disabled=unlockAll.checked;
       selected=new Set(saved&&Array.isArray(saved.selected)?saved.selected.filter(k=>seenClasses.has(k)):classes.map(c=>c.key));
-      createFilterUI();updatePool();
+      createFilterUI();
+      updatePool();
+      historyIds = loadHistory().filter(id => weapons.some(w => w.id === id));
+      if (historyIds.length) {
+        const mostRecent = weapons.find(w => w.id === historyIds[0]);
+        if (mostRecent) showResult(mostRecent, {restore: true});
+      }
+      renderHistory();
     }catch(error){
       console.error('Roulette failed to load:',error);
       eligibleCount.textContent='—';ticketLabel.textContent='DATA UNAVAILABLE';
