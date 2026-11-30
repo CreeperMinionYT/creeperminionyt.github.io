@@ -26,6 +26,7 @@
   ];
   const TIERS = new Set(['S','A','B','C','D','F']);
   const state = {weapons:[], byId:new Map(), selected:{left:null,right:null}, open:null, active:-1, matches:[]};
+  let suppressFocus = false;
 
   const el = (tag,cls,text) => {
     const node = document.createElement(tag);
@@ -251,7 +252,7 @@
       w.weapon.toLowerCase().includes(term) ||
       w.class.toLowerCase().includes(term) ||
       w.slot.toLowerCase().includes(term) ||
-      w.id.includes(norm(term))
+      (norm(term) !== '' && w.id.includes(norm(term)))
     ).slice(0,MAX_RESULTS);
   }
   function openPicker(side){
@@ -288,11 +289,16 @@
     state.selected[side]=w;
     render();
     updateUrl();
-    $('cmp-search-'+side).focus({preventScroll:true});
+    const input=$('cmp-search-'+side);
+    if(document.activeElement !== input){
+      suppressFocus=true;
+      input.focus({preventScroll:true});
+    }
   }
   function setupPicker(side){
     const input=$('cmp-search-'+side),wrap=$('cmp-picker-'+side);
     input.addEventListener('focus',()=>{
+      if(suppressFocus){suppressFocus=false;return;}
       input.select();
       openPicker(side);
     });
