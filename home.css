@@ -104,3 +104,15 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
   html { scroll-behavior: auto; }
   .home-media img, .home-feature-link, .home-play span { transition: none; }
 }
+
+/* Featured Compare Weapons entry keeps the existing three homepage tiles intact. */
+.home-compare-link{
+  grid-column:1/-1;min-height:145px;
+  background:radial-gradient(circle at 90% 20%,rgba(112,207,225,.18),transparent 45%),
+    linear-gradient(112deg,#34294d 0%,#182a43 61%,#132437 100%);
+  border-color:#675a83;
+}
+.home-compare-link strong{color:#f5e9ff;letter-spacing:.07em}
+.home-compare-link .home-tile-description{max-width:700px}
+.home-compare-link:hover{border-color:#be8df2}
+@media(max-width:650px){.home-compare-link{grid-column:auto;min-height:147px}}
