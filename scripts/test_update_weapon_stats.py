@@ -23,7 +23,7 @@ class ImportTests(unittest.TestCase):
                'Torso Mult': '1.20x', 'Limb Mult': '1', 'Penetration': '1.5',
                'Fire Modes': 'Auto / Semi',
                'Country of Origin': 'Example Country', 'Weapon Family': 'Example Family',
-               'Year Developed': 'circa 1945',
+               'Year Introduced': 'circa 1945',
                'Real World Designation': 'Example designation', 'Previous In-Game Names': 'Old name',
                'Historical Information': 'First line\nSecond line', 'In-game Notes': 'Creator note',
                'Description': 'Separate description'}
@@ -40,8 +40,8 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(a['limb_mult'], 1)
         self.assertEqual(a['penetration'], 1.5)
         self.assertEqual(a['fire_modes'], 'Auto / Semi')
-        self.assertEqual(a['year_designed'], 'circa 1945')
-        self.assertNotIn('year_introduced', a)
+        self.assertEqual(a['year_introduced'], 'circa 1945')
+        self.assertNotIn('year_designed', a)
         self.assertEqual(a['historical_information'], 'First line\nSecond line')
         self.assertEqual(a['notes'], 'Creator note')
         self.assertEqual(a['in_game_notes'], a['notes'])
@@ -55,7 +55,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(a['notes'], 'Legacy')
         self.assertEqual(a['in_game_notes'], 'Legacy')
         self.assertIsNone(a['country_of_origin'])
-        self.assertIsNone(a['year_designed'])
+        self.assertIsNone(a['year_introduced'])
         with self.assertRaisesRegex(ValueError, 'Missing required columns'):
             read_csv(sheet(BASE, [{'Weapon': 'Example'}]), require_expanded_schema=True)
 
@@ -65,26 +65,25 @@ class ImportTests(unittest.TestCase):
         self.assertIsNone(a['in_game_notes'])
 
     def test_numeric_year_and_preserved_text(self):
-        a, b = read_csv(sheet(BASE + EXTRA, [{'Weapon': 'A', 'Year Developed': '1947'},
-                                            {'Weapon': 'B', 'Year Developed': '1970s'}]))
-        self.assertEqual(a['year_designed'], 1947)
-        self.assertEqual(b['year_designed'], '1970s')
+        a, b = read_csv(sheet(BASE + EXTRA, [{'Weapon': 'A', 'Year Introduced': '1947'},
+                                            {'Weapon': 'B', 'Year Introduced': '1970s'}]))
+        self.assertEqual(a['year_introduced'], 1947)
+        self.assertEqual(b['year_introduced'], '1970s')
 
-    def test_year_developed_legacy_alias_and_blank(self):
-        headers = ['Year Designed' if h == 'Year Developed' else h for h in BASE + EXTRA]
-        a, b, c = read_csv(sheet(headers, [
-            {'Weapon': 'A', 'Year Designed': '1947'},
-            {'Weapon': 'B', 'Year Designed': 'circa 1950'},
-            {'Weapon': 'C'}]), require_expanded_schema=True)
-        self.assertEqual(a['year_designed'], 1947)
-        self.assertEqual(b['year_designed'], 'circa 1950')
-        self.assertIsNone(c['year_designed'])
-        self.assertNotIn('year_introduced', a)
-        with self.assertRaisesRegex(ValueError, 'Missing required columns: Year Developed'):
-            read_csv(sheet([h for h in BASE + EXTRA if h != 'Year Developed'],
-                           [{'Weapon': 'A'}]), require_expanded_schema=True)
-        with self.assertRaisesRegex(ValueError, 'Duplicate column heading'):
-            read_csv(sheet(BASE + EXTRA + ['Year Designed'], [{'Weapon': 'A'}]))
+    def test_year_introduced_is_not_legacy_development_year(self):
+        for legacy in ('Year Designed', 'Year Developed'):
+            headers = [legacy if h == 'Year Introduced' else h for h in BASE + EXTRA]
+            source = sheet(headers, [{'Weapon': 'A', legacy: '1947'}])
+            with self.assertRaisesRegex(ValueError, 'Missing required columns: Year Introduced'):
+                read_csv(source, require_expanded_schema=True)
+            a, = read_csv(source)
+            self.assertIsNone(a['year_introduced'])
+        a, b = read_csv(sheet(BASE + EXTRA, [
+            {'Weapon': 'A', 'Year Introduced': '1949'}, {'Weapon': 'B'}]),
+            require_expanded_schema=True)
+        self.assertEqual(a['year_introduced'], 1949)
+        self.assertIsNone(b['year_introduced'])
+        self.assertNotIn('year_designed', a)
 
     def test_invalid_input(self):
         with self.assertRaisesRegex(ValueError, 'Duplicate weapon ID'):

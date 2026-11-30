@@ -38,7 +38,7 @@ fields are imported into each weapon record and described in the separate
 - Penetration → `penetration`
 - Fire Modes → `fire_modes`
 - Country of Origin → `country_of_origin`
-- Year Developed (formerly Year Designed) → `year_designed`
+- Year Introduced → `year_introduced` (real-world introduction, not design or development year)
 - Weapon Family → `weapon_family`
 - Real World Designation → `real_world_designation`
 - Previous In-Game Names → `previous_in_game_names`
@@ -46,6 +46,7 @@ fields are imported into each weapon record and described in the separate
 - In-game Notes → `in_game_notes`
 - Description → `description`
 
+Year Introduced is a distinct historical concept from Year Designed/Year Developed. Old development headers are not silently interpreted as introduction dates.
 Missing cells remain null; numerical text with units and approximate years stays text.
 The old `notes` key is a compatibility alias for `in_game_notes` (or legacy Notes
 if the new heading is absent). Description and historical information are separate,
