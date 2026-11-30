@@ -279,7 +279,6 @@
       list.append(button);
     }
     if(!state.matches.length)list.append(el('div','cmp-option-empty','No matching weapons. Try another search.'));
-    const total=state.weapons.length;
     if(state.matches.length===MAX_RESULTS && (!query || state.weapons.filter(w=>w.weapon.toLowerCase().includes(query.toLowerCase())||w.class.toLowerCase().includes(query.toLowerCase())).length>MAX_RESULTS))
       list.append(el('div','cmp-option-footer','KEEP TYPING TO NARROW YOUR SEARCH'));
     list.hidden=false;input.setAttribute('aria-expanded','true');
