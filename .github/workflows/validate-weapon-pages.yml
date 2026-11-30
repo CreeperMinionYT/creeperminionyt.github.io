@@ -7,6 +7,9 @@ on:
       - 'weapons/**'
       - 'scripts/weapon_page_builder.cjs'
       - 'scripts/generate_weapon_pages.cjs'
+      - 'scripts/update_weapon_stats.py'
+      - 'scripts/test_update_weapon_stats.py'
+      - '.github/workflows/validate-weapon-pages.yml'
       - 'content/weapon-stats.json'
       - 'weapons.json'
       - 'sitemap.xml'
@@ -25,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test spreadsheet import compatibility
+        run: python3 -m unittest discover -s scripts -p 'test_update_weapon_stats.py'
       - name: Check JavaScript syntax
         run: |
           node --check scripts/weapon_page_builder.cjs

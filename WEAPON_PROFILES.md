@@ -26,6 +26,34 @@ To verify that committed pages match the current JSON (without editing):
 
     node scripts/generate_weapon_pages.cjs --check
 
+## Master spreadsheet schema (27 columns)
+
+The importer matches normalized header names, not column positions. Existing Statistics
+display columns and all legacy record keys stay unchanged. The following additional
+fields are imported into each weapon record and described in the separate
+`supplemental_columns` metadata array:
+
+- Torso Mult → `torso_mult`
+- Limb Mult → `limb_mult`
+- Penetration → `penetration`
+- Fire Modes → `fire_modes`
+- Year Designed → `year_designed`
+- Country of Origin → `country_of_origin`
+- Weapon Family → `weapon_family`
+- Real World Designation → `real_world_designation`
+- Previous In-Game Names → `previous_in_game_names`
+- Historical Information → `historical_information`
+- In-game Notes → `in_game_notes`
+- Description → `description`
+
+Missing cells remain null; numerical text with units and approximate years stays text.
+The old `notes` key is a compatibility alias for `in_game_notes` (or legacy Notes
+if the new heading is absent). Description and historical information are separate,
+and are not rendered automatically. No new UI sections or stat columns are enabled.
+Both production import workflows require the expanded header set before publishing,
+so a stale CSV export cannot erase supplemental fields. Existing scheduled sync,
+thumbnail precedence, stable weapon IDs and page generation are unchanged.
+
 ## Editorial content
 
 - Stats, unlock ranks, tiers and notes come from content/weapon-stats.json.
