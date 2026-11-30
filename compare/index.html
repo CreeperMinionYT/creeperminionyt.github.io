@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Compare two Phantom Forces guns side by side. Explore weapon stats, tiers, damage, fire rate, reload, handling and more with CreeperMinion's weapon comparison tool.">
+  <meta property="og:title" content="Compare Phantom Forces Weapons | CreeperMinion">
+  <meta property="og:description" content="Two weapons. Every important raw stat. One beautiful head-to-head comparison.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://creeperminionyt.github.io/compare/">
+  <link rel="canonical" href="https://creeperminionyt.github.io/compare/">
+  <title>Compare Phantom Forces Weapons | CreeperMinion</title>
+  <link rel="stylesheet" href="/sidebar.css">
+  <link rel="stylesheet" href="/weapon-info.css">
+  <link rel="stylesheet" href="/compare/compare.css">
+  <script src="/sidebar.js" defer></script>
+  <script src="/weapon-info.js" defer></script>
+  <script src="/compare/compare.js" defer></script>
+</head>
+<body class="cmp-page">
+  <div class="cmp-shell">
+    <header class="cmp-masthead">
+      <a href="/" class="cmp-wordmark" aria-label="CreeperMinion home">CREEPER<span>MINION</span></a>
+      <a class="cmp-database-link" href="/statistics/">WEAPON DATABASE <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <div class="cmp-intro">
+        <p class="cmp-overline"><span class="cmp-signal" aria-hidden="true"></span> PHANTOM FORCES <span class="cmp-overline-divider">//</span> WEAPON INTELLIGENCE</p>
+        <h1>COMPARE <em>WEAPONS</em></h1>
+        <p class="cmp-deck">Two guns. One decisive look at the numbers. Choose your contenders and see where each one stands.</p>
+      </div>
+
+      <div class="cmp-toolbar" aria-label="Comparison controls">
+        <div class="cmp-toolbar-caption"><span class="cmp-toolbar-dot"></span> HEAD-TO-HEAD <span class="cmp-toolbar-muted">/ LIVE DATABASE</span></div>
+        <div class="cmp-toolbar-actions">
+          <button class="cmp-tool-button" id="cmp-swap" type="button" disabled><span aria-hidden="true">⇄</span> SWAP</button>
+          <button class="cmp-tool-button" id="cmp-clear" type="button" disabled>CLEAR</button>
+          <button class="cmp-tool-button cmp-tool-button--accent" id="cmp-share" type="button" disabled><span aria-hidden="true">↗</span> COPY LINK</button>
+        </div>
+      </div>
+      <p id="cmp-status" class="cmp-status" role="status" aria-live="polite">Connecting to the CreeperMinion weapon database…</p>
+
+      <section class="cmp-matchup" aria-label="Choose the two weapons to compare">
+        <div class="cmp-duel">
+          <article class="cmp-column cmp-column--left" aria-label="First weapon">
+            <div class="cmp-hero">
+              <div class="cmp-hero-noise" aria-hidden="true"></div>
+              <div class="cmp-hero-header">
+                <span class="cmp-side-index">01 <span>FIRST WEAPON</span></span>
+                <span class="cmp-side-tag">ALPHA</span>
+              </div>
+              <div class="cmp-picker" id="cmp-picker-left">
+                <label class="cmp-visually-hidden" for="cmp-search-left">Find the first weapon</label>
+                <span class="cmp-search-icon" aria-hidden="true">⌕</span>
+                <input id="cmp-search-left" class="cmp-search" type="search" role="combobox" aria-autocomplete="list"
+                  aria-expanded="false" aria-haspopup="listbox" aria-controls="cmp-options-left"
+                  placeholder="Search for a weapon…" autocomplete="off" spellcheck="false" disabled>
+                <span class="cmp-search-hint" aria-hidden="true">⌄</span>
+                <div class="cmp-options" id="cmp-options-left" role="listbox" aria-label="First weapon results" hidden></div>
+              </div>
+              <div class="cmp-empty-weapon" id="cmp-empty-left">
+                <div class="cmp-target" aria-hidden="true"><span></span></div>
+                <span class="cmp-empty-serial">LOADOUT / SLOT 01</span>
+                <h2>Choose your<br>first contender.</h2>
+                <p>Search the database above to load a weapon.</p>
+              </div>
+              <div class="cmp-selected-weapon" id="cmp-selected-left" hidden>
+                <div class="cmp-weapon-art"><img id="cmp-art-left" alt="" loading="lazy" hidden></div>
+                <div class="cmp-weapon-bottom">
+                  <div class="cmp-weapon-copy">
+                    <p class="cmp-weapon-class" id="cmp-class-left"></p>
+                    <h2 id="cmp-name-left"></h2>
+                    <div class="cmp-weapon-tags" id="cmp-tags-left"></div>
+                  </div>
+                  <button type="button" class="cmp-details-button" id="cmp-details-left">WEAPON DETAILS <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="cmp-glance" id="cmp-glance-left" hidden>
+              <div class="cmp-glance-heading"><span>QUICK READ</span><span>01 / ALPHA</span></div>
+              <div class="cmp-glance-stats" id="cmp-glance-stats-left"></div>
+            </div>
+          </article>
+
+          <div class="cmp-versus" aria-hidden="true"><span>VS</span></div>
+
+          <article class="cmp-column cmp-column--right" aria-label="Second weapon">
+            <div class="cmp-hero">
+              <div class="cmp-hero-noise" aria-hidden="true"></div>
+              <div class="cmp-hero-header">
+                <span class="cmp-side-index">02 <span>SECOND WEAPON</span></span>
+                <span class="cmp-side-tag">BRAVO</span>
+              </div>
+              <div class="cmp-picker" id="cmp-picker-right">
+                <label class="cmp-visually-hidden" for="cmp-search-right">Find the second weapon</label>
+                <span class="cmp-search-icon" aria-hidden="true">⌕</span>
+                <input id="cmp-search-right" class="cmp-search" type="search" role="combobox" aria-autocomplete="list"
+                  aria-expanded="false" aria-haspopup="listbox" aria-controls="cmp-options-right"
+                  placeholder="Search for a weapon…" autocomplete="off" spellcheck="false" disabled>
+                <span class="cmp-search-hint" aria-hidden="true">⌄</span>
+                <div class="cmp-options" id="cmp-options-right" role="listbox" aria-label="Second weapon results" hidden></div>
+              </div>
+              <div class="cmp-empty-weapon" id="cmp-empty-right">
+                <div class="cmp-target" aria-hidden="true"><span></span></div>
+                <span class="cmp-empty-serial">LOADOUT / SLOT 02</span>
+                <h2>Choose your<br>second contender.</h2>
+                <p>Bring another gun into the matchup.</p>
+              </div>
+              <div class="cmp-selected-weapon" id="cmp-selected-right" hidden>
+                <div class="cmp-weapon-art"><img id="cmp-art-right" alt="" loading="lazy" hidden></div>
+                <div class="cmp-weapon-bottom">
+                  <div class="cmp-weapon-copy">
+                    <p class="cmp-weapon-class" id="cmp-class-right"></p>
+                    <h2 id="cmp-name-right"></h2>
+                    <div class="cmp-weapon-tags" id="cmp-tags-right"></div>
+                  </div>
+                  <button type="button" class="cmp-details-button" id="cmp-details-right">WEAPON DETAILS <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="cmp-glance" id="cmp-glance-right" hidden>
+              <div class="cmp-glance-heading"><span>QUICK READ</span><span>02 / BRAVO</span></div>
+              <div class="cmp-glance-stats" id="cmp-glance-stats-right"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cmp-analysis" aria-labelledby="cmp-analysis-title">
+        <div class="cmp-section-heading">
+          <div>
+            <p class="cmp-overline">UNDER THE HOOD <span class="cmp-overline-divider">//</span> DIRECT COMPARISON</p>
+            <h2 id="cmp-analysis-title">THE BREAKDOWN<span>.</span></h2>
+          </div>
+          <span id="cmp-analysis-count" class="cmp-analysis-count">09 METRICS</span>
+        </div>
+        <div class="cmp-awaiting" id="cmp-awaiting">
+          <div class="cmp-awaiting-icon" aria-hidden="true">↔</div>
+          <div><strong>THE MATCHUP IS WAITING.</strong><p>Choose both weapons above to unlock their side-by-side breakdown.</p></div>
+        </div>
+        <div class="cmp-results" id="cmp-results" hidden>
+          <div class="cmp-results-legend">
+            <span class="cmp-key-left"><i></i><span id="cmp-legend-left">ALPHA</span></span>
+            <span>ACTUAL VALUES / PAIRWISE SCALE</span>
+            <span class="cmp-key-right"><span id="cmp-legend-right">BRAVO</span><i></i></span>
+          </div>
+          <div class="cmp-groups" id="cmp-groups"></div>
+          <div class="cmp-source-note">
+            <strong>READ THIS BEFORE DRAWING CONCLUSIONS</strong>
+            <p>All values come directly from the CreeperMinion weapon database. Bars compare only these two reported numbers; they are not game-performance scores. Special formats (pellet counts, burst modes or values with “+”) are shown as written and aren't treated as ordinary measurements. No time-to-kill, damage falloff, or kill-range calculations are made.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="cmp-channel" aria-label="CreeperMinion YouTube">
+        <div><span>FROM STATS TO STRATEGY</span><strong>Numbers tell part of the story. Gameplay tells the rest.</strong></div>
+        <a href="https://www.youtube.com/@creeper_minion" target="_blank" rel="noopener noreferrer">WATCH CREEPERMINION <span aria-hidden="true">↗</span></a>
+      </aside>
+    </main>
+    <footer class="cmp-footer"><span>CREEPERMINION <i>©</i> FAN PROJECT</span><span>Unofficial Phantom Forces resource · Stats may change with game updates.</span></footer>
+  </div>
+</body>
+</html>
