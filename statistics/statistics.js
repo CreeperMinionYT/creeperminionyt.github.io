@@ -89,10 +89,6 @@
     const delta = summary.average ? ((value - summary.average) / Math.abs(summary.average) * 100) : 0;
     element.title = `${Math.abs(delta).toFixed(1)}% ${delta >= 0 ? 'above' : 'below'} reference mean (${summary.n} weapons). ${column.better === 'lower' ? 'Lower is favorable.' : 'Higher is favorable for this raw metric.'}`;
   }
-  function openNotes(row) {
-    // Same weapon popup as Armory and Pick My Weapon.
-    window.CMWeaponInfo?.open(row.id, {row, syncUrl:true});
-  }
   function renderHead() {
     const tr = document.createElement('tr');
     for (const col of state.columns) {
@@ -129,13 +125,6 @@
           link.href = '/weapons/' + encodeURIComponent(row.id) + '/';
           link.setAttribute('aria-label', 'View weapon profile for ' + row.weapon);
           td.append(link);
-          // Keep the existing shared popup available for quick inspection.
-          const info = create('button','stats-details-button','ⓘ');
-          info.type = 'button';
-          info.title = 'Quick details, notes and videos for ' + row.weapon;
-          info.setAttribute('aria-label', info.title);
-          info.addEventListener('click', () => openNotes(row));
-          td.append(info);
         } else if (col.type === 'image') {
           const source = row.thumbnail || state.art.get(row.id)?.image;
           if (typeof source === 'string' && (/^https:\/\//i.test(source) || /^(?:assets\/|\/assets\/)/.test(source))) {
@@ -205,15 +194,16 @@
       } catch (error) { console.warn('Optional armory images unavailable:', error); }
       setOptions(slotSelect, state.rows.map(w => w.slot));
       setOptions(classSelect, state.rows.map(w => w.class));
+      // Existing incoming weapon links prefill the search instead of opening a popup.
+      const requested = new URLSearchParams(location.search).get('weapon');
+      const first = state.rows.find(w => w.id === normId(requested));
+      if (first) search.value = first.weapon;
       render();
       const sheetUrl = data.sheet_url;
       if (typeof sheetUrl === 'string' && /^https:\/\//.test(sheetUrl)) {
         const link = create('a','','View master Google Sheet ↗'); link.href=sheetUrl; link.target='_blank'; link.rel='noopener noreferrer';
         $('stats-source').append(link);
       }
-      const requested = new URLSearchParams(location.search).get('weapon');
-      const first = state.rows.find(w => w.id === normId(requested));
-      if (first) openNotes(first);
     } catch (error) {
       console.error('Statistics database failed to load:', error);
       count.textContent = 'Statistics currently unavailable';
