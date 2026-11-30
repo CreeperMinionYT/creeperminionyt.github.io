@@ -21,10 +21,8 @@ const safeImg=x=>{
    ? s.startsWith('/')?s:'/'+s : '';
 };
 const safeVideo=x=>{
- try{
-  const u=new URL(x);
-  return u.protocol==='https:'&&['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)?u.href:'';
- }catch{return '';}
+ const s=String(x||'').trim();
+ return /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/|youtu\.be\/)/i.test(s)?s:'';
 };
 const tiers={S:1,A:1,B:1,C:1,D:1,F:1};
 const badge=w=>tiers[String(w.rating||'').toUpperCase()]
