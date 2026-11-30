@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://creeperminionyt.github.io/sitemap.xml
+Sitemap: https://creeperminion.com/sitemap.xml
