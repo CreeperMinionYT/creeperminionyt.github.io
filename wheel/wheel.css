@@ -618,3 +618,10 @@ body.roulette-page::before{
   .roulette-instant-control{font-size:8px}
   .roulette-wedge-count{font-size:8px}
 }
+
+/* Small profile link, without changing the existing winner card behavior. */
+.roulette-result-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
+.roulette-result-actions .roulette-result-link{text-align:center;border-radius:4px}
+.roulette-result-profile{border-color:#6c7f9c!important;color:#b7dcf0!important;background:#19283e}
+.roulette-result-profile:hover{background:#2a405d}
+@media(max-width:700px){.roulette-result-active{flex-wrap:wrap}.roulette-result-actions{width:100%;flex-direction:row}.roulette-result-actions .roulette-result-link{flex:1;font-size:9px}}
