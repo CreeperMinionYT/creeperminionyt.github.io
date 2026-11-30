@@ -53,6 +53,70 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<a href="/compare/">Compare Weapons</a><a href="https://www.youtube.com/@creeper_minion" rel="noopener noreferrer" target="_blank">YouTube ↗</a></footer>\n'+
  '</div></body></html>\n';
 };
+// Similarity uses the game's current canonical stats, never unlock rank or tier.
+// These are deliberately broad relative tolerances, not claims about recoil or TTK.
+const SIMILARITY_METRICS=[
+ ['max_damage',.25,1.3],['min_damage',.30,1.3],['headshot_mult',.30,.8],
+ ['range',.40,1.15],['fire_rate',.35,1.35],['muzzle_velocity',.35,.65],
+ ['magazine_size',.45,.85],['reload_speed',.35,.7],['walk_speed',.12,.85]
+];
+// Curated in-game families; keep the IDs explicit to avoid accidental prefix matches.
+// Related variants can cross classes. Only present database records are used.
+const WEAPON_FAMILIES=[
+ ['ak47','akm','ak74','ak103','ak105','aks74u','rpk','rpk74'],
+ ['ak12','ak12m','ak12u','ak12br','ak15','ak19','ak308','rpk12','rpk16','svk12'],
+ ['ar36','ar36k','ar36c','iar36'],['m16a1','m16a3','m16a4','m16a2e2acr','m4','m4a1','c7a2','c8a3'],
+ ['mk16socom','mk16socomsc','mk16socomcqb','mk17socom','mk17ultralight','mk20ssr'],
+ ['fal5000','fal5063para','falo5041','sa58osw','sa58spr','falparashorty'],
+ ['uara1','uara3','uara3para','uara3m2','uarhbar'],
+ ['famasf1','famasg2','famascommando'],['msbsb','msbsc'],
+ ['l85a2','l85a3','l22a2','l86a2lsw'],['m416','m416c','m417a2','m27iar'],
+ ['vz806','vz808','vz806br','vz806pps'],['ia2ar','ia2br','ia2smg'],
+ ['m14','m21'],['neowulfecr','neowulftcr'],['asval','sr3m','vssvintorez'],
+ ['smx9','smx9k','smx9sd','smx10','smx910'],['tar21','x95r','x95smg'],
+ ['pkm','pkppecheneg','pkpbychok','aek999'],['aek971','aek973s'],
+ ['spearlt','virtus','rattler'],['qbz95','qbz97a','qjb95lsw']
+];
+// Specific creator-curated relationships take precedence over calculated matches.
+// Add verified sidegrades here as research warrants; no external spreadsheet dependency.
+const SIMILARITY_OVERRIDES={
+ ak47:['ak74','akm'],ak74:['ak47','akm'],akm:['ak47','ak74']
+};
+const similarityNumber=value=>{
+ if(value===null||value===undefined||String(value).trim()==='')return null;
+ const match=String(value).replace(/,/g,'').trim().match(/^([+-]?\d+(?:\.\d+)?)(?:\s*(?:x|s))?$/i);
+ const n=match?Number(match[1]):NaN;
+ return Number.isFinite(n)&&n>0?n:null;
+};
+function similarityDistance(a,b){
+ let sum=0,weights=0,matched=0;
+ for(const [key,tolerance,weight] of SIMILARITY_METRICS){
+  const x=similarityNumber(a[key]),y=similarityNumber(b[key]);
+  if(x===null||y===null)continue;
+  const delta=Math.min(3,Math.abs(Math.log(x/y))/Math.log(1+tolerance));
+  sum+=weight*delta*delta;weights+=weight;matched++;
+ }
+ if(matched<5)return Infinity;
+ const family=WEAPON_FAMILIES.some(ids=>ids.includes(a.id)&&ids.includes(b.id));
+ // Same class is a small preference, not a restriction. Missing stats never count as zero.
+ return Math.sqrt(sum/weights)+.12*(SIMILARITY_METRICS.length-matched)+(a.class===b.class?0:.15)-(family?.35:0);
+}
+function similarWeapons(w,all){
+ const candidates=all.filter(x=>x.id!==w.id&&x.slot===w.slot);
+ const selected=[];
+ const add=x=>{if(x&&!selected.some(y=>y.id===x.id)&&selected.length<4)selected.push(x);};
+ for(const id of SIMILARITY_OVERRIDES[w.id]||[])add(candidates.find(x=>x.id===id));
+ const ranked=candidates.map(x=>({x,score:similarityDistance(w,x)}))
+  .filter(r=>Number.isFinite(r.score))
+  .sort((a,b)=>a.score-b.score||a.x.id.localeCompare(b.x.id));
+ for(const r of ranked)add(r.x);
+ // Sparse data: show known family variants, not arbitrary unlock-rank neighbors.
+ if(selected.length<4){
+  for(const x of candidates.filter(x=>WEAPON_FAMILIES.some(ids=>ids.includes(w.id)&&ids.includes(x.id))).sort((a,b)=>a.id.localeCompare(b.id)))add(x);
+ }
+ return selected;
+}
+
 function makeProfile(w,all,curated){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
  const description=w.weapon+' Phantom Forces '+classText+
@@ -77,10 +141,9 @@ function makeProfile(w,all,curated){
  videos.map(v=>'<a class="wp-video" href="'+e(safeVideo(v.url))+'" target="_blank" rel="noopener noreferrer">'+
  '<span aria-hidden="true">▶</span><strong>'+e(v.title)+'</strong><span>WATCH ↗</span></a>').join('')+
  '</div></section>':'';
- const peers=all.filter(x=>x.id!==w.id && x.class===w.class && x.slot===w.slot)
-  .sort((a,b)=>Math.abs(Number(a.unlock_rank??0)-Number(w.unlock_rank??0))-Math.abs(Number(b.unlock_rank??0)-Number(w.unlock_rank??0))||a.weapon.localeCompare(b.weapon)).slice(0,4);
+ const peers=similarWeapons(w,all);
  const related=peers.length?'<section class="wp-section" aria-labelledby="wp-related">'+
- '<div class="wp-section-row"><div><p class="wp-kicker">MORE FROM THIS CLASS</p><h2 id="wp-related">'+e(w.class||'Related weapons')+'</h2></div>'+
+ '<div class="wp-section-row"><div><p class="wp-kicker">WEAPON LIBRARY</p><h2 id="wp-related">Similar Weapons</h2></div>'+
  '<a href="/weapons/">ALL WEAPONS ↗</a></div><div class="wp-related">'+
  peers.map(x=>'<a class="wp-related-card" href="'+href(x)+'">'+
  '<span class="wp-related-art">'+(safeImg(x.thumbnail)?'<img loading="lazy" src="'+e(safeImg(x.thumbnail))+'" alt="">':'◇')+'</span>'+
@@ -148,4 +211,4 @@ function generateSite(db,curated){
  files['weapons/manifest.json']=JSON.stringify({schema_version:1,weapon_ids:all.map(w=>w.id)},null,2)+'\n';
  return files;
 }
-module.exports={generateSite,makeProfile,makeLibrary};
+module.exports={generateSite,makeProfile,makeLibrary,similarWeapons};
