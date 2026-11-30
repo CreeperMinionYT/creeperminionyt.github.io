@@ -125,14 +125,17 @@
         const td = document.createElement('td');
         const val = row[col.key];
         if (col.key === 'weapon') {
-          const button = create('button','stats-name-link',row.weapon); button.type='button';
-          button.setAttribute('aria-label',`Open notes for ${row.weapon}`);
-          button.addEventListener('click', () => openNotes(row)); td.append(button);
-          const profile = create('a','stats-profile-link','↗');
-          profile.href = '/weapons/' + encodeURIComponent(row.id) + '/';
-          profile.title = 'Open ' + row.weapon + ' weapon profile';
-          profile.setAttribute('aria-label', 'View full weapon profile for ' + row.weapon);
-          td.append(profile);
+          const link = create('a','stats-name-link',row.weapon);
+          link.href = '/weapons/' + encodeURIComponent(row.id) + '/';
+          link.setAttribute('aria-label', 'View weapon profile for ' + row.weapon);
+          td.append(link);
+          // Keep the existing shared popup available for quick inspection.
+          const info = create('button','stats-details-button','ⓘ');
+          info.type = 'button';
+          info.title = 'Quick details, notes and videos for ' + row.weapon;
+          info.setAttribute('aria-label', info.title);
+          info.addEventListener('click', () => openNotes(row));
+          td.append(info);
         } else if (col.type === 'image') {
           const source = row.thumbnail || state.art.get(row.id)?.image;
           if (typeof source === 'string' && (/^https:\/\//i.test(source) || /^(?:assets\/|\/assets\/)/.test(source))) {

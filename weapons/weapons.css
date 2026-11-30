@@ -139,12 +139,6 @@ body.wp-page{
 .wp-stat:nth-last-child(-n+3){border-bottom:0}
 .wp-stat dt{font-size:11px;font-weight:800;color:#9ab0c7}
 .wp-stat dd{font-size:clamp(16px,2vw,24px);font-weight:900;margin:0;text-align:right;color:#f5f9ff;overflow-wrap:anywhere}
-.wp-overview{
- margin-top:16px;padding:19px 23px;border:1px solid #324b66;border-radius:7px;
- background:linear-gradient(120deg,#19273c,#132034);
-}
-.wp-overview h3{margin:0 0 10px;color:#c2a0ee;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.wp-overview p{margin:0;color:#c0cfdd;font-size:13px;line-height:1.75}
 .wp-notes{padding:25px;border:1px solid #44627c;border-left:3px solid #b88ce9;border-radius:7px;background:#19283a;white-space:pre-line;line-height:1.75;color:#d9e5f0}
 .wp-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .wp-video{

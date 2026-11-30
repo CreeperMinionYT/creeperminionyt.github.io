@@ -12,14 +12,12 @@
   const items = [
     { label: 'Home', href: '/' },
     { label: 'Armory', href: '/armory/' },
-    { label: 'Pick My Weapon', href: '/wheel/' },
-    { label: 'Builds', soon: true },
-    { label: 'Tier Lists', soon: true },
-    { label: 'Statistics', href: '/statistics/' },
     { label: 'Weapon Library', href: '/weapons/' },
-    { label: 'Compare Weapons', href: '/compare/' }
-  ];
-  // EDIT HERE: Swap this destination if your YouTube channel URL changes.
+    { label: 'Compare Weapons', href: '/compare/' },
+    { label: 'Weapon Statistics', href: '/statistics/' },
+    { label: 'Builds', soon: true },
+    { label: 'Tier Lists', soon: true }
+  ];  // EDIT HERE: Swap this destination if your YouTube channel URL changes.
   const channelUrl = 'https://www.youtube.com/@creeper_minion';
   const toggle = document.createElement('button');
   toggle.id = 'cm-menu-toggle';
@@ -63,7 +61,7 @@
       element.className = 'cm-nav-link';
       element.textContent = item.label;
       element.href = item.href;
-      if (currentPath === item.href) element.setAttribute('aria-current', 'page');
+      if (currentPath === item.href || (item.href === '/weapons/' && currentPath.startsWith('/weapons/'))) element.setAttribute('aria-current', 'page');
       element.addEventListener('click', () => setOpen(false));
     }
     nav.append(element);
