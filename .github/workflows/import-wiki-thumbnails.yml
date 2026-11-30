@@ -42,7 +42,7 @@ jobs:
           SHEET_CSV_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pub?gid=0&single=true&output=csv
           SHEET_VIEW_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pubhtml?gid=0&single=true
         run: |
-          python scripts/update_weapon_stats.py --url "$SHEET_CSV_URL" --sheet-link "$SHEET_VIEW_URL"
+          python scripts/update_weapon_stats.py --url "$SHEET_CSV_URL" --sheet-link "$SHEET_VIEW_URL" --require-expanded-schema
       - name: Regenerate weapon profiles after thumbnail updates
         run: node scripts/generate_weapon_pages.cjs
       - name: Commit thumbnails, database and generated profiles

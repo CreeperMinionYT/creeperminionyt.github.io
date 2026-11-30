@@ -37,12 +37,12 @@ jobs:
           SHEET_CSV_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pub?gid=0&single=true&output=csv
           SHEET_VIEW_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pubhtml?gid=0&single=true
         run: |
-          # Existing Python importer validates all 14 required column headings,
-          # handles optional Notes and Weapon ID, and rejects duplicate IDs.
+          # Validate the expanded sheet headers and stable legacy fields.
+          # Reject stale/incomplete exports rather than dropping supplemental data.
           # Failure stops here: invalid source data won't be published.
           python3 scripts/update_weapon_stats.py \
             --url "$SHEET_CSV_URL" \
-            --sheet-link "$SHEET_VIEW_URL"
+            --sheet-link "$SHEET_VIEW_URL" --require-expanded-schema
 
       - name: Generate weapon profiles and sitemap
         run: node scripts/generate_weapon_pages.cjs
