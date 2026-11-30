@@ -53,15 +53,14 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<a href="/compare/">Compare Weapons</a><a href="https://www.youtube.com/@creeper_minion" rel="noopener noreferrer" target="_blank">YouTube ↗</a></footer>\n'+
  '</div></body></html>\n';
 };
-// Similarity uses the game's current canonical stats, never unlock rank or tier.
-// These are deliberately broad relative tolerances, not claims about recoil or TTK.
+// Similarity uses the game's canonical stats, not unlock rank or tier.
+// Relative tolerances are editorial heuristics, not recoil or TTK estimates.
 const SIMILARITY_METRICS=[
  ['max_damage',.25,1.3],['min_damage',.30,1.3],['headshot_mult',.30,.8],
  ['range',.40,1.15],['fire_rate',.35,1.35],['muzzle_velocity',.35,.65],
  ['magazine_size',.45,.85],['reload_speed',.35,.7],['walk_speed',.12,.85]
 ];
-// Curated in-game families; keep the IDs explicit to avoid accidental prefix matches.
-// Related variants can cross classes. Only present database records are used.
+// Explicit in-game family groups; no accidental prefix matching.
 const WEAPON_FAMILIES=[
  ['ak47','akm','ak74','ak103','ak105','aks74u','rpk','rpk74'],
  ['ak12','ak12m','ak12u','ak12br','ak15','ak19','ak308','rpk12','rpk16','svk12'],
@@ -77,8 +76,7 @@ const WEAPON_FAMILIES=[
  ['pkm','pkppecheneg','pkpbychok','aek999'],['aek971','aek973s'],
  ['spearlt','virtus','rattler'],['qbz95','qbz97a','qjb95lsw']
 ];
-// Specific creator-curated relationships take precedence over calculated matches.
-// Add verified sidegrades here as research warrants; no external spreadsheet dependency.
+// Verified sidegrades can be added here. No external spreadsheet dependency.
 const SIMILARITY_OVERRIDES={
  ak47:['ak74','akm'],ak74:['ak47','akm'],akm:['ak47','ak74']
 };
@@ -88,6 +86,7 @@ const similarityNumber=value=>{
  const n=match?Number(match[1]):NaN;
  return Number.isFinite(n)&&n>0?n:null;
 };
+const sameFamily=(a,b)=>WEAPON_FAMILIES.some(ids=>ids.includes(a.id)&&ids.includes(b.id));
 function similarityDistance(a,b){
  let sum=0,weights=0,matched=0;
  for(const [key,tolerance,weight] of SIMILARITY_METRICS){
@@ -97,8 +96,8 @@ function similarityDistance(a,b){
   sum+=weight*delta*delta;weights+=weight;matched++;
  }
  if(matched<5)return Infinity;
- const family=WEAPON_FAMILIES.some(ids=>ids.includes(a.id)&&ids.includes(b.id));
- // Same class is a small preference, not a restriction. Missing stats never count as zero.
+ const family=sameFamily(a,b);
+ // Same class is a modest preference, not a restriction.
  return Math.sqrt(sum/weights)+.12*(SIMILARITY_METRICS.length-matched)+(a.class===b.class?0:.15)-(family?.35:0);
 }
 function similarWeapons(w,all){
@@ -107,12 +106,12 @@ function similarWeapons(w,all){
  const add=x=>{if(x&&!selected.some(y=>y.id===x.id)&&selected.length<4)selected.push(x);};
  for(const id of SIMILARITY_OVERRIDES[w.id]||[])add(candidates.find(x=>x.id===id));
  const ranked=candidates.map(x=>({x,score:similarityDistance(w,x)}))
-  .filter(r=>Number.isFinite(r.score))
+  .filter(r=>Number.isFinite(r.score)&&(r.score<=1.55||sameFamily(w,r.x)))
   .sort((a,b)=>a.score-b.score||a.x.id.localeCompare(b.x.id));
  for(const r of ranked)add(r.x);
- // Sparse data: show known family variants, not arbitrary unlock-rank neighbors.
+ // Sparse data: prefer known family variants over arbitrary unlock-rank neighbors.
  if(selected.length<4){
-  for(const x of candidates.filter(x=>WEAPON_FAMILIES.some(ids=>ids.includes(w.id)&&ids.includes(x.id))).sort((a,b)=>a.id.localeCompare(b.id)))add(x);
+  for(const x of candidates.filter(x=>sameFamily(w,x)).sort((a,b)=>a.id.localeCompare(b.id)))add(x);
  }
  return selected;
 }

@@ -43,7 +43,7 @@ separately before removing it.
 
 ## Similar weapons
 
-The existing four-card section ranks comparable weapons using relative differences in the nine canonical statistics, with a modest class preference and curated in-game weapon families. Unlock rank and tier do not affect similarity. Matches may cross classes within the same slot. Missing values are not treated as zero, and sparse records are not filled with arbitrary unlock-rank neighbors. Specific verified sidegrades can be added to `SIMILARITY_OVERRIDES` in `scripts/weapon_page_builder.cjs`; general families are in `WEAPON_FAMILIES`. The Blissey Sheet is a research reference, not a runtime source; no community builds or commentary are copied. Rankings update automatically on each normal database sync. Recoil, fire mode and other unrecorded mechanics are not modeled.
+The existing card layout shows up to four comparable weapons using relative differences in the nine canonical statistics, a modest class preference and explicit in-game weapon families. Unlock rank and tier do not affect similarity. Matches may cross classes within the same slot. Missing values are not treated as zero; weaker matches are omitted rather than filling the grid arbitrarily. Specific verified sidegrades can be added to `SIMILARITY_OVERRIDES` in `scripts/weapon_page_builder.cjs`; general families are in `WEAPON_FAMILIES`. The Blissey Sheet is a research reference, not a runtime source; no community builds or commentary are copied. Rankings update automatically on each normal database sync. Recoil, fire mode and other unrecorded mechanics are not modeled.
 
 ## Search indexing
 
