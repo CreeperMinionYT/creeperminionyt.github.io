@@ -116,3 +116,10 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
 .home-compare-link .home-tile-description{max-width:700px}
 .home-compare-link:hover{border-color:#be8df2}
 @media(max-width:650px){.home-compare-link{grid-column:auto;min-height:147px}}
+
+/* Searchable, individually linked weapon profiles. The existing cards are untouched. */
+.home-library-link{grid-column:1/-1;min-height:145px;background:radial-gradient(circle at 87% 35%,rgba(132,225,237,.14),transparent 40%),linear-gradient(110deg,#1c3048,#18223e 65%,#2b2948);border-color:#536e8b}
+.home-library-link strong{color:#e6efff;letter-spacing:.06em}
+.home-library-link .home-tile-description{max-width:690px}
+.home-library-link:hover{border-color:#9cdeeb}
+@media(max-width:650px){.home-library-link{grid-column:auto}}

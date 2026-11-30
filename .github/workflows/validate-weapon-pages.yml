@@ -1,0 +1,34 @@
+# Ensure committed weapon profiles and sitemap match the canonical source.
+name: Validate weapon profiles
+
+on:
+  pull_request:
+    paths:
+      - 'weapons/**'
+      - 'scripts/weapon_page_builder.cjs'
+      - 'scripts/generate_weapon_pages.cjs'
+      - 'content/weapon-stats.json'
+      - 'weapons.json'
+      - 'sitemap.xml'
+      - '.github/workflows/sync-weapon-stats.yml'
+      - '.github/workflows/import-wiki-thumbnails.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/weapon_page_builder.cjs
+          node --check scripts/generate_weapon_pages.cjs
+          node --check weapons/library.js
+      - name: Verify every weapon page and sitemap
+        run: node scripts/generate_weapon_pages.cjs --check

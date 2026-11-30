@@ -326,6 +326,7 @@
     other.textContent = w.class + ' · ' + w.slot + ' · Unlock ' + (w.unlock === null ? 'unknown' : w.unlock);
     meta.append(other);
     $('result-link').href = '/statistics/?weapon=' + encodeURIComponent(w.id);
+    $('result-profile-link').href = '/weapons/' + encodeURIComponent(w.id) + '/';
     const art = $('result-art');
     art.replaceChildren();
     imageForWeapon(w, art);

@@ -44,16 +44,21 @@ jobs:
             --url "$SHEET_CSV_URL" \
             --sheet-link "$SHEET_VIEW_URL"
 
-      - name: Check whether anything changed
+      - name: Generate weapon profiles and sitemap
+        run: node scripts/generate_weapon_pages.cjs
+
+      - name: Stage changes and detect updates
         id: diff
         shell: bash
         run: |
-          if git diff --quiet -- content/weapon-stats.json; then
+          # Staging is necessary to detect brand-new and deleted weapon pages.
+          git add -A -- content/weapon-stats.json weapons sitemap.xml
+          if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
-            echo 'No changes in Google Sheet data.'
+            echo 'No changes to weapon data or generated profiles.'
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
-            echo 'Weapon statistics changed.'
+            echo 'Weapon data, pages or sitemap changed.'
           fi
 
       - name: Save the updated canonical database
@@ -62,8 +67,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add content/weapon-stats.json
-          git commit -m 'Sync weapon statistics from published Google Sheet'
+          git commit -m 'Sync weapon data, weapon profiles and sitemap'
           git push origin HEAD:main
 
       - name: Rebuild GitHub Pages from main
