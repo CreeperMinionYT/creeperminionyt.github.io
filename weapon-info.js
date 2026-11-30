@@ -197,6 +197,8 @@
     const id = cleanId(record?.id || curated?.id || name);
     const onStatisticsPage = location.pathname === '/statistics' || location.pathname.startsWith('/statistics/');
     if (record && !onStatisticsPage) actions.append(link('STATISTICS ↗', '/statistics/?weapon=' + encodeURIComponent(id), false));
+    const onComparePage = location.pathname === '/compare' || location.pathname.startsWith('/compare/');
+    if (record && !onComparePage) actions.append(link('COMPARE ↗', '/compare/?left=' + encodeURIComponent(id), false));
     if (curated) actions.append(link('FIND IN ARMORY ↗', '/armory/?weapon=' + encodeURIComponent(id), false));
     if (actions.childElementCount) dialog.append(actions);
   }
