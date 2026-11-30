@@ -39,10 +39,9 @@ SUPPLEMENTAL_FIELDS = [
     ('Limb Mult', 'limb_mult', 'number'),
     ('Penetration', 'penetration', 'number'),
     ('Fire Modes', 'fire_modes', 'text'),
-    ('Year Designed', 'year_designed', 'number'),
     ('Country of Origin', 'country_of_origin', 'text'),
+    ('Year Developed', 'year_designed', 'number'),
     ('Weapon Family', 'weapon_family', 'text'),
-    ('Year Developed', 'year_introduced', 'number'),
     ('Real World Designation', 'real_world_designation', 'text'),
     ('Previous In-Game Names', 'previous_in_game_names', 'text'),
     ('Historical Information', 'historical_information', 'text'),
@@ -55,8 +54,9 @@ OPTIONAL_FIELDS = {'Rating'}  # Keep sync working before the Rating column is ad
 def normalize_header(name):
     # Columns may be moved; normalize case, surrounding whitespace and separators.
     key = re.sub(r'[\s_-]+', ' ', name.strip().casefold())
-    # Year Developed is the current sheet label; Year Introduced is also accepted.
-    return 'year developed' if key == 'year introduced' else key
+    # The sheet now has one historical year field. Keep the existing JSON key
+    # and accept the former Year Designed header in older exports.
+    return 'year developed' if key == 'year designed' else key
 
 def column_map(fieldnames):
     cols = {}

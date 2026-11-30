@@ -26,7 +26,7 @@ To verify that committed pages match the current JSON (without editing):
 
     node scripts/generate_weapon_pages.cjs --check
 
-## Master spreadsheet schema (28 columns)
+## Master spreadsheet schema (27 columns)
 
 The importer matches normalized header names, not column positions. Existing Statistics
 display columns and all legacy record keys stay unchanged. The following additional
@@ -37,10 +37,9 @@ fields are imported into each weapon record and described in the separate
 - Limb Mult → `limb_mult`
 - Penetration → `penetration`
 - Fire Modes → `fire_modes`
-- Year Designed → `year_designed`
 - Country of Origin → `country_of_origin`
+- Year Developed (formerly Year Designed) → `year_designed`
 - Weapon Family → `weapon_family`
-- Year Developed (also accepts Year Introduced) → `year_introduced`
 - Real World Designation → `real_world_designation`
 - Previous In-Game Names → `previous_in_game_names`
 - Historical Information → `historical_information`
