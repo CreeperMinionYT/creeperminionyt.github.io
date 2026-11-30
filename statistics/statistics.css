@@ -165,3 +165,8 @@ thead th { text-align: center !important; }
 .stats-class-revolver       { --class-color: #b4a3d8; }
 .stats-class-other          { --class-color: #c0c68a; }
 .stats-class-special        { --class-color: #d4a5a5; }
+
+/* Permanent weapon profiles alongside the existing weapon-name popup. */
+.stats-profile-link{display:inline-flex;align-items:center;justify-content:center;margin-left:7px;padding:1px 3px;color:#99cbdc!important;text-decoration:none;font-size:13px;font-weight:900;vertical-align:middle}
+.stats-profile-link:hover,.stats-profile-link:focus-visible{color:#fff!important;background:#355573;outline-offset:2px}
+.stats-help a{color:#c39af0!important;text-decoration:underline;text-underline-offset:3px}
