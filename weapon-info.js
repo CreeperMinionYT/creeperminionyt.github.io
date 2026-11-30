@@ -195,6 +195,7 @@
 
     const actions = node('div', 'cmwi-actions');
     const id = cleanId(record?.id || curated?.id || name);
+    if (record) actions.append(link('WEAPON PROFILE ↗', '/weapons/' + encodeURIComponent(id) + '/', false));
     const onStatisticsPage = location.pathname === '/statistics' || location.pathname.startsWith('/statistics/');
     if (record && !onStatisticsPage) actions.append(link('STATISTICS ↗', '/statistics/?weapon=' + encodeURIComponent(id), false));
     const onComparePage = location.pathname === '/compare' || location.pathname.startsWith('/compare/');
