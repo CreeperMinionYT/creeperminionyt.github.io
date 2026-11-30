@@ -2906,7 +2906,7 @@
     },
     {
       "id": "mk11mod2",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mk11mod2.webp",
       "weapon": "MK11 MOD 2",
       "rating": "B",
       "unlock_rank": 3,
@@ -3780,7 +3780,7 @@
     },
     {
       "id": "model700",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/model700.webp",
       "weapon": "MODEL 700",
       "rating": "C",
       "unlock_rank": 12,
@@ -3799,7 +3799,7 @@
     },
     {
       "id": "cslr3",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/cslr3.webp",
       "weapon": "CS/LR-3",
       "rating": "D",
       "unlock_rank": 26,
@@ -3818,7 +3818,7 @@
     },
     {
       "id": "aws",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/aws.webp",
       "weapon": "AWS",
       "rating": "B",
       "unlock_rank": 41,
@@ -3837,7 +3837,7 @@
     },
     {
       "id": "bfg50",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/bfg50.webp",
       "weapon": "BFG-50",
       "rating": "D",
       "unlock_rank": 65,
@@ -3856,7 +3856,7 @@
     },
     {
       "id": "awm",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/awm.webp",
       "weapon": "AWM",
       "rating": "A",
       "unlock_rank": 82,
@@ -3875,7 +3875,7 @@
     },
     {
       "id": "trg42",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/trg42.webp",
       "weapon": "TRG-42",
       "rating": "B",
       "unlock_rank": 84,
@@ -3894,7 +3894,7 @@
     },
     {
       "id": "mosinnagant",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mosinnagant.webp",
       "weapon": "MOSIN NAGANT",
       "rating": "A",
       "unlock_rank": 91,
@@ -3913,7 +3913,7 @@
     },
     {
       "id": "dragunovsvds",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/dragunovsvds.webp",
       "weapon": "DRAGUNOV SVDS",
       "rating": "B",
       "unlock_rank": 104,
@@ -3932,7 +3932,7 @@
     },
     {
       "id": "m110a1csass",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m110a1csass.webp",
       "weapon": "M110A1 CSASS",
       "rating": "A",
       "unlock_rank": 110,
@@ -3951,7 +3951,7 @@
     },
     {
       "id": "cslr4a",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/cslr4a.webp",
       "weapon": "CS/LR-4A",
       "rating": "C",
       "unlock_rank": 117,
@@ -3970,7 +3970,7 @@
     },
     {
       "id": "thefix",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/thefix.webp",
       "weapon": "THE FIX",
       "rating": "S",
       "unlock_rank": 124,
@@ -3989,7 +3989,7 @@
     },
     {
       "id": "m1903",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m1903.webp",
       "weapon": "M1903",
       "rating": "B",
       "unlock_rank": 136,
@@ -4008,7 +4008,7 @@
     },
     {
       "id": "k14",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/k14.webp",
       "weapon": "K14",
       "rating": "C",
       "unlock_rank": 138,
@@ -4027,7 +4027,7 @@
     },
     {
       "id": "rcs1022",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rcs1022.webp",
       "weapon": "RCS-10/22",
       "rating": "F",
       "unlock_rank": 145,
@@ -4046,7 +4046,7 @@
     },
     {
       "id": "hecateii",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/hecateii.webp",
       "weapon": "HECATE II",
       "rating": "A",
       "unlock_rank": 150,
@@ -4065,7 +4065,7 @@
     },
     {
       "id": "ft300",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/ft300.webp",
       "weapon": "FT300",
       "rating": "B",
       "unlock_rank": 160,
@@ -4084,7 +4084,7 @@
     },
     {
       "id": "m82a1",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m82a1.webp",
       "weapon": "M82A1",
       "rating": "S",
       "unlock_rank": 170,
@@ -4103,7 +4103,7 @@
     },
     {
       "id": "ballista",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/ballista.webp",
       "weapon": "BALLISTA",
       "rating": "B",
       "unlock_rank": 180,
@@ -4122,7 +4122,7 @@
     },
     {
       "id": "scoutrifle",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/scoutrifle.webp",
       "weapon": "SCOUT RIFLE",
       "rating": "B",
       "unlock_rank": 195,
@@ -4141,7 +4141,7 @@
     },
     {
       "id": "wa2000",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/wa2000.webp",
       "weapon": "WA2000",
       "rating": "A",
       "unlock_rank": 200,
@@ -4160,7 +4160,7 @@
     },
     {
       "id": "timberwolf",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/timberwolf.webp",
       "weapon": "TIMBERWOLF",
       "rating": "C",
       "unlock_rank": 210,
@@ -4179,7 +4179,7 @@
     },
     {
       "id": "ntw20",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/ntw20.webp",
       "weapon": "NTW-20",
       "rating": "F",
       "unlock_rank": 220,
@@ -4198,7 +4198,7 @@
     },
     {
       "id": "dsr50",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/dsr50.webp",
       "weapon": "DSR-50",
       "rating": "D",
       "unlock_rank": 230,
@@ -4217,7 +4217,7 @@
     },
     {
       "id": "vks",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/vks.webp",
       "weapon": "VKS",
       "rating": "S",
       "unlock_rank": 250,
