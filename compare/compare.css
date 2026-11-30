@@ -422,19 +422,21 @@ body.cmp-page [hidden]{display:none!important}
   --cmp-fill-core:linear-gradient(90deg,#80e8f0,#3d7f9c);
   background:var(--cmp-fill-core);
 }
-/* The colored border surrounds the actual filled bar, not the empty track.
-   The gun's purple/teal remains visible inside its green/red result outline. */
-.cmp-fill--better{
-  border:2px solid transparent;
-  background:var(--cmp-fill-core) padding-box,
-    linear-gradient(110deg,#38e88d,#afffd4 56%,#12b66e) border-box;
-  box-shadow:0 0 13px #39ec9a72;
+/* Advantage is shown by the number, not the purple/teal bars.
+   Equal and nonnumeric values retain their neutral text color. */
+.cmp-metric-value.cmp-value--better{
+  color:#64efa7;
+  background:linear-gradient(115deg,#c2ffda 8%,#47ec95 58%,#1cba79);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
-.cmp-fill--worse{
-  border:2px solid transparent;
-  background:var(--cmp-fill-core) padding-box,
-    linear-gradient(110deg,#ff5574,#ffb1a8 55%,#ef355b) border-box;
-  box-shadow:0 0 13px #ff637a5c;
+.cmp-metric-value.cmp-value--worse{
+  color:#ff7584;
+  background:linear-gradient(115deg,#ffb6ac 5%,#ff647c 58%,#e83e61);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 .cmp-metric-center{display:block}
 .cmp-metric--raw .cmp-track{opacity:.35}
