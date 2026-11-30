@@ -167,6 +167,13 @@
     }
     middle.append(delta);
     const valRight=el('span','cmp-metric-value cmp-metric-value--right',printable(right[key]));
+    if(comparison==='left'){
+      valLeft.classList.add('cmp-value--better');
+      valRight.classList.add('cmp-value--worse');
+    }else if(comparison==='right'){
+      valLeft.classList.add('cmp-value--worse');
+      valRight.classList.add('cmp-value--better');
+    }
     top.append(valLeft,middle,valRight);
     row.append(top);
     const bars=el('div','cmp-bars');
@@ -189,13 +196,6 @@
       }
       fillL.style.width=first.toFixed(2)+'%';
       fillR.style.width=second.toFixed(2)+'%';
-      if(comparison==='left'){
-        fillL.classList.add('cmp-fill--better');
-        fillR.classList.add('cmp-fill--worse');
-      }else if(comparison==='right'){
-        fillL.classList.add('cmp-fill--worse');
-        fillR.classList.add('cmp-fill--better');
-      }
     }else{
       // E.g. pellet counts "29 x8" and special rate "900B" remain raw strings.
       fillL.style.width='0%';
