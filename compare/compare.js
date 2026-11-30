@@ -8,20 +8,20 @@
   const SIDES = ['left', 'right'];
   const MAX_RESULTS = 12;
   const GROUPS = [
-    {title:'DAMAGE PROFILE', subtitle:'Reported damage and range data', metrics:[
-      ['max_damage','Maximum damage','Raw damage','Higher recorded number'],
-      ['min_damage','Minimum damage','Raw damage','Higher recorded number'],
-      ['headshot_mult','Headshot multiplier','Multiplier','Higher recorded number'],
-      ['range','Range','Source range value','Raw range data; no damage-falloff curve']
+    {title:'DAMAGE PROFILE',metrics:[
+      ['max_damage','Maximum damage'],
+      ['min_damage','Minimum damage'],
+      ['headshot_mult','Headshot multiplier'],
+      ['range','Range']
     ]},
-    {title:'FIRE & HANDLING', subtitle:'Cadence, capacity and movement', metrics:[
-      ['fire_rate','Fire rate','Source rate','Higher recorded number; modes may differ'],
-      ['magazine_size','Magazine capacity','Rounds','Higher recorded number'],
-      ['reload_speed','Reload speed','Seconds','Lower recorded time is faster'],
-      ['walk_speed','Walk speed','Source speed','Higher recorded number']
+    {title:'FIRERATE & HANDLING',metrics:[
+      ['fire_rate','Fire rate'],
+      ['magazine_size','Magazine capacity'],
+      ['reload_speed','Reload speed'],
+      ['walk_speed','Walk speed']
     ]},
-    {title:'BALLISTICS', subtitle:'Projectile statistics', metrics:[
-      ['muzzle_velocity','Muzzle velocity','Source velocity','Higher recorded number']
+    {title:'BALLISTICS',metrics:[
+      ['muzzle_velocity','Muzzle velocity']
     ]}
   ];
   const TIERS = new Set(['S','A','B','C','D','F']);
@@ -134,14 +134,12 @@
   function metricGroup(group){
     const section=el('section','cmp-stat-group');
     const heading=el('div','cmp-group-heading');
-    const headingLeft=el('div');
-    headingLeft.append(el('h3','',group.title),el('p','',group.subtitle));
-    heading.append(headingLeft,el('span','',String(group.metrics.length).padStart(2,'0')+' STATS'));
+    heading.append(el('h3','',group.title));
     section.append(heading);
-    for(const [key,label,unit,hint] of group.metrics) section.append(metricRow(key,label,unit,hint));
+    for(const [key,label] of group.metrics) section.append(metricRow(key,label));
     return section;
   }
-  function metricRow(key,label,unit,hint){
+  function metricRow(key,label){
     const left=state.selected.left,right=state.selected.right;
     const x=strictNumber(left[key],key), y=strictNumber(right[key],key);
     const valid=x!==null && y!==null && x>=0 && y>=0;
@@ -151,51 +149,63 @@
     const top=el('div','cmp-metric-top');
     const valLeft=el('span','cmp-metric-value cmp-metric-value--left',printable(left[key]));
     const middle=el('div','cmp-metric-label');
-    const labelNode=el('strong','',label);
-    const note=el('small','',hint);
-    middle.append(labelNode,note);
+    middle.append(el('strong','',label));
+    const delta=el('div','cmp-metric-delta');
+    if(comparison==='unknown'){
+      delta.append(el('span','cmp-metric-neutral','—'));
+    }else if(comparison==='tie'){
+      delta.append(el('span','cmp-metric-neutral','Equal'));
+    }else{
+      const weapon=comparison==='left'?left:right;
+      const difference=deltaText(Math.abs(x-y),key);
+      const amount=lower?difference+'s faster'
+        :difference+(key==='headshot_mult'?'x':'')+' higher';
+      delta.append(
+        el('span','cmp-metric-winner cmp-metric-winner--'+comparison,weapon.weapon),
+        el('span','cmp-metric-difference',amount)
+      );
+    }
+    middle.append(delta);
     const valRight=el('span','cmp-metric-value cmp-metric-value--right',printable(right[key]));
     top.append(valLeft,middle,valRight);
     row.append(top);
     const bars=el('div','cmp-bars');
+    bars.setAttribute('aria-hidden','true');
     const trackL=el('div','cmp-track cmp-track--left');
     const trackR=el('div','cmp-track cmp-track--right');
     const fillL=el('span','cmp-fill cmp-fill--left');
     const fillR=el('span','cmp-fill cmp-fill--right');
     if(valid){
-      let a,b;
+      let first,second;
       if(lower){
-        // Shorter reload time is more favorable; no divide-by-zero.
-        const low=Math.min(x,y), hi=Math.max(x,y);
-        a=hi===0?100:x===0?100:Math.max(10,low/x*100);
-        b=hi===0?100:y===0?100:Math.max(10,low/y*100);
+        // A shorter reload time gets a longer highlighted bar.
+        const best=Math.min(x,y), bothZero=Math.max(x,y)===0;
+        first=bothZero||x===0?100:Math.max(10,best/x*100);
+        second=bothZero||y===0?100:Math.max(10,best/y*100);
       }else{
         const high=Math.max(x,y);
-        a=high===0?0:Math.max(x===0?0:5,x/high*100);
-        b=high===0?0:Math.max(y===0?0:5,y/high*100);
+        first=high===0?0:Math.max(x===0?0:5,x/high*100);
+        second=high===0?0:Math.max(y===0?0:5,y/high*100);
       }
-      fillL.style.width=a.toFixed(2)+'%';fillR.style.width=b.toFixed(2)+'%';
+      fillL.style.width=first.toFixed(2)+'%';
+      fillR.style.width=second.toFixed(2)+'%';
+      if(comparison==='left'){
+        fillL.classList.add('cmp-fill--better');
+        fillR.classList.add('cmp-fill--worse');
+      }else if(comparison==='right'){
+        fillL.classList.add('cmp-fill--worse');
+        fillR.classList.add('cmp-fill--better');
+      }
     }else{
-      fillL.style.width='0%';fillR.style.width='0%';
+      // E.g. pellet counts "29 x8" and special rate "900B" remain raw strings.
+      fillL.style.width='0%';
+      fillR.style.width='0%';
       row.classList.add('cmp-metric--raw');
     }
-    trackL.append(fillL);trackR.append(fillR);
-    const center=el('span','cmp-metric-center',unit.toUpperCase());
-    bars.append(trackL,center,trackR);
+    trackL.append(fillL);
+    trackR.append(fillR);
+    bars.append(trackL,el('span','cmp-metric-center'),trackR);
     row.append(bars);
-    const footer=el('div','cmp-metric-footer');
-    if(comparison==='unknown'){
-      footer.append(el('span','cmp-metric-neutral','RAW VALUES ONLY — NOT DIRECTLY COMPARABLE'));
-    }else if(comparison==='tie'){
-      footer.append(el('span','cmp-metric-neutral','MATCHING VALUES'));
-    }else{
-      const leader=comparison==='left'?'ALPHA':'BRAVO';
-      const desc=lower?'LOWER RELOAD TIME':'HIGHER REPORTED VALUE';
-      const difference=deltaText(Math.abs(x-y),key);
-      const message=leader+' · '+difference+(key==='reload_speed'?'s':key==='headshot_mult'?'x':'')+' '+desc;
-      footer.append(el('span','cmp-metric-edge cmp-metric-edge--'+comparison,message));
-    }
-    row.append(footer);
     return row;
   }
   function renderComparison(){

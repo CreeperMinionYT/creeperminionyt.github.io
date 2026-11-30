@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Compare two Phantom Forces guns side by side. Explore weapon stats, tiers, damage, fire rate, reload, handling and more with CreeperMinion's weapon comparison tool.">
   <meta property="og:title" content="Compare Phantom Forces Weapons | CreeperMinion">
-  <meta property="og:description" content="Two weapons. Every important raw stat. One beautiful head-to-head comparison.">
+  <meta property="og:description" content="Choose any two guns and see how they compare">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://creeperminionyt.github.io/compare/">
   <link rel="canonical" href="https://creeperminionyt.github.io/compare/">
@@ -29,7 +29,7 @@
       <div class="cmp-intro">
         <p class="cmp-overline"><span class="cmp-signal" aria-hidden="true"></span> PHANTOM FORCES <span class="cmp-overline-divider">//</span> WEAPON INTELLIGENCE</p>
         <h1>COMPARE <em>WEAPONS</em></h1>
-        <p class="cmp-deck">Two guns. One decisive look at the numbers. Choose your contenders and see where each one stands.</p>
+        <p class="cmp-deck">Choose any two guns and see how they compare</p>
       </div>
 
       <div class="cmp-toolbar" aria-label="Comparison controls">
@@ -49,7 +49,7 @@
               <div class="cmp-hero-noise" aria-hidden="true"></div>
               <div class="cmp-hero-header">
                 <span class="cmp-side-index">01 <span>FIRST WEAPON</span></span>
-                <span class="cmp-side-tag">ALPHA</span>
+                
               </div>
               <div class="cmp-picker" id="cmp-picker-left">
                 <label class="cmp-visually-hidden" for="cmp-search-left">Find the first weapon</label>
@@ -63,8 +63,8 @@
               <div class="cmp-empty-weapon" id="cmp-empty-left">
                 <div class="cmp-target" aria-hidden="true"><span></span></div>
                 <span class="cmp-empty-serial">LOADOUT / SLOT 01</span>
-                <h2>Choose your<br>first contender.</h2>
-                <p>Search the database above to load a weapon.</p>
+                <h2>Choose your<br>first weapon</h2>
+                <p>Search above to select a weapon</p>
               </div>
               <div class="cmp-selected-weapon" id="cmp-selected-left" hidden>
                 <div class="cmp-weapon-art"><img id="cmp-art-left" alt="" loading="lazy" hidden></div>
@@ -79,7 +79,7 @@
               </div>
             </div>
             <div class="cmp-glance" id="cmp-glance-left" hidden>
-              <div class="cmp-glance-heading"><span>QUICK READ</span><span>01 / ALPHA</span></div>
+              <div class="cmp-glance-heading"><span>QUICK READ</span><span>FIRST WEAPON</span></div>
               <div class="cmp-glance-stats" id="cmp-glance-stats-left"></div>
             </div>
           </article>
@@ -91,7 +91,7 @@
               <div class="cmp-hero-noise" aria-hidden="true"></div>
               <div class="cmp-hero-header">
                 <span class="cmp-side-index">02 <span>SECOND WEAPON</span></span>
-                <span class="cmp-side-tag">BRAVO</span>
+                
               </div>
               <div class="cmp-picker" id="cmp-picker-right">
                 <label class="cmp-visually-hidden" for="cmp-search-right">Find the second weapon</label>
@@ -105,8 +105,8 @@
               <div class="cmp-empty-weapon" id="cmp-empty-right">
                 <div class="cmp-target" aria-hidden="true"><span></span></div>
                 <span class="cmp-empty-serial">LOADOUT / SLOT 02</span>
-                <h2>Choose your<br>second contender.</h2>
-                <p>Bring another gun into the matchup.</p>
+                <h2>Choose your<br>second weapon</h2>
+                <p>Search above to select a weapon</p>
               </div>
               <div class="cmp-selected-weapon" id="cmp-selected-right" hidden>
                 <div class="cmp-weapon-art"><img id="cmp-art-right" alt="" loading="lazy" hidden></div>
@@ -121,7 +121,7 @@
               </div>
             </div>
             <div class="cmp-glance" id="cmp-glance-right" hidden>
-              <div class="cmp-glance-heading"><span>QUICK READ</span><span>02 / BRAVO</span></div>
+              <div class="cmp-glance-heading"><span>QUICK READ</span><span>SECOND WEAPON</span></div>
               <div class="cmp-glance-stats" id="cmp-glance-stats-right"></div>
             </div>
           </article>
@@ -131,35 +131,30 @@
       <section class="cmp-analysis" aria-labelledby="cmp-analysis-title">
         <div class="cmp-section-heading">
           <div>
-            <p class="cmp-overline">UNDER THE HOOD <span class="cmp-overline-divider">//</span> DIRECT COMPARISON</p>
-            <h2 id="cmp-analysis-title">THE BREAKDOWN<span>.</span></h2>
+            <p class="cmp-overline">DIRECT COMPARISON</p>
+            <h2 id="cmp-analysis-title">THE BREAKDOWN</h2>
           </div>
-          <span id="cmp-analysis-count" class="cmp-analysis-count">09 METRICS</span>
+          <span id="cmp-analysis-count" class="cmp-analysis-count">METRICS</span>
         </div>
         <div class="cmp-awaiting" id="cmp-awaiting">
           <div class="cmp-awaiting-icon" aria-hidden="true">↔</div>
-          <div><strong>THE MATCHUP IS WAITING.</strong><p>Choose both weapons above to unlock their side-by-side breakdown.</p></div>
+          <div><strong>CHOOSE TWO WEAPONS</strong><p>Select two weapons above to view the comparison</p></div>
         </div>
         <div class="cmp-results" id="cmp-results" hidden>
           <div class="cmp-results-legend">
-            <span class="cmp-key-left"><i></i><span id="cmp-legend-left">ALPHA</span></span>
-            <span>ACTUAL VALUES / PAIRWISE SCALE</span>
-            <span class="cmp-key-right"><span id="cmp-legend-right">BRAVO</span><i></i></span>
+            <span class="cmp-key-left"><i></i><span id="cmp-legend-left">FIRST WEAPON</span></span>
+            <span class="cmp-key-right"><span id="cmp-legend-right">SECOND WEAPON</span><i></i></span>
           </div>
           <div class="cmp-groups" id="cmp-groups"></div>
-          <div class="cmp-source-note">
-            <strong>READ THIS BEFORE DRAWING CONCLUSIONS</strong>
-            <p>All values come directly from the CreeperMinion weapon database. Bars show pairwise raw-value differences (the reload bar is inverted because a shorter time is quicker); they are not overall performance scores. Special formats (pellet counts, burst modes or values with “+”) are shown as written and aren't treated as ordinary measurements. No time-to-kill, damage falloff, or kill-range calculations are made.</p>
-          </div>
         </div>
       </section>
 
       <aside class="cmp-channel" aria-label="CreeperMinion YouTube">
-        <div><span>FROM STATS TO STRATEGY</span><strong>Numbers tell part of the story. Gameplay tells the rest.</strong></div>
+        <div><span>STATS, STRATEGY AND MORE</span><strong>Check out the CreeperMinion Channel to learn to dominate your lobbies and see more about the best guns right now</strong></div>
         <a href="https://www.youtube.com/@creeper_minion" target="_blank" rel="noopener noreferrer">WATCH CREEPERMINION <span aria-hidden="true">↗</span></a>
       </aside>
     </main>
-    <footer class="cmp-footer"><span>CREEPERMINION <i>©</i> FAN PROJECT</span><span>Unofficial Phantom Forces resource · Stats may change with game updates.</span></footer>
+    <footer class="cmp-footer"><span>COMPARE WEAPONS</span><span>Unofficial Phantom Forces resource</span></footer>
   </div>
 </body>
 </html>
