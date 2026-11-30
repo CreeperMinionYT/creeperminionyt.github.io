@@ -16,7 +16,7 @@
     { label: 'Builds', soon: true },
     { label: 'Tier Lists', soon: true },
     { label: 'Statistics', href: '/statistics/' },
-    { label: "What's New", soon: true }
+    { label: 'Compare Weapons', href: '/compare/' }
   ];
   // EDIT HERE: Swap this destination if your YouTube channel URL changes.
   const channelUrl = 'https://www.youtube.com/@creeper_minion';
