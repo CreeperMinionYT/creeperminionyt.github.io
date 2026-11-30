@@ -64,23 +64,12 @@ button, select, input { font: inherit; }
 .stats-value { display: block; margin: -4px -6px; padding: 6px 8px; border-radius: 2px; color: #f5f8fa; text-align: right; }
 .stats-image { width: 68px; height: 38px; object-fit: contain; display: block; margin: auto; filter: drop-shadow(1px 3px 2px rgba(0,0,0,.65)); }
 .stats-image-fallback { display: inline-grid; place-items: center; width: 68px; height: 35px; color: #63798e; font-size: 21px; }
-/* EDIT HERE: link color/underlining for weapon-name notes popup. */
+/* EDIT HERE: link color/underlining for weapon profile links. */
 .stats-name-link { border: 0; background: none; cursor: pointer; padding: 2px 0; text-align: left; color: var(--stat-purple); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 750; }
 .stats-name-link:hover, .stats-name-link:focus-visible { color: #eed4ff; text-decoration-thickness: 2px; }
 .stats-help, .stats-footnote, .stats-source { font-size: 12px; line-height: 1.55; color: var(--stat-muted); }
 .stats-example-link { color: var(--stat-purple); text-decoration: underline; }
 .stats-source a { color: var(--stat-purple); }
-/* Native modal: keyboard Escape works without custom event plumbing. */
-.stats-dialog { width: min(560px, calc(100vw - 26px)); max-height: min(74dvh, 720px); overflow: auto; padding: 22px; border-radius: 4px; border: 1px solid #607b96; background: #17283b; color: var(--stat-text); box-shadow: 0 20px 70px rgba(0,0,0,.7); }
-.stats-dialog::backdrop { background: rgba(0,0,0,.72); }
-.stats-dialog-top { display: flex; gap: 20px; justify-content: space-between; align-items: start; }
-.stats-dialog-top h2 { font-size: 27px; margin: 5px 0 0; }
-.stats-dialog-close { border: 0; background: transparent; color: #dae6f0; font-size: 29px; cursor: pointer; padding: 0 4px; }
-.stats-dialog-meta { color: var(--stat-muted); font-size: 12px; margin: 8px 0 20px; }
-.stats-dialog-content { white-space: pre-wrap; line-height: 1.75; color: #e1e9f0; border-top: 1px solid var(--stat-border); padding-top: 16px; min-height: 80px; }
-.stats-dialog-content.is-empty { color: var(--stat-muted); font-style: italic; }
-.stats-dialog-links { padding-top: 15px; display: flex; gap: 12px; }
-.stats-dialog-links a { color: var(--stat-purple); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 850px) {
   .stats-shell { padding: 72px 12px 42px; }
   .stats-masthead { padding: 0 0 19px; display: block; }
@@ -166,8 +155,6 @@ thead th { text-align: center !important; }
 .stats-class-other          { --class-color: #c0c68a; }
 .stats-class-special        { --class-color: #d4a5a5; }
 
-/* Names navigate to permanent weapon profiles; info buttons retain quick popups. */
+/* Names navigate to permanent weapon profiles. */
 .stats-name-link{display:inline-block}
-.stats-details-button{display:inline-flex;align-items:center;justify-content:center;margin-left:6px;padding:1px 4px;min-width:23px;min-height:23px;border:0;border-radius:4px;color:#99cbdc;background:transparent;cursor:pointer;font-size:17px;vertical-align:middle}
-.stats-details-button:hover,.stats-details-button:focus-visible{color:#fff;background:#355573;outline-offset:2px}
 .stats-help a{color:#c39af0!important;text-decoration:underline;text-underline-offset:3px}
