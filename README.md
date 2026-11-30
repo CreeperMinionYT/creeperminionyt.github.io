@@ -1,4 +1,4 @@
-# creeperminionyt.github.io
+# creeperminion.com
 CreeperMinion website
 
 Temp
