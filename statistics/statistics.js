@@ -128,6 +128,11 @@
           const button = create('button','stats-name-link',row.weapon); button.type='button';
           button.setAttribute('aria-label',`Open notes for ${row.weapon}`);
           button.addEventListener('click', () => openNotes(row)); td.append(button);
+          const profile = create('a','stats-profile-link','↗');
+          profile.href = '/weapons/' + encodeURIComponent(row.id) + '/';
+          profile.title = 'Open ' + row.weapon + ' weapon profile';
+          profile.setAttribute('aria-label', 'View full weapon profile for ' + row.weapon);
+          td.append(profile);
         } else if (col.type === 'image') {
           const source = row.thumbnail || state.art.get(row.id)?.image;
           if (typeof source === 'string' && (/^https:\/\//i.test(source) || /^(?:assets\/|\/assets\/)/.test(source))) {
