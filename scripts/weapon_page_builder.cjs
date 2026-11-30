@@ -30,10 +30,9 @@ const badge=w=>tiers[String(w.rating||'').toUpperCase()]
 const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  const url=SITE+path;
  const ld={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
-   {'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'},
-   {'@type':'ListItem','position':2,'name':'Weapon Library','item':SITE+'/weapons/'}
+   {'@type':'ListItem','position':1,'name':'Weapon Library','item':SITE+'/weapons/'}
  ]};
- if(!directory)ld.itemListElement.push({'@type':'ListItem','position':3,'name':heading,'item':url});
+ if(!directory)ld.itemListElement.push({'@type':'ListItem','position':2,'name':heading,'item':url});
  const image=img?'<meta property="og:image" content="'+e(SITE+img)+'">\n':'';
  return '<!doctype html>\n<html lang="en"><head>\n'+
  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111a2b">\n'+
@@ -47,7 +46,7 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  (directory?'<script src="/weapons/library.js" defer></script>\n':'')+
  '</head><body class="wp-page"><div class="wp-shell">'+
  '<header class="wp-top"><a class="wp-brand" href="/">CREEPER<span>MINION</span></a><a class="wp-toplink" href="/statistics/">WEAPON STATISTICS ↗</a></header>\n'+
- '<nav class="wp-crumb" aria-label="Breadcrumb"><a href="/">HOME</a><span>/</span>'+
+ '<nav class="wp-crumb" aria-label="Breadcrumb">'+
  (directory?'<span aria-current="page">WEAPON LIBRARY</span>':'<a href="/weapons/">WEAPON LIBRARY</a><span>/</span><span aria-current="page">'+e(heading)+'</span>')+
  '</nav>\n<main>'+inside+'</main>\n'+
  '<footer class="wp-footer"><span>CreeperMinion · Phantom Forces</span><a href="/weapons/">Weapon Library</a>'+
@@ -66,11 +65,6 @@ function makeProfile(w,all,curated){
    ['SLOT',w.slot],['CLASS',w.class],['TIER',w.rating],['UNLOCK',w.unlock_rank]
  ].map(([label,v])=>'<div><span>'+label+'</span><strong>'+e(txt(v))+'</strong></div>').join('');
  const stats=METRICS.map(([key,label])=>'<div class="wp-stat"><dt>'+e(label)+'</dt><dd>'+e(txt(w[key]))+'</dd></div>').join('');
- let sentence=e(w.weapon)+' is a '+e(classText||'weapon')+' in Phantom Forces.';
- if(w.unlock_rank!=null)sentence+=' Its unlock rank is '+e(w.unlock_rank)+'.';
- if(w.rating)sentence+=' Its CreeperMinion tier is '+e(w.rating)+'.';
- const factual=METRICS.filter(([key])=>w[key]!=null&&String(w[key]).trim()!=='').slice(0,4);
- if(factual.length)sentence+=' Its stats include '+factual.map(([key,label])=>e(label.toLowerCase())+' '+e(txt(w[key]))).join(', ')+'.';
  const notes=String(w.notes||'').trim();
  const notesSection=notes?
  '<section class="wp-section" aria-labelledby="wp-notes"><p class="wp-kicker">CREATOR NOTES</p>'+
@@ -104,7 +98,7 @@ function makeProfile(w,all,curated){
  '<section class="wp-section wp-stats-section" aria-labelledby="wp-stats"><div class="wp-section-row"><div>'+
  '<p class="wp-kicker">THE NUMBERS</p><h2 id="wp-stats">'+e(w.weapon)+' stats</h2></div><a href="/statistics/">FULL DATABASE ↗</a></div>'+
  '<dl class="wp-stat-grid">'+stats+'</dl>'+
- '<div class="wp-overview"><h3>At a glance</h3><p>'+sentence+'</p></div></section>'+
+ '</section>'+
  notesSection+videosHTML+related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
