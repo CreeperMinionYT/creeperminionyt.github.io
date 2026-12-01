@@ -112,14 +112,14 @@ function similarWeapons(w,all){
 }
 
 // Supplemental profile fields are sourced exclusively from the canonical JSON.
-const FLAGS={'australia':'🇦🇺','austria':'🇦🇹','belgium':'🇧🇪','brazil':'🇧🇷','canada':'🇨🇦','china':'🇨🇳','croatia':'🇭🇷','czech republic':'🇨🇿','czechia':'🇨🇿','finland':'🇫🇮','france':'🇫🇷','germany':'🇩🇪','west germany':'🇩🇪','israel':'🇮🇱','italy':'🇮🇹','japan':'🇯🇵','north korea':'🇰🇵','norway':'🇳🇴','poland':'🇵🇱','russia':'🇷🇺','south africa':'🇿🇦','south korea':'🇰🇷','switzerland':'🇨🇭','turkey':'🇹🇷','united kingdom':'🇬🇧','united states':'🇺🇸','spain':'🇪🇸','sweden':'🇸🇪','netherlands':'🇳🇱','denmark':'🇩🇰','india':'🇮🇳','ukraine':'🇺🇦','taiwan':'🇹🇼','iran':'🇮🇷','pakistan':'🇵🇰','argentina':'🇦🇷','mexico':'🇲🇽','singapore':'🇸🇬','indonesia':'🇮🇩','philippines':'🇵🇭','new zealand':'🇳🇿','portugal':'🇵🇹'};
+const FLAGS=require('./country_flags.json');
 const valueHTML=v=>txt(v)==='—'?'<span class="wp-empty">—</span>':e(txt(v));
 function originHTML(value){
  if(txt(value)==='—')return valueHTML(value);
- // Historic states without exact emoji flags use a neutral flag.
  return String(value).split(/\s*\/\s*/).map(part=>{
-  const name=part.trim(),flag=FLAGS[name.toLowerCase()]||'🏳️';
-  return '<span class="wp-origin"><span class="wp-flag" aria-hidden="true">'+flag+'</span><span>'+e(name)+'</span></span>';
+  const name=part.trim(),code=FLAGS[name.toLowerCase()];
+  const flag=typeof code==='string'&&/^[a-z]{2}$/.test(code)?'<img class="wp-flag-img" src="/assets/flags/'+code+'.svg" alt="" width="28" height="21" decoding="async">':'';
+  return '<span class="wp-origin">'+flag+'<span>'+e(name)+'</span></span>';
  }).join('<span class="wp-origin-divider" aria-hidden="true">/</span>');
 }
 function overviewSection(w){

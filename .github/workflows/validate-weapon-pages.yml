@@ -7,6 +7,9 @@ on:
       - 'weapons/**'
       - 'scripts/weapon_page_builder.cjs'
       - 'scripts/weapon_profile_panels.cjs'
+      - 'scripts/country_flags.json'
+      - 'scripts/import_country_flags.py'
+      - 'assets/flags/**'
       - 'scripts/test_weapon_page_builder.cjs'
       - 'scripts/generate_weapon_pages.cjs'
       - 'scripts/update_weapon_stats.py'
@@ -40,5 +43,7 @@ jobs:
           node --check weapons/library.js
       - name: Test profile rendering and missing values
         run: node scripts/test_weapon_page_builder.cjs
+      - name: Check local country flags
+        run: python3 scripts/import_country_flags.py --check
       - name: Verify every weapon page and sitemap
         run: node scripts/generate_weapon_pages.cjs --check

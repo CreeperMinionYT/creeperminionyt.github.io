@@ -43,13 +43,15 @@ jobs:
           SHEET_VIEW_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pubhtml?gid=0&single=true
         run: |
           python scripts/update_weapon_stats.py --url "$SHEET_CSV_URL" --sheet-link "$SHEET_VIEW_URL" --require-expanded-schema
+      - name: Import missing country flags
+        run: python3 scripts/import_country_flags.py
       - name: Regenerate weapon profiles after thumbnail updates
         run: node scripts/generate_weapon_pages.cjs
       - name: Commit thumbnails, database and generated profiles
         id: save
         shell: bash
         run: |
-          git add -A -- assets/thumbnails/wiki/ assets/thumbnails/wiki-import-report.csv content/weapon-stats.json weapons sitemap.xml
+          git add -A -- assets/thumbnails/wiki/ assets/thumbnails/wiki-import-report.csv content/weapon-stats.json assets/flags weapons sitemap.xml
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No changes.'
