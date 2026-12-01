@@ -2,15 +2,9 @@
    One source of truth: content/weapon-stats.json.
    Run using scripts/generate_weapon_pages.cjs or the site sync workflow. */
 'use strict';
+const {details,stats}=require('./weapon_profile_panels.cjs');
 const SITE='https://creeperminion.com';
 const CORE=['/','/armory/','/statistics/','/wheel/','/compare/','/weapons/'];
-const METRICS=[
-  ['max_damage','Maximum damage'],['min_damage','Minimum damage'],
-  ['penetration','Penetration'],['range','Range'],
-  ['fire_rate','Fire rate'],['muzzle_velocity','Muzzle velocity'],
-  ['magazine_size','Magazine size'],['reload_speed','Reload speed'],
-  ['walk_speed','Walk speed']
-];
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=x=>x===null||x===undefined||String(x).trim()===''?'—':String(x);
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -42,6 +36,7 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">\n'+
  '<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</script>\n'+
  '<link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/weapons/weapons.css">\n'+
+ (directory?'':'<link rel="stylesheet" href="/weapons/profile-panels.css">\n')+
  '<script src="/sidebar.js" defer></script>\n'+
  (directory?'<script src="/weapons/library.js" defer></script>\n':'')+
  '</head><body class="wp-page"><div class="wp-shell">'+
@@ -127,32 +122,10 @@ function originHTML(value){
   return '<span class="wp-origin"><span class="wp-flag" aria-hidden="true">'+flag+'</span><span>'+e(name)+'</span></span>';
  }).join('<span class="wp-origin-divider" aria-hidden="true">/</span>');
 }
-const DETAIL_FIELDS=[['country_of_origin','Country of origin'],['year_introduced','Year introduced'],['fire_modes','Fire modes'],['weapon_family','Weapon family'],['real_world_designation','Real-world designation'],['previous_in_game_names','Previous in-game names']];
-function detailSection(w){
- return '<section class="wp-section wp-details-section" aria-labelledby="wp-details"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON INTEL</p><h2 id="wp-details">Weapon Details</h2></div></div><dl class="wp-detail-grid">'+DETAIL_FIELDS.map(([key,label])=>'<div class="wp-detail"><dt>'+e(label)+'</dt><dd>'+(key==='country_of_origin'?originHTML(w[key]):valueHTML(w[key]))+'</dd></div>').join('')+'</dl></section>';
-}
 function overviewSection(w){
  const overview=String(w.description??'').trim();
  return '<section class="wp-section wp-overview-section" aria-labelledby="wp-overview"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON PROFILE</p><h2 id="wp-overview">Overview</h2></div></div><div class="wp-overview'+(overview?'':' wp-overview-empty')+'"><p>'+e(overview||'A full overview for this weapon is still being written.')+'</p></div></section>';
 }
-// Fixed scale across weapons; unknown multipliers are never assumed to be 1.00x.
-function multiplier(value){
- const raw=String(value??'').trim(),m=raw.match(/^(\d+(?:\.\d+)?|\.\d+)\s*[x×]?$/i),n=m?Number(m[1]):NaN;
- if(!Number.isFinite(n))return {heat:'unknown',value:raw||'—'};
- return {heat:n<1?'low':n===1?'base':n<1.25?'mid':n<1.5?'high':n<2?'very-high':'max',value:n.toFixed(2)+'x'};
-}
-function damageSection(w){
- const head=multiplier(w.headshot_mult),torso=multiplier(w.torso_mult),limb=multiplier(w.limb_mult);
- const zone=(part,m,shapes)=>'<g class="wp-zone wp-heat-'+m.heat+'" data-zone="'+part+'">'+shapes+'</g>';
- // Original block-character silhouette. Accessible values are in the legend.
- const figure='<svg class="wp-hit-figure" viewBox="0 0 280 290" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="wp-hit-unknown" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#293747"/><path d="M0 0V7" stroke="#526276" stroke-width="2"/></pattern></defs><g class="wp-hit-guides" fill="none"><circle cx="140" cy="145" r="119"/><circle cx="140" cy="145" r="91"/><path d="M140 10V280M10 145H270"/></g><ellipse class="wp-hit-shadow" cx="140" cy="270" rx="82" ry="10"/>'+
- zone('limbs',limb,'<path class="wp-zone-shape" d="M88 166 L139 166 L124 252 L77 259 L66 249 Z"/><path class="wp-zone-shape" d="M141 166 L192 166 L214 249 L203 259 L156 252 Z"/><path class="wp-zone-shape" d="M77 82 L98 90 L82 144 L40 172 L23 140 L65 91 Z"/><path class="wp-zone-shape" d="M203 82 L215 91 L257 140 L240 172 L198 144 L182 90 Z"/><path class="wp-zone-shine" d="M77 89 L88 94 L72 137 L36 160 L29 143 Z M203 89 L192 94 L208 137 L244 160 L251 143 Z M89 180 L103 180 L84 251 L73 247 Z M191 180 L177 180 L196 251 L207 247 Z"/>')+
- zone('torso',torso,'<path class="wp-zone-shape" d="M84 75 L196 75 L192 167 Q191 175 184 178 L96 178 Q89 175 88 167 Z"/><path class="wp-zone-shine" d="M86 77 H194 L184 89 H97 Z M88 80 L101 94 V171 L96 171 Z"/>')+
- zone('head',head,'<rect class="wp-zone-shape" x="100" y="20" width="80" height="61" rx="13"/><path class="wp-zone-shine" d="M113 23 H166 Q176 23 177 33 H103 Q105 25 113 23 Z"/><path class="wp-face" d="M124 48 V53 M156 48 V53 M129 62 Q140 70 151 62"/>')+'</svg>';
- const legend=[['Headshot multiplier',head],['Body multiplier',torso],['Limb multiplier',limb]].map(([label,m])=>'<div class="wp-mult-row"><span class="wp-mult-swatch wp-heat-'+m.heat+'" aria-hidden="true"></span><dt>'+label+'</dt><dd>'+e(m.value)+'</dd></div>').join('');
- return '<section class="wp-section wp-damage-section" aria-labelledby="wp-damage"><div class="wp-section-row"><div><p class="wp-kicker">HIT ZONES</p><h2 id="wp-damage">Damage Profile</h2></div></div><div class="wp-damage-panel"><div class="wp-hit-art">'+figure+'<span class="wp-hit-caption">PHANTOM FORCES / DAMAGE MULTIPLIERS</span></div><div class="wp-mult-copy"><dl class="wp-mult-list">'+legend+'</dl><p class="wp-mult-explainer">Cool blue marks baseline damage; brighter purple marks higher multipliers. Hatched areas have no numeric data yet.</p></div></div></section>';
-}
-
 function makeProfile(w,all,curated){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
  const description=w.weapon+' Phantom Forces '+classText+
@@ -164,7 +137,6 @@ function makeProfile(w,all,curated){
  const facts=[
    ['SLOT',w.slot],['CLASS',w.class],['TIER',w.rating],['UNLOCK',w.unlock_rank]
  ].map(([label,v])=>'<div><span>'+label+'</span><strong>'+e(txt(v))+'</strong></div>').join('');
- const stats=METRICS.map(([key,label])=>'<div class="wp-stat"><dt>'+e(label)+'</dt><dd>'+valueHTML(w[key])+'</dd></div>').join('');
  const curatedEntry=(curated||[]).find(v=>slug(v.id||v.name)===w.id);
  const videos=(curatedEntry?.videos||[]).filter(v=>v.title&&safeVideo(v.url));
  const videosHTML=videos.length?
@@ -189,11 +161,7 @@ function makeProfile(w,all,curated){
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
  '<div class="wp-strip">'+facts+'</div>';
- const content=hero+overviewSection(w)+detailSection(w)+damageSection(w)+
- '<section class="wp-section wp-stats-section" aria-labelledby="wp-stats"><div class="wp-section-row"><div>'+
- '<p class="wp-kicker">THE NUMBERS</p><h2 id="wp-stats">'+e(w.weapon)+' stats</h2></div><a href="/statistics/">FULL DATABASE ↗</a></div>'+
- '<dl class="wp-stat-grid">'+stats+'</dl>'+
- '</section>'+
+ const content=hero+overviewSection(w)+details(w,originHTML)+stats(w)+
  related+videosHTML+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
