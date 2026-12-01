@@ -51,10 +51,13 @@ Missing cells remain null; numerical text with units and approximate years stays
 The old `notes` key is a compatibility alias for `in_game_notes` (or legacy Notes
 if the new heading is absent). Individual profiles render only Description in their
 Overview; Historical Information and In-game Notes remain hidden on profiles.
-The Weapon Details grid includes country (emoji flag), year, fire modes, family,
-real-world designation and prior game names. Damage Profile uses headshot, torso
-and limb multipliers on an inline block-character diagram, with a fixed cross-weapon
-heat scale and hatched missing values. Penetration is included in profile stats.
+The Weapon Details grid is a joined 3-over-2 table: country (emoji flag), year,
+prior game names, then family and real-world designation. The Stats section
+contains the compact inline block-character diagram and headshot, torso and limb
+multipliers alongside ten gameplay stats, including fire modes and penetration.
+A fixed cross-weapon heat scale and hatched missing values are applied directly
+in the SVG. Small screens stack the multiplier block above the remaining stats
+inside the same bordered panel.
 Empty fields show an em dash; empty descriptions show an editorial placeholder.
 Historical countries without a Unicode flag use a neutral flag rather than a successor state's flag.
 The Statistics table and global popups retain their existing fields and notes behavior.
@@ -70,7 +73,8 @@ thumbnail precedence, stable weapon IDs and page generation are unchanged.
 - Only listed weapons are published: unentered guns are not invented.
 - Change the shared layout in scripts/weapon_page_builder.cjs and run the
   generator again; do not hand-edit generated profile pages.
-- Visual styles live in weapons/weapons.css.
+- Visual styles live in weapons/weapons.css and weapons/profile-panels.css.
+- The compact detail/stats renderer lives in scripts/weapon_profile_panels.cjs.
 - The directory's search enhancement lives in weapons/library.js.
 
 Removing a gun from the sheet removes its old generated index.html and sitemap
