@@ -49,15 +49,22 @@ fields are imported into each weapon record and described in the separate
 Year Introduced is a distinct historical concept from Year Designed/Year Developed. Old development headers are not silently interpreted as introduction dates.
 Missing cells remain null; numerical text with units and approximate years stays text.
 The old `notes` key is a compatibility alias for `in_game_notes` (or legacy Notes
-if the new heading is absent). Description and historical information are separate,
-and are not rendered automatically. No new UI sections or stat columns are enabled.
+if the new heading is absent). Individual profiles render only Description in their
+Overview; Historical Information and In-game Notes remain hidden on profiles.
+The Weapon Details grid includes country (emoji flag), year, fire modes, family,
+real-world designation and prior game names. Damage Profile uses headshot, torso
+and limb multipliers on an inline block-character diagram, with a fixed cross-weapon
+heat scale and hatched missing values. Penetration is included in profile stats.
+Empty fields show an em dash; empty descriptions show an editorial placeholder.
+Historical countries without a Unicode flag use a neutral flag rather than a successor state's flag.
+The Statistics table and global popups retain their existing fields and notes behavior.
 Both production import workflows require the expanded header set before publishing,
 so a stale CSV export cannot erase supplemental fields. Existing scheduled sync,
 thumbnail precedence, stable weapon IDs and page generation are unchanged.
 
 ## Editorial content
 
-- Stats, unlock ranks, tiers and notes come from content/weapon-stats.json.
+- Stats, unlock ranks, tiers, profile details and Description come from content/weapon-stats.json.
 - Video links come from curated entries in weapons.json.
 - Local thumbnails continue following the existing custom > wiki override policy.
 - Only listed weapons are published: unentered guns are not invented.

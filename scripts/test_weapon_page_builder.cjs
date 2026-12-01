@@ -1,0 +1,14 @@
+'use strict';
+const {makeProfile,generateSite}=require('./weapon_page_builder.cjs');
+const assert=require('node:assert/strict');
+const w={id:'example',weapon:'Example',slot:'Primary',class:'Assault Rifle',unlock_rank:0,rating:'C',thumbnail:'/assets/thumbnails/wiki/example.webp',headshot_mult:'1.40x',torso_mult:1.1,limb_mult:'1.00x',penetration:1.5,country_of_origin:'Germany / United States',year_introduced:1997,fire_modes:'Semi / Auto',weapon_family:'Example family',real_world_designation:'Example <model>',previous_in_game_names:'Former name',description:'Sheet overview <only>',historical_information:'SECRET HISTORY',in_game_notes:'SECRET IN-GAME NOTES',notes:'SECRET LEGACY NOTES'};
+const page=makeProfile(w,[w],[]);
+for(const expected of ['wp-hero-image','/assets/thumbnails/wiki/example.webp','Overview','Weapon Details','Damage Profile','🇩🇪','🇺🇸','1997','Semi / Auto','Example family','Example &lt;model&gt;','Former name','Sheet overview &lt;only&gt;','1.40x','1.10x','1.00x','Penetration','1.5','/compare/?left=example','/statistics/?weapon=example','wp-zone wp-heat-high" data-zone="head"','wp-zone wp-heat-mid" data-zone="torso"','wp-zone wp-heat-base" data-zone="limbs"'])assert.ok(page.includes(expected),'Missing '+expected);
+for(const forbidden of ['SECRET HISTORY','SECRET IN-GAME NOTES','SECRET LEGACY NOTES','wp-notes','Sheet overview <only>'])assert.ok(!page.includes(forbidden),'Unexpected '+forbidden);
+const blank=makeProfile({...w,description:null,country_of_origin:null,year_introduced:null,headshot_mult:null,torso_mult:'',limb_mult:null,penetration:null,fire_modes:null,weapon_family:null,real_world_designation:null,previous_in_game_names:null},[w],[]);
+for(const expected of ['Overview','Weapon Details','Damage Profile','A full overview for this weapon is still being written.','wp-heat-unknown" data-zone="head"','wp-heat-unknown" data-zone="torso"','wp-heat-unknown" data-zone="limbs"','Penetration','—'])assert.ok(blank.includes(expected),'Missing blank state '+expected);
+const historic=makeProfile({...w,country_of_origin:'Soviet Union'},[w],[]);
+assert.ok(historic.includes('🏳️')&&!historic.includes('🇷🇺'));
+const generated=generateSite({weapons:[w]},{weapons:[]});
+assert.ok(generated['weapons/example/index.html']);
+assert.ok(generated['sitemap.xml'].includes('/weapons/example/'));

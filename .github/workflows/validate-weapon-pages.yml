@@ -6,6 +6,7 @@ on:
     paths:
       - 'weapons/**'
       - 'scripts/weapon_page_builder.cjs'
+      - 'scripts/test_weapon_page_builder.cjs'
       - 'scripts/generate_weapon_pages.cjs'
       - 'scripts/update_weapon_stats.py'
       - 'scripts/test_update_weapon_stats.py'
@@ -35,5 +36,7 @@ jobs:
           node --check scripts/weapon_page_builder.cjs
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
+      - name: Test profile rendering and missing values
+        run: node scripts/test_weapon_page_builder.cjs
       - name: Verify every weapon page and sitemap
         run: node scripts/generate_weapon_pages.cjs --check
