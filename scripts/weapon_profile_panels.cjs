@@ -1,5 +1,6 @@
 'use strict';
-const METRICS=[['max_damage','Maximum damage'],['min_damage','Minimum damage'],['range','Range'],['penetration','Penetration'],['fire_rate','Fire rate'],['fire_modes','Fire modes'],['muzzle_velocity','Muzzle velocity'],['magazine_size','Magazine size'],['reload_speed','Reload speed'],['walk_speed','Walk speed']];
+const METRICS=[['max_damage','Maximum damage'],['min_damage','Minimum damage'],['range','Range'],['penetration','Penetration'],['fire_rate','Fire rate'],['muzzle_velocity','Muzzle velocity'],['reload_speed','Reload speed'],['walk_speed','Walk speed']];
+const UNDER_HEAT=[['fire_modes','Fire modes'],['magazine_size','Magazine size']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const value=v=>v==null||String(v).trim()===''?'<span class="wp-empty">—</span>':esc(v);
 const DETAIL_FIELDS=[['country_of_origin','Country of origin'],['year_introduced','Year introduced'],['previous_in_game_names','Previous in-game names'],['weapon_family','Weapon family'],['real_world_designation','Real-world designation']];
@@ -12,6 +13,7 @@ function multiplier(raw){
  const color=n<1?'#465c78':n===1?'#6286ab':n<1.25?'#8f9ed4':n<1.5?'#ab8fe6':n<2?'#c18bf4':'#e3a1ff';
  return {color,fill:color,text:n.toFixed(2)+'x',unknown:false};
 }
+const statCells=(w,fields)=>fields.map(([key,label])=>'<div class="wp-stat-cell" data-stat="'+key+'"><dt>'+label+'</dt><dd>'+value(w[key])+'</dd></div>').join('');
 function multipliers(w){
  const head=multiplier(w.headshot_mult),torso=multiplier(w.torso_mult),limb=multiplier(w.limb_mult);
  const zone=(part,m,shapes)=>'<g data-zone="'+part+'" data-known="'+!m.unknown+'" fill="'+m.fill+'" stroke="'+(m.unknown?'#78899d':'#b6c9e1')+'" stroke-width="1.5" stroke-linejoin="round"'+(m.unknown?' stroke-dasharray="3 3"':'')+'>'+shapes+'</g>';
@@ -21,9 +23,9 @@ function multipliers(w){
  zone('head',head,'<rect x="100" y="20" width="80" height="61" rx="13"/>')+
  '<path d="M113 23 H166 Q176 23 177 33 H103 Q105 25 113 23 Z M86 77 H194 L184 89 H97 Z" fill="#fff" opacity=".12"/><path d="M124 48 V53 M156 48 V53 M129 62 Q140 70 151 62" fill="none" stroke="#d8e8fc" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></svg>';
  const legend=[['Headshot',head],['Body',torso],['Limb',limb]].map(([label,m])=>'<div class="wp-compact-mult"><dt><span class="wp-zone-dot'+(m.unknown?' wp-zone-dot-unknown':'')+'" style="background-color:'+m.color+'" aria-hidden="true"></span>'+label+' mult.</dt><dd>'+esc(m.text)+'</dd></div>').join('');
- return '<div class="wp-mult-block"><p class="wp-mult-heading">DAMAGE MULTIPLIERS</p><div class="wp-mult-layout">'+svg+'<dl class="wp-compact-legend">'+legend+'</dl></div></div>';
+ return '<div class="wp-mult-block"><p class="wp-mult-heading">DAMAGE MULTIPLIERS</p><div class="wp-mult-layout">'+svg+'<dl class="wp-compact-legend">'+legend+'</dl></div><dl class="wp-under-heat">'+statCells(w,UNDER_HEAT)+'</dl></div>';
 }
 function stats(w){
- return '<section class="wp-section wp-stats-section" aria-labelledby="wp-stats"><div class="wp-section-row"><div><p class="wp-kicker">THE NUMBERS</p><h2 id="wp-stats">'+esc(w.weapon)+' stats</h2></div><a href="/statistics/">FULL DATABASE ↗</a></div><div class="wp-integrated-stats">'+multipliers(w)+'<dl class="wp-stat-table">'+METRICS.map(([key,label])=>'<div class="wp-stat-cell" data-stat="'+key+'"><dt>'+label+'</dt><dd>'+value(w[key])+'</dd></div>').join('')+'</dl></div></section>';
+ return '<section class="wp-section wp-stats-section" aria-labelledby="wp-stats"><div class="wp-section-row"><div><p class="wp-kicker">THE NUMBERS</p><h2 id="wp-stats">'+esc(w.weapon)+' stats</h2></div><a href="/statistics/">FULL DATABASE ↗</a></div><div class="wp-integrated-stats">'+multipliers(w)+'<dl class="wp-stat-table">'+statCells(w,METRICS)+'</dl></div></section>';
 }
 module.exports={details,stats};

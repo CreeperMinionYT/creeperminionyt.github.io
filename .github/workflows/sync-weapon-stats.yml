@@ -44,6 +44,9 @@ jobs:
             --url "$SHEET_CSV_URL" \
             --sheet-link "$SHEET_VIEW_URL" --require-expanded-schema
 
+      - name: Import missing country flags
+        run: python3 scripts/import_country_flags.py
+
       - name: Generate weapon profiles and sitemap
         run: node scripts/generate_weapon_pages.cjs
 
@@ -52,7 +55,7 @@ jobs:
         shell: bash
         run: |
           # Staging is necessary to detect brand-new and deleted weapon pages.
-          git add -A -- content/weapon-stats.json weapons sitemap.xml
+          git add -A -- content/weapon-stats.json assets/flags weapons sitemap.xml
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No changes to weapon data or generated profiles.'

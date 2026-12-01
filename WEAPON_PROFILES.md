@@ -51,15 +51,20 @@ Missing cells remain null; numerical text with units and approximate years stays
 The old `notes` key is a compatibility alias for `in_game_notes` (or legacy Notes
 if the new heading is absent). Individual profiles render only Description in their
 Overview; Historical Information and In-game Notes remain hidden on profiles.
-The Weapon Details grid is a joined 3-over-2 table: country (emoji flag), year,
+The Weapon Details grid is a joined 3-over-2 table: country (local SVG flag), year,
 prior game names, then family and real-world designation. The Stats section
 contains the compact inline block-character diagram and headshot, torso and limb
-multipliers alongside ten gameplay stats, including fire modes and penetration.
+multipliers, with fire modes and magazine size directly beneath the diagram.
+The remaining eight stats fill a two-column grid to its right, including penetration.
 A fixed cross-weapon heat scale and hatched missing values are applied directly
 in the SVG. Small screens stack the multiplier block above the remaining stats
 inside the same bordered panel.
 Empty fields show an em dash; empty descriptions show an editorial placeholder.
-Historical countries without a Unicode flag use a neutral flag rather than a successor state's flag.
+Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
+using the country mapping in scripts/country_flags.json. Both sheet sync workflows
+import any missing flags before generating profiles. Soviet Union and Yugoslavia
+use historical flags. Unmapped countries show text only. See assets/flags/README.md
+for pinned sources and licenses.
 The Statistics table and global popups retain their existing fields and notes behavior.
 Both production import workflows require the expanded header set before publishing,
 so a stale CSV export cannot erase supplemental fields. Existing scheduled sync,
