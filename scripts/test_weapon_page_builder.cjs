@@ -31,3 +31,11 @@ assert.ok(!rightStats.includes('data-stat="fire_modes"')&&!rightStats.includes('
 assert.ok(statsBlock.indexOf('wp-compact-figure')<statsBlock.indexOf('wp-under-heat'));
 assert.ok(makeProfile({...w,country_of_origin:'Yugoslavia'},[w],[]).includes('/assets/flags/yu.svg'));
 assert.ok(!makeProfile({...w,country_of_origin:'Unmapped country'},[w],[]).includes('class="wp-flag-img"'));
+
+const ak12=require('../content/weapon-stats.json').weapons.find(weapon=>weapon.id==='ak12');
+const damagePage=makeProfile({...ak12,max_damage:33,min_damage:'21',headshot_mult:'1.40x'},[ak12],[]);
+assert.ok(damagePage.includes('Headshot · 1.40x · Max damage 46.2 · Min damage 29.4'));
+assert.ok(damagePage.includes('Body · 1.00x · Max damage 33 · Min damage 21'));
+const partialDamage=makeProfile({...ak12,max_damage:0,min_damage:null,limb_mult:null},[ak12],[]);
+assert.ok(partialDamage.includes('Max damage 0 · Min damage unavailable'));
+assert.ok(partialDamage.includes('Limb · — · Max damage unavailable · Min damage unavailable'));
