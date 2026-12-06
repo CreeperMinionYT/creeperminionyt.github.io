@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'weapons/**'
+      - 'statistics/statistics.js'
       - 'scripts/weapon_page_builder.cjs'
       - 'scripts/weapon_profile_panels.cjs'
       - 'scripts/country_flags.json'
@@ -41,6 +42,7 @@ jobs:
           node --check scripts/weapon_profile_panels.cjs
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
+          node --check statistics/statistics.js
       - name: Test profile rendering and missing values
         run: node scripts/test_weapon_page_builder.cjs
       - name: Check local country flags

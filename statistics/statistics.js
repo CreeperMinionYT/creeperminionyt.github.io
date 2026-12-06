@@ -93,7 +93,7 @@
     const tr = document.createElement('tr');
     for (const col of state.columns) {
       const th = document.createElement('th'); th.scope = 'col';
-      th.setAttribute('aria-sort', col.key !== state.sortKey ? 'none' : state.descending ? 'descending' : 'ascending');
+      if (col.key === state.sortKey) th.setAttribute('aria-sort', state.descending ? 'descending' : 'ascending');
       const button = create('button'); button.type = 'button';
       button.setAttribute('aria-label', `Sort by ${col.label}`);
       button.append(document.createTextNode(col.label));
@@ -102,6 +102,7 @@
         state.descending = state.sortKey === col.key ? !state.descending : (col.type === 'number' || col.key === 'rating');
         state.sortKey = col.key;
         render();
+        head.querySelector('th[aria-sort] button').focus({preventScroll: true});
       });
       th.append(button); tr.append(th);
     }
