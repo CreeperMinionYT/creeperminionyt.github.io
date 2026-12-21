@@ -5,6 +5,10 @@ on:
   pull_request:
     paths:
       - 'weapons/**'
+      - 'daily.js'
+      - 'index.html'
+      - 'home.css'
+      - 'home.js'
       - 'scripts/update_youtube.py'
       - 'scripts/test_update_youtube.py'
       - '.github/workflows/refresh-videos.yml'
@@ -45,6 +49,8 @@ jobs:
           node --check scripts/weapon_profile_panels.cjs
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
+          node --check daily.js
+          node --check home.js
           node --check statistics/statistics.js
       - name: Test profile rendering and missing values
         run: node scripts/test_weapon_page_builder.cjs

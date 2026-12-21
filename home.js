@@ -26,6 +26,8 @@
     if (headline) headline.textContent = title;
     if (thumb) {
       // maxresdefault is not guaranteed; hqdefault is available for most videos.
+      thumb.hidden = false;
+      thumb.onerror = () => { thumb.hidden = true; };
       thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       thumb.alt = `${title} thumbnail`;
     }

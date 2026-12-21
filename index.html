@@ -21,6 +21,7 @@
   </script>
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="sidebar.css">
+  <script src="daily.js" defer></script>
   <script src="home.js" defer></script>
   <script src="sidebar.js" defer></script>
 </head>
@@ -34,8 +35,30 @@
       </div>
     </header>
     <main id="home-content">
+      <nav class="home-tools" aria-label="Weapon tools">
+        <form action="/weapons/" role="search">
+          <input type="search" name="q" aria-label="Search the weapon library" placeholder="Search weapons, aliases or classes…">
+          <button type="submit">Search</button>
+        </form>
+        <a href="/weapons/?saved=1">★ Saved</a>
+        <a href="/statistics/">Statistics</a>
+        <a href="/compare/">Compare</a>
+        <a href="/wheel/">Pick my weapon ↗</a>
+      </nav>
+      <section id="daily" class="duel" aria-labelledby="duel-question" hidden>
+        <div class="duel-header">
+          <span class="home-kicker">DAILY MATCHUP</span>
+          <span id="duel-class"></span>
+        </div>
+        <h1 id="duel-question"></h1>
+        <div class="duel-pair" id="duel-pair"></div>
+        <div class="duel-footer">
+          <span id="duel-result" role="status">Pick a weapon to reveal the answer.</span>
+          <a id="duel-compare" href="/compare/">Compare both ↗</a>
+        </div>
+      </section>
       <div class="home-section-heading">
-        <div><span class="home-kicker">FROM THE CHANNEL</span><h1>Latest uploads</h1></div>
+        <div><span class="home-kicker">FROM THE CHANNEL</span><h2>Latest uploads</h2></div>
         <a class="home-more" href="https://www.youtube.com/@creeper_minion/videos" target="_blank" rel="noopener noreferrer">All videos ↗</a>
       </div>
       <section class="home-video-grid" aria-label="Featured YouTube uploads">
@@ -85,7 +108,7 @@
           <span class="home-tile-description">Browse, sort and inspect weapon statistics.</span><span class="home-tile-arrow">↗</span>
         </a>
         <a class="home-feature-link home-compare-link" href="/compare/">
-          <span class="home-tile-kicker">NEW / WEAPON INTELLIGENCE</span><strong>COMPARE WEAPONS</strong>
+          <span class="home-tile-kicker">WEAPON INTELLIGENCE</span><strong>COMPARE WEAPONS</strong>
           <span class="home-tile-description">Bring any two guns face to face. See the stats, explore the tradeoffs, decide your next loadout.</span>
           <span class="home-tile-arrow" aria-hidden="true">↗</span>
         </a>
