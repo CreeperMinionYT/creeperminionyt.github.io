@@ -6,7 +6,7 @@ const page=makeProfile(w,[w],[]);
 for(const expected of ['wp-hero-image','/assets/thumbnails/wiki/example.webp','Overview','Weapon Details','DAMAGE MULTIPLIERS','/assets/flags/de.svg','/assets/flags/us.svg','1997','Semi / Auto','Example family','Example &lt;model&gt;','Former name','Sheet overview &lt;only&gt;','1.40x','1.10x','1.00x','Penetration','1.5','/compare/?left=example','/statistics/?weapon=example','data-zone="head" data-known="true" fill="#ab8fe6"','data-zone="torso" data-known="true" fill="#8f9ed4"','data-zone="limbs" data-known="true" fill="#6286ab"'])assert.ok(page.includes(expected),'Missing '+expected);
 for(const forbidden of ['SECRET HISTORY','SECRET IN-GAME NOTES','SECRET LEGACY NOTES','wp-notes','Sheet overview <only>'])assert.ok(!page.includes(forbidden),'Unexpected '+forbidden);
 const blank=makeProfile({...w,description:null,country_of_origin:null,year_introduced:null,headshot_mult:null,torso_mult:'',limb_mult:null,penetration:null,fire_modes:null,weapon_family:null,real_world_designation:null,previous_in_game_names:null},[w],[]);
-for(const expected of ['Overview','Weapon Details','DAMAGE MULTIPLIERS','A full overview for this weapon is still being written.','data-zone="head" data-known="false"','data-zone="torso" data-known="false"','data-zone="limbs" data-known="false"','Penetration','—'])assert.ok(blank.includes(expected),'Missing blank state '+expected);
+for(const expected of ['Weapon Details','DAMAGE MULTIPLIERS','data-zone="head" data-known="false"','data-zone="torso" data-known="false"','data-zone="limbs" data-known="false"','Penetration','—'])assert.ok(blank.includes(expected),'Missing blank state '+expected);
 const historic=makeProfile({...w,country_of_origin:'Soviet Union'},[w],[]);
 assert.ok(historic.includes('/assets/flags/su.svg')&&!historic.includes('/assets/flags/ru.svg'));
 const generated=generateSite({weapons:[w]},{weapons:[]});
@@ -39,3 +39,11 @@ assert.ok(damagePage.includes('Body · 1.00x · Max damage 33 · Min damage 21')
 const partialDamage=makeProfile({...ak12,max_damage:0,min_damage:null,limb_mult:null},[ak12],[]);
 assert.ok(partialDamage.includes('Max damage 0 · Min damage unavailable'));
 assert.ok(partialDamage.includes('Limb · — · Max damage unavailable · Min damage unavailable'));
+
+assert.ok(!blank.includes('still being written'));
+const ranked={...w,max_damage:33,reload_speed:'2.50s',fire_rate:'900B'};
+const peers=[ranked,{...w,id:'peer',max_damage:33,reload_speed:'2.30s'}, {...w,id:'other',max_damage:24,reload_speed:'2.90s'}];
+const standings=makeProfile(ranked,peers,[]).split('<section class="wp-standings">')[1].split('</section>')[0];
+assert.ok(standings.includes('Max damage</span><strong>T‑#1 <small>of 3'));
+assert.ok(standings.includes('Reload time</span><strong>#2 <small>of 3'));
+assert.ok(!standings.includes('Fire rate'));

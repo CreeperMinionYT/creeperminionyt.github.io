@@ -305,3 +305,43 @@ body.wp-page{
 .wp-origin-divider{color:#70849d;padding:0 8px}
 .wp-flag{font:22px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;flex:none}
 @media(max-width:520px){.wp-overview{padding:15px 17px}}
+
+/* Class standings and saved weapons */
+.wp-standings {margin-top:26px}
+.wp-standings h2 {font-size:20px;margin:0}
+.wp-standings p {color:#a1b5ca;font-size:12px;line-height:1.5;margin:9px 0}
+.wp-strip small {color:#acbdd0;font-size:12px}
+.wp-strip i {
+ height:4px;border-radius:4px;
+ background:linear-gradient(90deg,#ba8af2,#82e0e7 var(--standing),#344963 var(--standing));
+}
+.wp-description {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wp-description a {color:#d1b4f4;font-size:12px}
+.wp-library-tools select,.wp-library-tools button,.wp-save {
+ color:#e6eefa;background:#132037;border:1px solid #58708d;
+ border-radius:5px;padding:0 13px;min-height:43px;cursor:pointer;font:700 13px Arial,sans-serif;
+}
+.wp-library-tools button:hover,.wp-save:hover {border-color:#cf98ff}
+.wp-page button[aria-pressed="true"]:is(.wp-save,#wp-saved) {background:#392e53;color:#ebd4ff;border-color:#bc90ee}
+.wp-library-tools #wp-rank {min-width:0;flex:0 1 115px;font-size:14px;order:0}
+.wp-library-tools input::placeholder {color:#a3b6cb}
+.wp-library-card.is-saved::before {content:'★';position:absolute;left:12px;top:8px;color:#ecd5ff;font-size:19px}
+.wp-overview-section h2 {margin-bottom:14px}
+@media(max-width:600px){
+ .wp-library-tools #wp-library-search {min-width:100%;order:0}
+ .wp-library-tools #wp-rank,.wp-library-tools select {flex:1 0 40%}
+ .wp-library-tools button {padding:0 9px}
+ .wp-strip>div {padding:13px}
+}
+@media(max-width:365px){
+ .wp-toplink {white-space:normal;text-align:center;padding:6px;line-height:1.35}
+ .wp-top {padding-left:42px}
+ .wp-brand {font-size:15px}
+}
+.wp-saved-pair {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.wp-saved-pair select,.wp-saved-pair button {
+ font:700 13px Arial;color:#ecf1ff;padding:10px;border-radius:5px;
+ border:1px solid #617da1;background:#172841;min-width:0;max-width:100%;
+}
+.wp-saved-pair button {background:#543f7b;cursor:pointer}
+.wp-saved-pair button:disabled {opacity:.55;cursor:default}

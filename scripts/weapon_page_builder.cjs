@@ -38,7 +38,7 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/weapons/weapons.css">\n'+
  (directory?'':'<link rel="stylesheet" href="/weapons/profile-panels.css">\n')+
  '<script src="/sidebar.js" defer></script>\n'+
- (directory?'<script src="/weapons/library.js" defer></script>\n':'')+
+ '<script src="/weapons/library.js" defer></script>\n'+
  '</head><body class="wp-page"><div class="wp-shell">'+
  '<header class="wp-top"><a class="wp-brand" href="/">CREEPER<span>MINION</span></a><a class="wp-toplink" href="/statistics/">WEAPON STATISTICS ↗</a></header>\n'+
  '<nav class="wp-crumb" aria-label="Breadcrumb">'+
@@ -124,7 +124,33 @@ function originHTML(value){
 }
 function overviewSection(w){
  const overview=String(w.description??'').trim();
- return '<section class="wp-section wp-overview-section" aria-labelledby="wp-overview"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON PROFILE</p><h2 id="wp-overview">Overview</h2></div></div><div class="wp-overview'+(overview?'':' wp-overview-empty')+'"><p>'+e(overview||'A full overview for this weapon is still being written.')+'</p></div></section>';
+ if(!overview)return '';
+ return '<section class="wp-section wp-overview-section" aria-labelledby="wp-overview"><h2 id="wp-overview">Overview</h2><div class="wp-overview"><p>'+e(overview)+'</p></div></section>';
+}
+
+// Competition ranks count strictly better values. Exclude missing and mixed-mode values.
+function classRanks(w,all){
+ const peers=all.filter(other=>other.slot===w.slot && other.class===w.class);
+ const metrics=[
+  ['max_damage','Max damage'],['fire_rate','Fire rate'],['magazine_size','Magazine'],
+  ['reload_speed','Reload time'],['min_damage','Min damage'],['muzzle_velocity','Velocity']
+ ];
+ const ranks=[];
+ for(const [key,label] of metrics){
+  const value=similarityNumber(w[key]);
+  if(value===null)continue;
+  const values=peers.map(other=>similarityNumber(other[key])).filter(n=>n!==null);
+  if(values.length<2 || values.every(n=>n===value))continue;
+  const ahead=values.filter(n=>key==='reload_speed'?n<value:n>value).length;
+  const tied=values.filter(n=>n===value).length>1;
+  const percent=Math.round(100*(values.length-ahead)/values.length);
+  ranks.push(`<div><span>${label}</span><strong>${tied?'T‑':''}#${ahead+1} <small>of ${values.length}</small></strong><i style="--standing:${percent}%" aria-hidden="true"></i></div>`);
+  if(ranks.length===4)break;
+ }
+ if(!ranks.length)return '';
+ return `<section class="wp-standings"><h2>${e(w.class)} rankings</h2>
+  <div class="wp-strip">${ranks.join('')}</div>
+  <p>T‑# indicates a tie. Faster reloads rank higher. Only comparable values count.</p></section>`;
 }
 function makeProfile(w,all,curated){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
@@ -134,9 +160,6 @@ function makeProfile(w,all,curated){
   '. Explore weapon stats, details and related guns at CreeperMinion.';
  const img=safeImg(w.thumbnail);
  const art=img?'<img src="'+e(img)+'" alt="'+e(w.weapon)+' weapon image" loading="eager">':'<span class="wp-image-missing" aria-hidden="true">◇</span>';
- const facts=[
-   ['SLOT',w.slot],['CLASS',w.class],['TIER',w.rating],['UNLOCK',w.unlock_rank]
- ].map(([label,v])=>'<div><span>'+label+'</span><strong>'+e(txt(v))+'</strong></div>').join('');
  const curatedEntry=(curated||[]).find(v=>slug(v.id||v.name)===w.id);
  const videos=(curatedEntry?.videos||[]).filter(v=>v.title&&safeVideo(v.url));
  const videosHTML=videos.length?
@@ -156,12 +179,12 @@ function makeProfile(w,all,curated){
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1>'+e(w.weapon)+'</h1>'+
  '<div class="wp-badges">'+badge(w)+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
- '<p class="wp-description">Stats, tier and weapon details in one place.</p>'+
+ '<p class="wp-description"><button type="button" hidden class="wp-save" data-save="'+e(w.id)+'">☆ Save weapon</button> <a href="/weapons/?saved=1">My saved weapons</a></p>'+
  '<div class="wp-hero-links"><a class="wp-primary-button" href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE THIS WEAPON ↗</a>'+
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
- '<div class="wp-strip">'+facts+'</div>';
- const content=hero+overviewSection(w)+details(w,originHTML)+stats(w)+
+ classRanks(w,all);
+ const content=hero+overviewSection(w)+stats(w)+details(w,originHTML)+
  related+videosHTML+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
@@ -179,14 +202,18 @@ function makeLibrary(all){
  const blocks=[...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([group,weapons],i)=>
  '<section class="wp-library-section" aria-labelledby="wp-group-'+i+'"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON CATEGORY</p>'+
  '<h2 id="wp-group-'+i+'">'+e(group)+'</h2></div><span>'+weapons.length+' GUNS</span></div>'+
- '<div class="wp-library-grid">'+weapons.map(w=>'<a class="wp-library-card" href="'+href(w)+'" data-search="'+e([w.weapon,w.class,w.slot,w.rating].join(' ').toLowerCase())+'">'+
+ '<div class="wp-library-grid">'+weapons.map(w=>'<a class="wp-library-card" href="'+href(w)+'" data-id="'+e(w.id)+'" data-tier="'+e(w.rating)+'" data-rank="'+e(w.unlock_rank)+'" data-search="'+e([w.weapon,w.class,w.slot,w.previous_in_game_names,w.weapon_family,w.real_world_designation].join(' ').toLowerCase())+'">'+
  '<span class="wp-library-art">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'◇')+'</span>'+
  '<strong>'+e(w.weapon)+'</strong><small>RANK '+e(txt(w.unlock_rank))+'</small>'+badge(w)+'</a>').join('')+'</div></section>').join('');
  const body='<section class="wp-library-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / THE CATALOG</p>'+
  '<h1>WEAPON <em>LIBRARY</em></h1><p>Find every gun in the CreeperMinion database, view its stats or compare it with another.</p>'+
  '<div class="wp-library-counter"><strong>'+all.length+'</strong><span>WEAPONS<br>CATALOGED</span></div></section>'+
  '<div class="wp-library-tools"><label for="wp-library-search">FIND A WEAPON</label>'+
- '<input id="wp-library-search" type="search" placeholder="Search guns or classes…" autocomplete="off">'+
+ '<input id="wp-library-search" type="search" placeholder="Weapon, alias, family or class…" autocomplete="off">'+
+ '<select id="wp-tier" aria-label="Tier"><option value="">All tiers</option>'+Object.keys(tiers).map(t=>'<option>'+t+'</option>').join('')+'</select>'+
+ '<input id="wp-rank" type="number" min="0" placeholder="Max rank" aria-label="Maximum unlock rank">'+
+ '<button type="button" id="wp-saved" aria-pressed="false">★ Saved</button>'+
+ '<button type="button" id="wp-reset">Reset</button>'+
  '<span id="wp-library-count" aria-live="polite">'+all.length+' WEAPONS</span></div>'+
  '<div class="wp-library-sections">'+blocks+'</div>'+
  '<p class="wp-library-noresult" id="wp-library-noresult" hidden>No matching weapons. Try another search.</p>'+
