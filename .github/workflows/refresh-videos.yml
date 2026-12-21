@@ -45,8 +45,6 @@ jobs:
           python-version: '3.12'
 
       - name: Refresh YouTube feed
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/update_youtube.py
 
       - name: Check for changes

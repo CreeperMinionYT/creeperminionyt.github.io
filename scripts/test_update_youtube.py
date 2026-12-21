@@ -16,7 +16,6 @@ class VideoRefreshTest(unittest.TestCase):
         self.original = '{"featured":{"id":"WGuXSNV8Vak","title":"Previous upload"}}'
         self.path.write_text(self.original)
         self.enterContext(patch.object(feed, 'OUT', self.path))
-        self.enterContext(patch.dict(feed.os.environ, YOUTUBE_API_KEY=''))
         self.sleep = self.enterContext(patch.object(feed.time, 'sleep'))
         self.request = self.enterContext(patch.object(feed, 'urlopen'))
 
@@ -24,12 +23,23 @@ class VideoRefreshTest(unittest.TestCase):
         reply = MagicMock()
         reply.__enter__.return_value.read.return_value = b"""
           <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+            <yt:playlistId>UULFmqJ0S7ETaFqZtKOoJoD1yw</yt:playlistId>
             <entry><yt:videoId>Bs9qGUM0R7U</yt:videoId><title>New upload</title></entry>
           </feed>"""
         self.request.side_effect = [HTTPError(feed.FEED, 503, 'Busy', {}, None), reply]
         feed.main()
         self.assertEqual(json.loads(self.path.read_text())['featured']['title'], 'New upload')
         self.sleep.assert_called_once_with(5)
+
+    def test_rejects_shorts_feed(self):
+        self.request.return_value.__enter__.return_value.read.return_value = b"""
+          <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+            <yt:playlistId>UUSHmqJ0S7ETaFqZtKOoJoD1yw</yt:playlistId>
+            <entry><yt:videoId>WGuXSNV8Vak</yt:videoId><title>Short</title></entry>
+          </feed>"""
+        with self.assertRaisesRegex(ValueError, 'Videos playlist'):
+            feed.main()
+        self.assertEqual(self.path.read_text(), self.original)
 
     def test_outage_preserves_file(self):
         self.request.side_effect = TimeoutError()
