@@ -7,7 +7,7 @@
 (() => {
   'use strict';
   const FALLBACK = {
-    featured: { id: 'Bs9qGUM0R7U', title: 'C25 Review Video', type: 'featured' },
+    featured: { id: 'Nw9jMrZY_t8', title: '*BEST* FALL UPDATE GUNS | Phantom Forces Roblox', type: 'featured' },
     shorts: [
       { id: 'UnW7HUaMybI', title: 'AK47 Build' },
       { id: 'yydeKXlapq0', title: 'Insane Automag III Build' }
@@ -38,7 +38,7 @@
     }
   }
   function applyFeed(data) {
-    setCard('featured', data?.featured || FALLBACK.featured, false);
+    setCard('featured', data?.featured?.type === 'video' ? data.featured : FALLBACK.featured, false);
     const shorts = Array.isArray(data?.shorts) ? data.shorts : FALLBACK.shorts;
     setCard('short-1', shorts[0] || FALLBACK.shorts[0], true);
     setCard('short-2', shorts[1] || FALLBACK.shorts[1], true);

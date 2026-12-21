@@ -49,9 +49,7 @@ Old links like `https://creeperminionyt.github.io/?weapon=ak47` automatically re
 
 The homepage loads `content/latest-videos.json`, which starts with real already-linked videos as a safe fallback. After the Action runs, it updates from the public YouTube feed for channel `UCmqJ0S7ETaFqZtKOoJoD1yw`.
 
-**Without any API key:** newest *upload* updates automatically, but may be a Short, and the two Short cards remain manually selected in JSON. This is intentional because the public feed does not identify Shorts reliably.
-
-**For better categorization (OPTIONAL):** create a YouTube Data API v3 key in Google Cloud and save it in GitHub repository Settings > Secrets and variables > Actions > New repository secret as `YOUTUBE_API_KEY`. The action then selects the latest upload **over 180 seconds** for the large card and the two latest uploads **180 seconds or less** for the Short cards. That duration threshold is a heuristic, not a guaranteed YouTube Shorts flag. Some rare videos will need manual classification. The API key is never included in site files.
+The large card uses the channel’s Videos playlist. The two vertical Shorts are pinned in `content/latest-videos.json`. No API key is required. Temporary feed outages keep the previous video in place.
 
 **IMPORTANT DEPLOYMENT SETTING:** The workflow deploys Pages directly so bot commits publish correctly. After uploading it, go to **Settings > Pages > Build and deployment > Source > GitHub Actions**. This replaces the old "Deploy from a branch" mode. GitHub Pages will then deploy on each regular push and on scheduled checks.
 
