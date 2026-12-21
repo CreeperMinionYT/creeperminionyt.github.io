@@ -5,6 +5,9 @@ on:
   pull_request:
     paths:
       - 'weapons/**'
+      - 'scripts/update_youtube.py'
+      - 'scripts/test_update_youtube.py'
+      - '.github/workflows/refresh-videos.yml'
       - 'statistics/statistics.js'
       - 'scripts/weapon_page_builder.cjs'
       - 'scripts/weapon_profile_panels.cjs'
@@ -34,8 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test spreadsheet import compatibility
-        run: python3 -m unittest discover -s scripts -p 'test_update_weapon_stats.py'
+      - name: Test spreadsheet and video refreshes
+        run: python3 -m unittest discover -s scripts -p 'test_update_*.py'
       - name: Check JavaScript syntax
         run: |
           node --check scripts/weapon_page_builder.cjs

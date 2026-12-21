@@ -20,6 +20,9 @@ import datetime as dt
 import json
 import os
 import re
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -33,10 +36,27 @@ NS = {'atom': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/s
 VIDEO_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
 
 
+class TemporaryOutage(Exception):
+    """The last successful feed can be served until the next refresh."""
+
+
 def get(url):
     req = Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; CreeperMinionSiteFeed/1.0)', 'Accept': 'application/xml,application/json'})
-    with urlopen(req, timeout=25) as response:
-        return response.read()
+    for delay in (5, 15, 40, None):
+        try:
+            with urlopen(req, timeout=25) as response:
+                return response.read()
+        except HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            reason = f'HTTP {exc.code}'
+            exc.close()
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            reason = type(exc).__name__
+        if delay is None:
+            raise TemporaryOutage(reason)
+        print(f'YouTube unavailable ({reason}). Retrying in {delay}s.', flush=True)
+        time.sleep(delay)
 
 
 def latest_feed_items():
@@ -81,8 +101,7 @@ def compact(entry, video_type=None):
     return result
 
 
-def main():
-    previous = json.loads(OUT.read_text(encoding='utf-8'))
+def refresh(previous):
     entries = latest_feed_items()
     api_key = os.environ.get('YOUTUBE_API_KEY', '').strip()
     updated = dict(previous)
@@ -108,6 +127,17 @@ def main():
     updated['updated_utc'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     OUT.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f"Refreshed homepage feed: {updated['featured']['title']}")
+
+
+def main():
+    previous = json.loads(OUT.read_text(encoding='utf-8'))
+    try:
+        refresh(previous)
+    except TemporaryOutage as exc:
+        featured = previous.get('featured') or {}
+        if not VIDEO_ID.fullmatch(featured.get('id') or '') or not featured.get('title'):
+            raise
+        print(f'::warning::YouTube unavailable after four attempts ({exc}). Keeping the previous feed until the next refresh.')
 
 
 if __name__ == '__main__':

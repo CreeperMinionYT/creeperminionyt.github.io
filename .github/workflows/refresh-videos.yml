@@ -14,20 +14,33 @@ permissions:
   pages: write
 
 concurrency:
-  group: creeperminion-video-refresh
+  group: creeperminion-weapon-stats
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Check out latest website
-        uses: actions/checkout@v4
+        id: checkout
+        continue-on-error: true
+        uses: actions/checkout@v6
         with:
-          persist-credentials: true
+          ref: main
+
+      - name: Wait for GitHub to recover
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry checkout
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -64,7 +77,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl --fail-with-body --silent --show-error --location \
+          curl --retry 3 --retry-connrefused --fail-with-body --silent --show-error --location \
             --request POST \
             --header 'Accept: application/vnd.github+json' \
             --header "Authorization: Bearer $GH_TOKEN" \
