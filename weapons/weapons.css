@@ -345,3 +345,7 @@ body.wp-page{
 }
 .wp-saved-pair button {background:#543f7b;cursor:pointer}
 .wp-saved-pair button:disabled {opacity:.55;cursor:default}
+
+.wp-tier-link {text-decoration:none;display:inline-flex}
+.wp-tier-link:hover {outline:2px solid #efdcff;outline-offset:3px;border-radius:4px}
+.wp-library-tools .wp-tier-browse {color:#d8b7ff;font-weight:700;font-size:13px;white-space:nowrap}

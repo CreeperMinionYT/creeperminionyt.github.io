@@ -138,8 +138,9 @@
           const grade = String(val ?? '').trim().toUpperCase();
           td.className = 'stats-rating-cell';
           if (tierScore(grade) !== null) {
-            const badge = create('span', `stats-tier stats-tier-${grade.toLowerCase()}`, grade);
-            badge.title = `${grade}-tier weapon`;
+            const badge = create('a', `stats-tier stats-tier-${grade.toLowerCase()}`, grade);
+            badge.href = '/tier-lists/?weapon=' + encodeURIComponent(row.id);
+            badge.title = `Find ${row.weapon} in ${grade} tier`;
             badge.setAttribute('aria-label', badge.title);
             td.append(badge);
           } else {

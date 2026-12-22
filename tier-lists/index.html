@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1320">
+  <title>Phantom Forces Weapon Tier Lists | CreeperMinion</title>
+  <meta name="description" content="Explore Phantom Forces weapon rankings by class and unlock rank. Make your own tier list and download it as an image.">
+  <link rel="canonical" href="https://creeperminion.com/tier-lists/">
+  <link rel="stylesheet" href="/sidebar.css">
+  <link rel="stylesheet" href="/tier-lists/tiers.css">
+  <script src="/sidebar.js" defer></script>
+  <script src="/tier-lists/tiers.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="/">CREEPER<span>MINION</span></a>
+      <nav aria-label="Weapon tools">
+        <a href="/weapons/">Weapon Library</a>
+        <a href="/compare/">Compare</a>
+        <a href="/statistics/">Statistics</a>
+      </nav>
+    </header>
+    <main>
+      <div class="title-line">
+        <div>
+          <p class="eyebrow">PHANTOM FORCES</p>
+          <h1>Tier <em>Lists</em></h1>
+        </div>
+        <div class="actions">
+          <div class="switch" role="group" aria-label="Rankings">
+            <button id="published" aria-pressed="true">Published</button>
+            <button id="personal" aria-pressed="false">My list</button>
+          </div>
+          <button id="download" disabled>Save PNG</button>
+        </div>
+      </div>
+      <div id="classes" role="group" aria-label="Weapon class"></div>
+      <div class="toolbar" hidden>
+        <input id="search" type="search" placeholder="Find a weapon…" aria-label="Find a weapon in this class" autocomplete="off">
+        <input id="rank" type="number" min="0" step="1" placeholder="Max rank" aria-label="Maximum unlock rank">
+        <button id="clear" hidden>Clear</button>
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <div id="edit" hidden>
+        <span id="guide">Drag or select a weapon to change its tier. Saved in this browser.</span>
+        <button id="undo" disabled>Undo</button>
+        <button id="blank">Start blank</button>
+        <button id="reset">Reset class</button>
+      </div>
+      <p id="status" role="status">Loading rankings…</p>
+      <div id="board"></div>
+      <p id="note" hidden>Weapons within each tier are sorted alphabetically.</p>
+      <noscript>Enable JavaScript to edit rankings, or browse the <a href="/weapons/">Weapon Library</a>.</noscript>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="name">
+    <button id="close" aria-label="Close">×</button>
+    <p id="type" class="eyebrow"></p>
+    <h2 id="name"></h2>
+    <img id="render" alt="">
+    <dl id="stats"></dl>
+    <div id="picker">
+      <h3>Set tier in my list</h3>
+      <div id="grades"></div>
+    </div>
+    <div class="links"><a id="profile">Full profile</a><a id="compare">Compare</a></div>
+  </dialog>
+</body>
+</html>
