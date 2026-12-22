@@ -5,6 +5,9 @@ on:
   pull_request:
     paths:
       - 'weapons/**'
+      - 'tier-lists/**'
+      - 'sidebar.js'
+      - 'compare/compare.js'
       - 'daily.js'
       - 'index.html'
       - 'home.css'
@@ -50,6 +53,9 @@ jobs:
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
           node --check daily.js
+          node --check tier-lists/tiers.js
+          node --check sidebar.js
+          node --check compare/compare.js
           node --check home.js
           node --check statistics/statistics.js
       - name: Test profile rendering and missing values

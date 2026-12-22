@@ -158,3 +158,6 @@ thead th { text-align: center !important; }
 /* Names navigate to permanent weapon profiles. */
 .stats-name-link{display:inline-block}
 .stats-help a{color:#c39af0!important;text-decoration:underline;text-underline-offset:3px}
+
+a.stats-tier {text-decoration:none;color:#16171b}
+a.stats-tier:hover {outline:2px solid #efdcff;outline-offset:2px}

@@ -4,7 +4,7 @@
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
 const SITE='https://creeperminion.com';
-const CORE=['/','/armory/','/statistics/','/wheel/','/compare/','/weapons/'];
+const CORE=['/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=x=>x===null||x===undefined||String(x).trim()===''?'—':String(x);
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -178,7 +178,7 @@ function makeProfile(w,all,curated){
  '</div></section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1>'+e(w.weapon)+'</h1>'+
- '<div class="wp-badges">'+badge(w)+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
+ '<div class="wp-badges">'+(badge(w)?'<a class="wp-tier-link" aria-label="Find '+e(w.weapon)+' on the tier list" href="/tier-lists/?weapon='+w.id+'">'+badge(w)+'</a>':'')+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
  '<p class="wp-description"><button type="button" hidden class="wp-save" data-save="'+e(w.id)+'">☆ Save weapon</button> <a href="/weapons/?saved=1">My saved weapons</a></p>'+
  '<div class="wp-hero-links"><a class="wp-primary-button" href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE THIS WEAPON ↗</a>'+
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
@@ -214,6 +214,7 @@ function makeLibrary(all){
  '<input id="wp-rank" type="number" min="0" placeholder="Max rank" aria-label="Maximum unlock rank">'+
  '<button type="button" id="wp-saved" aria-pressed="false">★ Saved</button>'+
  '<button type="button" id="wp-reset">Reset</button>'+
+ '<a class="wp-tier-browse" href="/tier-lists/">Tier Lists ↗</a>'+
  '<span id="wp-library-count" aria-live="polite">'+all.length+' WEAPONS</span></div>'+
  '<div class="wp-library-sections">'+blocks+'</div>'+
  '<p class="wp-library-noresult" id="wp-library-noresult" hidden>No matching weapons. Try another search.</p>'+

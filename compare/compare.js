@@ -105,7 +105,11 @@
     }
     const tags=$('cmp-tags-'+side);
     tags.replaceChildren();
-    tags.append(tierNode(w.rating),el('span','cmp-pill', 'UNLOCK '+printable(w.unlock_rank)));
+    const tierLink = el('a','cmp-tier-link');
+    tierLink.href = '/tier-lists/?weapon=' + encodeURIComponent(w.id);
+    tierLink.setAttribute('aria-label', w.weapon + ' tier list, grade ' + printable(w.rating));
+    tierLink.append(tierNode(w.rating));
+    tags.append(tierLink,el('span','cmp-pill', 'UNLOCK '+printable(w.unlock_rank)));
     if(w.notes?.trim()) tags.append(el('span','cmp-pill cmp-pill--muted','CREATOR NOTES'));
     const glanceItems=$('cmp-glance-stats-'+side);
     glanceItems.replaceChildren(

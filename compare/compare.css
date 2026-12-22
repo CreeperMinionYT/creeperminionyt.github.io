@@ -553,3 +553,6 @@ body.cmp-page [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .cmp-weapon-art img,.cmp-tool-button,.cmp-option,.cmp-details-button,.cmp-fill{animation:none!important;transition:none!important}
 }
+
+.cmp-tier-link {display:inline-flex;text-decoration:none}
+.cmp-tier-link:hover {outline:2px solid #efdcff;outline-offset:2px;border-radius:4px}
