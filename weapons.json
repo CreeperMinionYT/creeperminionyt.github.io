@@ -1,11 +1,51 @@
 {
   "weapons": [
     {
+      "id": "m4a1",
+      "name": "M4A1",
+      "subtitle": "Carbine",
+      "image": "assets/weapons/M4A1Horizontal.webp",
+      "position": {
+        "x": 13,
+        "y": 22.6,
+        "width": 34
+      },
+      "videos": [
+        {
+          "title": "M4A1 Starter Build",
+          "url": "https://www.youtube.com/watch?v=87zC9GCJzPE&t=95s"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "id": "c25",
+      "name": "C25",
+      "subtitle": "Carbine",
+      "image": "assets/weapons/C25Horizontal.webp",
+      "position": {
+        "x": 55.5,
+        "y": 21.6,
+        "width": 29
+      },
+      "videos": [
+        {
+          "title": "C25 Review Video",
+          "url": "https://www.youtube.com/watch?v=Bs9qGUM0R7U"
+        }
+      ],
+      "statistics": []
+    },
+    {
       "id": "ak47",
       "name": "AK47",
       "subtitle": "Assault Rifle",
-      "image": "assets/weapons/AK47.png",
-      "position": { "x": 34, "y": 27, "width": 32 },
+      "image": "assets/weapons/AK47Horizontal.webp",
+      "position": {
+        "x": 13.5,
+        "y": 40.2,
+        "width": 33
+      },
       "videos": [
         {
           "title": "AK47 Build",
@@ -15,39 +55,15 @@
       "statistics": []
     },
     {
-      "id": "c25",
-      "name": "C25",
-      "subtitle": "Carbine",
-      "image":  "assets/weapons/C25Horizontal.png",
-      "position": { "x": 60, "y": 27, "width": 32 },
-      "videos": [
-        {
-          "title": "C25 Review Video",
-          "url": "https://www.youtube.com/watch?v=Bs9qGUM0R7U"
-        }
-      ],
-      "statistics": []
-    },
-        {
-      "id": "m4a1",
-      "name": "M4A1",
-      "subtitle": "Carbine",
-      "image": "assets/weapons/M4A1Horizontal.png",
-      "position": { "x": 10, "y": 40, "width": 32 },
-      "videos": [
-        {
-          "title": "M4A1 Starter Build",
-          "url": "https://www.youtube.com/watch?v=87zC9GCJzPE&t=95s"
-        }
-      ],
-      "statistics": []
-    },
-            {
       "id": "automagiii",
       "name": "Automag III",
       "subtitle": "Pistol",
-      "image": "assets/weapons/AutomagIIIHorizontal.png",
-      "position": { "x": 12, "y": 22, "width": 12 },
+      "image": "assets/weapons/AutomagIIIHorizontal.webp",
+      "position": {
+        "x": 62.5,
+        "y": 44.8,
+        "width": 15
+      },
       "videos": [
         {
           "title": "Insane Automag III Build",
