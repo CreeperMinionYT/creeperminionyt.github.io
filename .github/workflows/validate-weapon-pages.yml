@@ -25,6 +25,8 @@ on:
       - 'scripts/generate_weapon_pages.cjs'
       - 'scripts/update_weapon_stats.py'
       - 'scripts/test_update_weapon_stats.py'
+      - 'scripts/update_sheet_tabs.py'
+      - 'scripts/test_update_sheet_tabs.py'
       - '.github/workflows/validate-weapon-pages.yml'
       - 'content/weapon-stats.json'
       - 'content/weapon-videos.json'

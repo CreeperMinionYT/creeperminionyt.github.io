@@ -51,7 +51,7 @@ jobs:
         id: save
         shell: bash
         run: |
-          git add -A -- assets/thumbnails/wiki/ assets/thumbnails/wiki-import-report.csv content/weapon-stats.json assets/flags weapons builds sitemap.xml
+          git add -A -- assets/thumbnails/wiki/ assets/thumbnails/wiki-import-report.csv content/weapon-stats.json assets/flags weapons builds ranks sitemap.xml
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No changes.'

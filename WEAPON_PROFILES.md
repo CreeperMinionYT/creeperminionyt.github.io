@@ -60,8 +60,13 @@ A fixed cross-weapon heat scale and hatched missing values are applied directly
 in the SVG. Small screens stack the multiplier block above the remaining stats
 inside the same bordered panel.
 Empty stat and detail fields stay hidden until they have a value. Unknown hit multipliers show an em dash.
-content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
-always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
+The master Sheet is the single source for the site. Its main tab holds every gun's stats, details and description.
+Three more tabs feed the build pages, and scripts/update_sheet_tabs.py turns them into JSON on every sync:
+Builds (content/builds.json, the setups from the videos, drives /builds/), Alternate Builds (content/alternate-builds.json)
+and Videos (content/weapon-videos.json). Guns are named as in the main tab; themes use their labels (Low recoil,
+Time to kill, Close quarters...). Each tab must be published to the web. A tab that isn't published is skipped and
+the site keeps its current file; a tab with an unknown gun or theme fails the sync before anything goes live.
+content/weapon-supplement.json is now empty and kept only for emergency patches: the Sheet always wins.
 content/alternate-builds.json holds alternate builds for every primary (by weapon ID) and secondary (by name, class
 and rank). A secondary build matches its Sheet row when the name, ignoring accents and punctuation, gives the same
 weapon ID, so ŠKORPION VZ.61 links to skorpionvz61. A gun can list several builds, each with a main theme: low-recoil, mobility or ttk (time to kill). A build
@@ -90,10 +95,8 @@ thumbnail precedence, stable weapon IDs and page generation are unchanged.
 
 ## Editorial content
 
-Descriptions (the Overview on each profile) are filled from content/weapon-supplement.json while the Sheet's
-Description cell is blank. Each one records its description_source: CreeperMinion's own video script, or a short
-factual write-up of the real-world gun and its stock stats where no script covers it. Typing a Description into the
-Sheet replaces the supplement's text on the next sync.
+Descriptions (the Overview on each profile) live in the Sheet's Description column. Most come from CreeperMinion's
+own video scripts; the rest are short factual write-ups of the real-world gun and its stock stats. Edit them in the Sheet.
 
 - Stats, unlock ranks, tiers, profile details and Description come from content/weapon-stats.json.
 - Armory guns take their video links from weapons.json.

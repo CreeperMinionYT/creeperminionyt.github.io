@@ -44,6 +44,16 @@ jobs:
             --url "$SHEET_CSV_URL" \
             --sheet-link "$SHEET_VIEW_URL" --require-expanded-schema
 
+      - name: Download Builds, Alternate Builds and Videos tabs
+        env:
+          SHEET_PUB_URL: https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pub
+        run: |
+          # Each tab must be published to the web (File > Share > Publish to web > Entire document).
+          # A tab that isn't published yet is skipped and the site keeps its current builds.
+          # A published tab with a typo (unknown gun or theme) fails here, before anything goes live.
+          python3 scripts/update_sheet_tabs.py --base-url "$SHEET_PUB_URL" \
+            --builds-gid 1001 --alternate-gid 1002 --videos-gid 1003
+
       - name: Import missing country flags
         run: python3 scripts/import_country_flags.py
 
@@ -55,7 +65,7 @@ jobs:
         shell: bash
         run: |
           # Staging is necessary to detect brand-new and deleted weapon pages.
-          git add -A -- content/weapon-stats.json assets/flags weapons builds sitemap.xml
+          git add -A -- content/weapon-stats.json content/builds.json content/alternate-builds.json content/weapon-videos.json assets/flags weapons builds ranks sitemap.xml
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No changes to weapon data or generated profiles.'
