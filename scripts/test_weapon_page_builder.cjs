@@ -136,3 +136,15 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  assert.match(page,/data-search="[^"]*big video/,'All builds search covers the video title');
  assert.ok(page.includes('href="/builds/big-video/#'+w.id+'"'),'Video build links to its video page');
 }
+
+// The same parts in two videos show once in All builds and on the gun page: the newest video's.
+{
+ const slots={optics:'Dot',barrel:'Default',underbarrel:'Grip',other:'Default',ammo:'AP'};
+ const vids={videos:[{id:'new-video',title:'New Video',url:'',weapons:[w.id],date:'2026-12-23'},{id:'old-short',title:'Old Short',url:'',weapons:[w.id],kind:'short',date:'2026-12-21'}]};
+ const site=generateSite({weapons:[w]},{weapons:[]},vids,{builds:[{weapon:w.id,slots,stats:{},video:'new-video'},{weapon:w.id,slots,stats:{},video:'old-short'}]},{schema_version:1,primaries:[],secondaries:[]});
+ const page=site['builds/index.html'];
+ assert.equal((page.match(/wp-abuild-video/g)||[]).length,1,'Duplicate build shows once');
+ assert.ok(page.includes('/builds/new-video/#')&&!page.includes('href="/builds/old-short/#'),'Newest video wins');
+ assert.ok(site['builds/old-short/index.html'].includes('wp-build'),'The Short page keeps its build');
+ assert.ok(!site['weapons/'+w.id+'/index.html'].includes('Old Short'),'Gun page shows the newest one only');
+}
