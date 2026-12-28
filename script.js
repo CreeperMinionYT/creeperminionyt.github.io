@@ -341,7 +341,7 @@ function sweepWeapons() {
     if (selected || hovered) return;
     weaponItems.forEach(w => w.button.classList.toggle('lit', w === item));
     setTimeout(() => { if (!selected && !hovered) item.button.classList.remove('lit'); }, 520);
-  }, 600 + i * 560));
+  }, 1400 + i * 560)); // Starts after the lights-on intro in armory-fx.js.
 }
 function guideDone() { guide?.classList.add('is-done'); }
 

@@ -1,0 +1,289 @@
+/* ================================================================
+   ARMORY FX — the room comes alive
+   Lights-on intro, depth parallax, a light that follows the cursor,
+   a neon sign, a working door to the Weapon Library, two holograms on
+   the bench (latest upload and a random gun) and a live stat tag.
+   Everything is drawn with CSS on top of the same room art.
+   Positions are percentages of the 16:9 room (2560 x 1440 source).
+   ================================================================ */
+#scene {
+  container-type: inline-size;
+  overflow: hidden;
+  --px: 0; --py: 0;          /* pointer, -1..1 from the room's centre */
+  --lx: 50%; --ly: 42%;      /* where the light is */
+}
+
+/* ---------- depth ---------- */
+#room, #fx-wall { transform: translate3d(calc(var(--px) * -0.45%), calc(var(--py) * -0.45%), 0) scale(1.025); }
+#weapons-layer { transform: translate3d(calc(var(--px) * -1.05%), calc(var(--py) * -0.95%), 0) scale(1.025); }
+#room, #fx-wall, #weapons-layer { will-change: transform; }
+#fx-wall { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#fx-wall > * { pointer-events: auto; }
+
+/* Shadows fall away from the light; a hovered gun lifts off the wall. */
+.weapon { --sx: 6; --sy: 8; }
+.weapon {
+  --weapon-shadow: calc(var(--sx) * .1cqw) calc(var(--sy) * .1cqw) .42cqw rgba(0, 0, 0, .74);
+}
+.weapon.lit {
+  --weapon-shadow: calc(var(--sx) * .22cqw) calc(var(--sy) * .22cqw) 1.1cqw rgba(0, 0, 0, .62);
+}
+.weapon img { transition: filter var(--fade-speed) ease, transform 260ms cubic-bezier(.2, .8, .2, 1.2); transform-origin: 50% 40%; }
+.weapon.lit img { transform: translateY(-1.6%) scale(1.045) rotate(-.6deg); }
+
+/* ---------- light that follows the cursor ---------- */
+#fx-light {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(circle at var(--lx) var(--ly), rgba(255, 238, 205, .17) 0, rgba(255, 238, 205, .07) 14%, rgba(255, 238, 205, 0) 34%),
+    radial-gradient(ellipse 75% 85% at var(--lx) var(--ly), rgba(0, 0, 0, 0) 30%, rgba(3, 8, 18, .30) 100%);
+  mix-blend-mode: normal;
+}
+#fx-sheen {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .10) 46%, rgba(190, 230, 255, .16) 50%, transparent 58%);
+  background-size: 300% 100%; background-position: 130% 0; opacity: 0;
+}
+#fx-sheen.run { animation: fx-sheen 1.5s ease-in-out forwards; }
+@keyframes fx-sheen { 0% { opacity: 1; background-position: 130% 0; } 100% { opacity: 1; background-position: -30% 0; } }
+
+/* ---------- lights-on intro ---------- */
+#fx-intro { position: absolute; inset: 0; z-index: 30; background: #020407; pointer-events: none; opacity: 0; }
+#fx-intro.run { animation: fx-power 1.55s steps(1, end) forwards, fx-fade 1.55s ease forwards; }
+@keyframes fx-power {
+  0% { opacity: 1; } 22% { opacity: .55; } 25% { opacity: 1; } 40% { opacity: .3; }
+  44% { opacity: .9; } 50% { opacity: .15; } 53% { opacity: .7; } 60% { opacity: 0; } 100% { opacity: 0; }
+}
+@keyframes fx-fade { 0%, 59% { visibility: visible; } 100% { visibility: hidden; } }
+
+/* ---------- neon sign ---------- */
+.fx-neon {
+  /* On wide screens the room is cropped top and bottom, so the sign moves
+     down into view and shrinks to fit above the board. */
+  --crop: calc((56.25cqw - 100dvh) / 2);
+  position: absolute; left: 50%; top: max(8.4%, calc(var(--crop) + .7cqw)); transform: translateX(-50%);
+  display: grid; justify-items: center; gap: .05em;
+  padding: .1em .42em .15em;
+  color: #fbeeff; text-decoration: none; text-align: center;
+  border-radius: .5cqw;
+  font: 400 min(3.35cqw, calc((10.2cqw - var(--crop)) * .4)) / 1 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif; letter-spacing: .12em;
+  text-shadow: 0 0 .12cqw #fff, 0 0 .5cqw #d9a6ff, 0 0 1.2cqw #b870ff, 0 0 2.4cqw #8d3dff, 0 0 4cqw #6a1fd6;
+  animation: fx-neon-hum 6s infinite;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+.fx-neon::before {
+  content: ''; position: absolute; inset: -.6cqw -2cqw; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(184, 112, 255, .30), rgba(184, 112, 255, 0));
+}
+.fx-neon small {
+  font: 700 .285em/1 Arial, Helvetica, sans-serif; letter-spacing: .5em; padding-left: .5em;
+  color: #e6fbff; text-shadow: 0 0 .3cqw #9be8ff, 0 0 .9cqw #3ec5ff, 0 0 1.8cqw #1196ff;
+}
+.fx-neon .fx-neon-cta {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, .3cqw);
+  white-space: nowrap; opacity: 0; transition: opacity 200ms ease, transform 200ms ease;
+  font: 700 max(10px, .24em)/1 Arial, Helvetica, sans-serif; letter-spacing: .14em; text-shadow: none;
+  color: #fff; background: #c4302b; padding: .55em .95em; border-radius: 3px;
+}
+.fx-neon:hover, .fx-neon:focus-visible { filter: brightness(1.18); outline: none; }
+.fx-neon:hover .fx-neon-cta, .fx-neon:focus-visible .fx-neon-cta { opacity: 1; transform: translate(-50%, .7cqw); }
+.fx-neon.off { animation: none; opacity: .18; text-shadow: none; }
+.fx-neon.off::before { opacity: 0; }
+.fx-neon.flick { animation: fx-neon-on 1.2s steps(1, end) forwards; }
+@keyframes fx-neon-hum { 0%, 91%, 93%, 100% { opacity: 1; } 92% { opacity: .72; } 96% { opacity: .9; } }
+@keyframes fx-neon-on {
+  0% { opacity: .15; } 20% { opacity: 1; } 24% { opacity: .2; } 34% { opacity: .9; }
+  38% { opacity: .25; } 52% { opacity: 1; } 100% { opacity: 1; }
+}
+
+/* ---------- the door to the Weapon Library ---------- */
+.fx-door {
+  position: absolute; left: 0; top: 36.111%; width: 7.969%; height: 48.194%;
+  perspective: 38cqw; perspective-origin: 0% 50%;
+  display: block; text-decoration: none; cursor: pointer;
+}
+.fx-door-gap {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 38% at 60% 42%, rgba(255, 246, 225, 1), rgba(255, 214, 150, .75) 45%, rgba(255, 170, 90, 0) 100%),
+    repeating-linear-gradient(0deg, rgba(60, 34, 14, .7) 0 .22cqw, rgba(60, 34, 14, 0) .22cqw 3.4cqw),
+    linear-gradient(180deg, #ffd9a0 0%, #c98a4c 55%, #5a3418 100%);
+  box-shadow: inset 0 0 1.6cqw rgba(0, 0, 0, .7);
+  opacity: .3; transition: opacity 350ms ease, filter 350ms ease;
+}
+.fx-door-leaf {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform-origin: 0% 50%; transform: rotateY(0deg);
+  transition: transform 650ms cubic-bezier(.2, .7, .2, 1);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+.fx-door-knob {
+  position: absolute; right: 9%; top: 52%; width: 9%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f1ea, #8c8a86 60%, #3a3937);
+  box-shadow: .1cqw .15cqw .2cqw rgba(0, 0, 0, .6);
+}
+.fx-door-spill {
+  position: absolute; left: 0; top: 84.2%; width: 17%; height: 13%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 75% at 28% 0%, rgba(255, 215, 150, .75), rgba(255, 205, 140, 0) 72%);
+  opacity: 0; transition: opacity 400ms ease;
+}
+.fx-bench-corner { position: absolute; left: 3.4375%; top: 76.111%; width: 4.922%; height: 8.333%; pointer-events: none !important; }
+.fx-door-sign {
+  position: absolute; left: .4%; top: 28%; width: 7.2%;
+  display: grid; justify-items: center; gap: .3cqw; pointer-events: none !important;
+  font: 400 1.02cqw/1 Impact, 'Arial Narrow Bold', sans-serif; letter-spacing: .07em; color: #eafcff;
+  text-shadow: 0 0 .2cqw #fff, 0 0 .6cqw #63d6ff, 0 0 1.4cqw #1aa3ff;
+}
+.fx-door-sign small { font: 700 .62cqw/1 Arial, Helvetica, sans-serif; letter-spacing: .14em; color: #bfe9ff; text-shadow: 0 0 .5cqw #1aa3ff; }
+.fx-door:hover .fx-door-leaf, .fx-door:focus-visible .fx-door-leaf { transform: rotateY(64deg); box-shadow: 1.2cqw 0 2cqw rgba(0, 0, 0, .55); }
+.fx-door:hover .fx-door-gap, .fx-door:focus-visible .fx-door-gap { opacity: 1; }
+.fx-door.open .fx-door-leaf { transform: rotateY(84deg); }
+.fx-door.open .fx-door-gap { opacity: 1; filter: brightness(1.5); }
+.fx-door:focus-visible { outline: 2px solid #c7eaff; outline-offset: -3px; }
+#fx-wall:has(.fx-door:hover, .fx-door:focus-visible, .fx-door.open) .fx-door-spill { opacity: 1; }
+
+/* ---------- holograms on the bench ---------- */
+.fx-holo {
+  position: absolute; width: 19.5%; height: 15.6%; top: 58.6%;
+  color: #e9fbff; font-family: Arial, Helvetica, sans-serif;
+  animation: fx-bob 5.5s ease-in-out infinite;
+}
+.fx-holo.left { left: 14.2%; }
+.fx-holo.right { left: 65.4%; animation-delay: -2.7s; }
+.fx-holo-beam {
+  position: absolute; left: 8%; right: 8%; top: 96%; height: 34%; pointer-events: none;
+  background: linear-gradient(to top, rgba(110, 220, 255, .42), rgba(110, 220, 255, .08) 70%, rgba(110, 220, 255, 0));
+  clip-path: polygon(18% 100%, 82% 100%, 100% 0, 0 0);
+  filter: blur(.15cqw);
+  animation: fx-beam 3.2s ease-in-out infinite;
+}
+.fx-holo-screen {
+  position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; gap: .35cqw;
+  padding: .55cqw .65cqw .6cqw;
+  background:
+    repeating-linear-gradient(0deg, rgba(160, 235, 255, .07) 0 1px, rgba(160, 235, 255, 0) 1px 3px),
+    linear-gradient(180deg, rgba(40, 150, 215, .30), rgba(20, 90, 150, .22));
+  border: 1px solid rgba(150, 228, 255, .62);
+  box-shadow: 0 0 1.2cqw rgba(80, 200, 255, .35), inset 0 0 1.4cqw rgba(80, 200, 255, .22);
+  border-radius: .25cqw;
+  backdrop-filter: blur(1.5px) saturate(1.2);
+  animation: fx-holo-flick 7s infinite;
+  overflow: hidden;
+}
+.fx-holo-screen::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 30%; top: -30%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(180, 240, 255, 0), rgba(180, 240, 255, .16), rgba(180, 240, 255, 0));
+  animation: fx-scan 4.2s linear infinite;
+}
+.fx-holo-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5cqw;
+  font: 700 clamp(8px, .66cqw, 13px)/1 Arial, Helvetica, sans-serif; letter-spacing: .16em; color: #9fe8ff;
+  text-shadow: 0 0 .5cqw rgba(70, 200, 255, .9);
+}
+.fx-holo-head i { font-style: normal; display: inline-flex; align-items: center; gap: .35cqw; }
+.fx-holo-head i::before { content: ''; width: .5cqw; height: .5cqw; border-radius: 50%; background: #ff4b4b; box-shadow: 0 0 .5cqw #ff4b4b; animation: fx-rec 1.4s steps(1) infinite; }
+.fx-holo-body {
+  min-height: 0; display: grid; grid-template-columns: 44% 1fr; gap: .6cqw; align-items: center;
+  color: inherit; text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; text-align: left;
+}
+.fx-holo-body img {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+  border: 1px solid rgba(150, 228, 255, .55); opacity: .92;
+  filter: saturate(1.1) contrast(1.05) drop-shadow(0 0 .5cqw rgba(80, 200, 255, .45));
+}
+.fx-holo.right .fx-holo-body img { object-fit: contain; border: 0; filter: drop-shadow(0 0 .6cqw rgba(110, 220, 255, .7)) brightness(1.1); }
+.fx-holo-text { min-width: 0; display: grid; gap: .3cqw; }
+.fx-holo-title {
+  font: 700 clamp(9px, .9cqw, 17px)/1.18 Arial, Helvetica, sans-serif; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  text-shadow: 0 0 .6cqw rgba(110, 220, 255, .6);
+}
+.fx-holo-sub { font: 700 clamp(8px, .62cqw, 12px)/1.2 Arial, Helvetica, sans-serif; letter-spacing: .08em; color: #a9e4f7; text-transform: uppercase; }
+.fx-tier {
+  display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 .25em; margin-right: .4em;
+  color: #111; font-weight: 900; border-radius: 2px; vertical-align: middle;
+}
+.fx-roll {
+  flex: 0 0 auto; padding: .3cqw .55cqw; cursor: pointer;
+  font: 700 clamp(8px, .62cqw, 12px)/1 Arial, Helvetica, sans-serif; letter-spacing: .14em;
+  color: #052230; background: #8fe6ff; border: 0; border-radius: .2cqw;
+  box-shadow: 0 0 .8cqw rgba(110, 220, 255, .7);
+}
+.fx-roll:hover, .fx-roll:focus-visible { background: #fff; outline: none; }
+.fx-holo-body:hover .fx-holo-title, .fx-holo-body:focus-visible .fx-holo-title { text-decoration: underline; }
+.fx-holo-body:focus-visible { outline: 1px solid #c7eaff; outline-offset: 2px; }
+.fx-holo.rolling .fx-holo-body img { opacity: .25; }
+.fx-holo.rolling .fx-holo-title { color: #9fe8ff; }
+@keyframes fx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4%); } }
+@keyframes fx-beam { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+@keyframes fx-scan { 0% { top: -30%; } 100% { top: 130%; } }
+@keyframes fx-rec { 0% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes fx-holo-flick { 0%, 95%, 97%, 100% { opacity: 1; } 96% { opacity: .7; } 98% { opacity: .88; } }
+.fx-holo.boot .fx-holo-screen { animation: fx-holo-boot 700ms ease-out both; }
+@keyframes fx-holo-boot { 0% { transform: scaleY(.02); opacity: 0; } 45% { transform: scaleY(.02); opacity: 1; } 100% { transform: scaleY(1); opacity: 1; } }
+
+/* ---------- live stat tag on hover ---------- */
+.fx-hud {
+  position: fixed; z-index: 15; left: 0; top: 0; width: 250px; pointer-events: none;
+  padding: 11px 12px 12px; color: #eaf6ff;
+  background:
+    repeating-linear-gradient(0deg, rgba(160, 235, 255, .05) 0 1px, rgba(160, 235, 255, 0) 1px 3px),
+    linear-gradient(160deg, rgba(24, 48, 70, .94), rgba(12, 24, 38, .94));
+  border: 1px solid #5f8eab; border-left: 3px solid #8fe6ff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 18px rgba(80, 200, 255, .18);
+  font-family: Arial, Helvetica, sans-serif;
+  opacity: 0; transform: translate3d(-9999px, 0, 0);
+  transition: opacity 140ms ease;
+}
+.fx-hud.show { opacity: 1; }
+.fx-hud-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: #95b7cb; }
+.fx-hud-name { margin: 4px 0 2px; font: 400 23px/1 Impact, 'Arial Narrow Bold', sans-serif; letter-spacing: .04em; }
+.fx-hud-meta { font-size: 11px; color: #b9cfdd; margin-bottom: 9px; display: flex; align-items: center; }
+.fx-hud-bar { display: grid; grid-template-columns: 74px 1fr 42px; align-items: center; gap: 7px; margin-top: 5px; font-size: 10px; letter-spacing: .06em; color: #b9cfdd; }
+.fx-hud-bar b { color: #fff; font-size: 12px; text-align: right; letter-spacing: 0; }
+.fx-hud-track { height: 6px; background: rgba(140, 190, 220, .18); overflow: hidden; }
+.fx-hud-track span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4cc3ff, #b8f0ff); box-shadow: 0 0 8px rgba(110, 220, 255, .8); transition: width 420ms cubic-bezier(.2, .8, .2, 1); }
+.fx-hud-foot { margin-top: 10px; font-size: 10px; letter-spacing: .12em; color: #8fe6ff; }
+
+/* ---------- phone cards (portrait phones get these in place of holograms) ---------- */
+.fx-cards { display: none; }
+
+/* Narrow rooms: the holograms and door sign would be too small to read. */
+@container (max-width: 860px) {
+  .fx-holo, .fx-door-sign { display: none; }
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #fx-light, #fx-sheen, .fx-door, .fx-door-spill, .fx-bench-corner, .fx-hud { display: none; }
+  #room, #fx-wall, #weapons-layer { transform: none; }
+  .fx-cards { display: grid; gap: 8px; margin-top: 8px; }
+  .fx-card {
+    position: relative; display: grid; grid-template-columns: 42% 1fr; gap: 10px; align-items: center;
+    padding: 10px; color: #f2f7fb; text-decoration: none; text-align: left; font: inherit;
+    background:
+      repeating-linear-gradient(0deg, rgba(160, 235, 255, .05) 0 1px, rgba(160, 235, 255, 0) 1px 3px),
+      linear-gradient(160deg, #173149, #10202f);
+    border: 1px solid #3f6f8c; border-left: 3px solid #8fe6ff; cursor: pointer;
+  }
+  .fx-card.gun { display: block; padding: 0; }
+  .fx-card-body {
+    width: 100%; display: grid; grid-template-columns: 42% 1fr; gap: 10px; align-items: center;
+    padding: 10px 10px 40px; color: inherit; background: none; border: 0; font: inherit; text-align: left; cursor: pointer;
+  }
+  .fx-card .fx-roll { position: absolute; right: 10px; bottom: 10px; }
+  .fx-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .fx-card.gun img { object-fit: contain; filter: drop-shadow(0 3px 4px #0009); }
+  .fx-card small { display: block; color: #8fe6ff; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+  .fx-card strong { display: block; margin: 4px 0 2px; font-size: 14px; line-height: 1.25; }
+  .fx-card em { display: block; font-style: normal; color: #a7bdcc; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+  .fx-card .fx-roll { padding: 7px 11px; font-size: 11px; border-radius: 2px; }
+  .fx-neon { top: 8.8%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #room, #fx-wall, #weapons-layer { transform: none !important; }
+  .weapon img, .fx-door-leaf { transition: none; }
+  .weapon.lit img { transform: none; }
+  .fx-neon, .fx-holo, .fx-holo-beam, .fx-holo-screen, .fx-holo-screen::after, .fx-holo-head i::before { animation: none !important; }
+  #fx-intro, #fx-sheen { display: none; }
+}
