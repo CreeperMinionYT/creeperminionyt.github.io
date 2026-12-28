@@ -179,7 +179,7 @@ body.cm-nav-open #cm-sidebar { transform: translateX(0); visibility: visible; }
   width: min(var(--nav-logo-size), 100%);
   aspect-ratio: 1 / 1;
   margin: 14px 0 0;
-  background: url("assets/resources/ProfilePic2026.png")
+  background: url("assets/resources/ProfilePic2026.webp")
               center / contain no-repeat;
 }
 
