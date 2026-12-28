@@ -10,7 +10,8 @@ const read=rel=>JSON.parse(fs.readFileSync(path.join(ROOT,rel),'utf8'));
 const check=process.argv.includes('--check');
 const data=read('content/weapon-stats.json');
 const curated=read('weapons.json');
-const pages=generateSite(data,curated);
+const videos=read('content/weapon-videos.json');
+const pages=generateSite(data,curated,videos);
 const prevPath=path.join(ROOT,'weapons','manifest.json');
 let oldIds=[];
 try{oldIds=JSON.parse(fs.readFileSync(prevPath,'utf8')).weapon_ids||[];}catch{}

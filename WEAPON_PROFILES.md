@@ -73,7 +73,9 @@ thumbnail precedence, stable weapon IDs and page generation are unchanged.
 ## Editorial content
 
 - Stats, unlock ranks, tiers, profile details and Description come from content/weapon-stats.json.
-- Video links come from curated entries in weapons.json.
+- Armory guns take their video links from weapons.json.
+- Videos that feature several guns go in content/weapon-videos.json: a title, a YouTube URL and
+  the weapon IDs. Entries with an empty URL stay unpublished. Run the generator after editing.
 - Local thumbnails continue following the existing custom > wiki override policy.
 - Only listed weapons are published: unentered guns are not invented.
 - Change the shared layout in scripts/weapon_page_builder.cjs and run the

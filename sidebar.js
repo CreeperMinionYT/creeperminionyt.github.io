@@ -100,6 +100,14 @@
   }
   toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('cm-nav-open')));
   shade.addEventListener('click', () => setOpen(false));
+  // The CSS applies this class on phones only. Ignore tiny movements and iOS bounce.
+  let lastScroll = Math.max(0, window.scrollY);
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (y > 60 && Math.abs(y - lastScroll) < 8) return;
+    document.body.classList.toggle('cm-menu-away', y > 60 && y > lastScroll);
+    lastScroll = y;
+  }, {passive:true});
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && document.body.classList.contains('cm-nav-open')) {
       setOpen(false);

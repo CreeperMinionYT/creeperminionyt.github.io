@@ -27,6 +27,7 @@ on:
       - 'scripts/test_update_weapon_stats.py'
       - '.github/workflows/validate-weapon-pages.yml'
       - 'content/weapon-stats.json'
+      - 'content/weapon-videos.json'
       - 'weapons.json'
       - 'sitemap.xml'
       - '.github/workflows/sync-weapon-stats.yml'

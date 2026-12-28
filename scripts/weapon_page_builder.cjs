@@ -152,7 +152,18 @@ function classRanks(w,all){
   <div class="wp-strip">${ranks.join('')}</div>
   <p>T‑# indicates a tie. Faster reloads rank higher. Only comparable values count.</p></section>`;
 }
-function makeProfile(w,all,curated){
+// content/weapon-videos.json: one video can feature several weapons.
+// Unknown weapon IDs stop the build. Entries without a valid URL stay unpublished.
+function featuredVideos(source,all){
+ const ids=new Set(all.map(w=>w.id)),byWeapon=new Map();
+ for(const video of source?.videos||[]){
+  for(const id of video.weapons||[])if(!ids.has(id))throw new Error('Unknown weapon ID '+id+' in weapon-videos.json');
+  if(!String(video.title||'').trim()||!safeVideo(video.url))continue;
+  for(const id of new Set(video.weapons||[]))byWeapon.set(id,[...(byWeapon.get(id)||[]),video]);
+ }
+ return byWeapon;
+}
+function makeProfile(w,all,curated,featured=[]){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
  const description=w.weapon+' Phantom Forces '+classText+
   (w.unlock_rank!=null?', unlock rank '+w.unlock_rank:'')+
@@ -161,7 +172,7 @@ function makeProfile(w,all,curated){
  const img=safeImg(w.thumbnail);
  const art=img?'<img src="'+e(img)+'" alt="'+e(w.weapon)+' weapon image" loading="eager">':'<span class="wp-image-missing" aria-hidden="true">◇</span>';
  const curatedEntry=(curated||[]).find(v=>slug(v.id||v.name)===w.id);
- const videos=(curatedEntry?.videos||[]).filter(v=>v.title&&safeVideo(v.url));
+ const videos=[...featured,...(curatedEntry?.videos||[])].filter((v,i,list)=>v.title&&safeVideo(v.url)&&list.findIndex(x=>x.url===v.url)===i);
  const videosHTML=videos.length?
  '<section class="wp-section" aria-labelledby="wp-videos"><p class="wp-kicker">CREEPERMINION VIDEOS</p>'+
  '<h2 id="wp-videos">See '+e(w.weapon)+' in action</h2><div class="wp-video-grid">'+
@@ -222,16 +233,17 @@ function makeLibrary(all){
  '<div class="wp-cta-actions"><a href="/statistics/">STATISTICS</a><a href="/compare/">COMPARE WEAPONS ↗</a></div></aside>';
  return wrap('Phantom Forces Weapon Library — '+all.length+' Guns | CreeperMinion',
   'Browse '+all.length+' Phantom Forces weapon profiles with stats, unlock ranks, tiers, and links to direct comparisons.',
-  '/weapons/','', 'Weapon Library',body,true);
+  '/weapons/','/assets/resources/share-card.jpg', 'Weapon Library',body,true);
 }
-function generateSite(db,curated){
+function generateSite(db,curated,videoSource){
  const all=(Array.isArray(db?.weapons)?db.weapons:[]).filter(w=>w&&String(w.weapon||'').trim()&&/^[a-z0-9]+$/.test(w.id||''));
  if(!all.length)throw new Error('No valid weapon records');
  const ids=new Set();
  for(const w of all){if(ids.has(w.id))throw new Error('Duplicate weapon ID '+w.id);ids.add(w.id);}
  const files={'weapons/index.html':makeLibrary(all)};
  const extra=curated&&Array.isArray(curated.weapons)?curated.weapons:[];
- for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra);
+ const featured=featuredVideos(videoSource,all);
+ for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id));
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   CORE.concat(all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+

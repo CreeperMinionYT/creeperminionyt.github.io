@@ -47,3 +47,9 @@ const standings=makeProfile(ranked,peers,[]).split('<section class="wp-standings
 assert.ok(standings.includes('Max damage</span><strong>T‑#1 <small>of 3'));
 assert.ok(standings.includes('Reload time</span><strong>#2 <small>of 3'));
 assert.ok(!standings.includes('Fire rate'));
+
+const guide=(url,weapons=['example'])=>({videos:[{title:'Guide <video>',url,weapons}]});
+const profileWith=source=>generateSite({weapons:[w]},{weapons:[]},source)['weapons/example/index.html'];
+assert.ok(profileWith(guide('https://youtu.be/abcdefghijk')).includes('Guide &lt;video&gt;'));
+for(const url of ['','https://example.com/watch'])assert.ok(!profileWith(guide(url)).includes('id="wp-videos"'));
+assert.throws(()=>profileWith(guide('https://youtu.be/abcdefghijk',['typo'])),/Unknown weapon ID typo/);

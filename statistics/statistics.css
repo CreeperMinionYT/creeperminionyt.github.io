@@ -71,8 +71,9 @@ button, select, input { font: inherit; }
 .stats-example-link { color: var(--stat-purple); text-decoration: underline; }
 .stats-source a { color: var(--stat-purple); }
 @media (max-width: 850px) {
-  .stats-shell { padding: 72px 12px 42px; }
+  .stats-shell { padding: 16px 12px 42px; }
   .stats-masthead { padding: 0 0 19px; display: block; }
+  .stats-wordmark { display: flex; align-items: center; min-height: 43px; margin-left: 56px; font-size: 20px; }
   .stats-heading { margin-top: 16px; padding-left: 0; border: 0; }
   .stats-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stats-search-label { grid-column: 1/-1; }
@@ -80,7 +81,7 @@ button, select, input { font: inherit; }
 @media (max-width: 450px) {
   .stats-tools { grid-template-columns: 1fr 1fr; }
   .stats-tools > :last-child { grid-column: 1/-1; }
-  .stats-table-wrap { margin: 0 -12px; }
+  .stats-table-wrap { margin: 0 -12px; max-width: none; }
 }
 
 /* ===== CREEPERMINION TIER RATINGS =====
