@@ -55,7 +55,7 @@ body.home-page button { font: inherit; }
 .home-media-wide { aspect-ratio: 16/9; }
 .home-media-tall { aspect-ratio: 9/16; }
 .home-media img[hidden] {display:none}
-.home-media:has(img[hidden]) {background:linear-gradient(#12182a60,#111c32aa),url('/assets/resources/WebpageBG1.webp') center/cover}
+.home-media:has(img[hidden]) {background:linear-gradient(#12182a60,#111c32aa),url('/assets/resources/WebpageBG2-1280.webp') center/cover}
 .home-media img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .25s ease; }
 .home-media-tall img { /* YouTube's landscape thumbnail is cropped, preserving a portrait Shorts card. */ object-position: center; }
 .home-media:hover > img { transform: scale(1.025); }
@@ -73,7 +73,7 @@ body.home-page button { font: inherit; }
 .home-section-links { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--home-gap); }
 .home-feature-link { position: relative; min-height: 164px; display: flex; flex-direction: column; align-items: start; padding: 24px; gap: 8px; background: var(--home-card); border: 1px solid var(--home-border); text-decoration: none; transition: border-color .18s, transform .18s; }
 a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var(--home-purple); transform: translateY(-2px); }
-.home-armory-link { background: linear-gradient(90deg, rgba(12, 24, 35, .83), rgba(12, 24, 35, .45)), url('assets/resources/WebpageBG1.webp') center 43%/cover; }
+.home-armory-link { background: linear-gradient(90deg, rgba(12, 24, 35, .83), rgba(12, 24, 35, .45)), url('assets/resources/WebpageBG2-1280.webp') center 43%/cover; }
 .home-feature-link strong { font-size: clamp(17px, 1.8vw, 24px); letter-spacing: .035em; }
 .home-tile-description { max-width: 250px; color: #c4d1de; line-height: 1.5; font-size: 12px; }
 .home-tile-arrow { position: absolute; right: 18px; top: 18px; color: #fff; }
