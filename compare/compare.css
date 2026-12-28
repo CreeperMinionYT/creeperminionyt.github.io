@@ -557,3 +557,6 @@ body.cmp-page [hidden]{display:none!important}
 
 .cmp-tier-link {display:inline-flex;text-decoration:none}
 .cmp-tier-link:hover {outline:2px solid #efdcff;outline-offset:2px;border-radius:4px}
+
+/* Small phones: keep the metric count inside the page. */
+@media(max-width:420px){.cmp-section-heading{flex-wrap:wrap;gap:10px}}

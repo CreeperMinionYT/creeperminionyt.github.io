@@ -404,3 +404,6 @@ body.wp-page{
 .wp-cbuild-slots dt{color:#9ab0c7}
 .wp-cbuild-slots dd{margin:0;font-weight:800;text-align:right}
 .wp-section .wp-community-credit{margin-top:10px}
+
+/* Small phones: let section links drop under their heading instead of widening the page. */
+@media(max-width:420px){.wp-section-row{flex-wrap:wrap;align-items:flex-start;gap:8px 18px}.wp-section-row>div{min-width:0}}
