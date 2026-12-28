@@ -6902,7 +6902,7 @@
     },
     {
       "id": "g17",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g17.webp",
       "weapon": "G17",
       "rating": null,
       "unlock_rank": 0,
@@ -6933,7 +6933,7 @@
     },
     {
       "id": "m9",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m9.webp",
       "weapon": "M9",
       "rating": null,
       "unlock_rank": 0,
@@ -6964,7 +6964,7 @@
     },
     {
       "id": "mac11",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mac11.webp",
       "weapon": "MAC-11",
       "rating": null,
       "unlock_rank": 0,
@@ -6995,7 +6995,7 @@
     },
     {
       "id": "mp412rex",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mp412rex.webp",
       "weapon": "MP412 REX",
       "rating": null,
       "unlock_rank": 4,
@@ -7026,7 +7026,7 @@
     },
     {
       "id": "m1911a1",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m1911a1.webp",
       "weapon": "M1911A1",
       "rating": null,
       "unlock_rank": 8,
@@ -7057,7 +7057,7 @@
     },
     {
       "id": "m17",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m17.webp",
       "weapon": "M17",
       "rating": null,
       "unlock_rank": 13,
@@ -7088,7 +7088,7 @@
     },
     {
       "id": "g18c",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g18c.webp",
       "weapon": "G18C",
       "rating": null,
       "unlock_rank": 17,
@@ -7119,7 +7119,7 @@
     },
     {
       "id": "deaglel5",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/deaglel5.webp",
       "weapon": "DEAGLE L5",
       "rating": null,
       "unlock_rank": 18,
@@ -7150,7 +7150,7 @@
     },
     {
       "id": "g21",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g21.webp",
       "weapon": "G21",
       "rating": null,
       "unlock_rank": 21,
@@ -7181,7 +7181,7 @@
     },
     {
       "id": "g23",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g23.webp",
       "weapon": "G23",
       "rating": null,
       "unlock_rank": 23,
@@ -7212,7 +7212,7 @@
     },
     {
       "id": "93r",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/93r.webp",
       "weapon": "93R",
       "rating": null,
       "unlock_rank": 26,
@@ -7243,7 +7243,7 @@
     },
     {
       "id": "mateba6",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mateba6.webp",
       "weapon": "MATEBA 6",
       "rating": null,
       "unlock_rank": 29,
@@ -7274,7 +7274,7 @@
     },
     {
       "id": "m45a1",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m45a1.webp",
       "weapon": "M45A1",
       "rating": null,
       "unlock_rank": 34,
@@ -7305,7 +7305,7 @@
     },
     {
       "id": "supershorty",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/supershorty.webp",
       "weapon": "SUPER SHORTY",
       "rating": null,
       "unlock_rank": 36,
@@ -7336,7 +7336,7 @@
     },
     {
       "id": "g40",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g40.webp",
       "weapon": "G40",
       "rating": null,
       "unlock_rank": 40,
@@ -7367,7 +7367,7 @@
     },
     {
       "id": "pp2000",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/pp2000.webp",
       "weapon": "PP-2000",
       "rating": null,
       "unlock_rank": 42,
@@ -7398,7 +7398,7 @@
     },
     {
       "id": "g50",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/g50.webp",
       "weapon": "G50",
       "rating": null,
       "unlock_rank": 50,
@@ -7429,7 +7429,7 @@
     },
     {
       "id": "kg99",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/kg99.webp",
       "weapon": "KG-99",
       "rating": null,
       "unlock_rank": 50,
@@ -7460,7 +7460,7 @@
     },
     {
       "id": "tec9",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/tec9.webp",
       "weapon": "TEC-9",
       "rating": null,
       "unlock_rank": 50,
@@ -7491,7 +7491,7 @@
     },
     {
       "id": "fiveseven",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/fiveseven.webp",
       "weapon": "FIVE SEVEN",
       "rating": null,
       "unlock_rank": 57,
@@ -7522,7 +7522,7 @@
     },
     {
       "id": "1858newarmy",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/1858newarmy.webp",
       "weapon": "1858 NEW ARMY",
       "rating": null,
       "unlock_rank": 58,
@@ -7553,7 +7553,7 @@
     },
     {
       "id": "zip22",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/zip22.webp",
       "weapon": "ZIP 22",
       "rating": null,
       "unlock_rank": 61,
@@ -7584,7 +7584,7 @@
     },
     {
       "id": "stakeout",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/stakeout.webp",
       "weapon": "STAKEOUT",
       "rating": null,
       "unlock_rank": 67,
@@ -7615,7 +7615,7 @@
     },
     {
       "id": "microuzi",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/microuzi.webp",
       "weapon": "MICRO UZI",
       "rating": null,
       "unlock_rank": 68,
@@ -7646,7 +7646,7 @@
     },
     {
       "id": "gim1",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gim1.webp",
       "weapon": "GI M1",
       "rating": null,
       "unlock_rank": 73,
@@ -7677,7 +7677,7 @@
     },
     {
       "id": "sfg50",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/sfg50.webp",
       "weapon": "SFG 50",
       "rating": null,
       "unlock_rank": 75,
@@ -7708,7 +7708,7 @@
     },
     {
       "id": "m79thumper",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m79thumper.webp",
       "weapon": "M79 THUMPER",
       "rating": null,
       "unlock_rank": 79,
@@ -7739,7 +7739,7 @@
     },
     {
       "id": "rh44",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rh44.webp",
       "weapon": "RH-44",
       "rating": null,
       "unlock_rank": 83,
@@ -7770,7 +7770,7 @@
     },
     {
       "id": "hardballer",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/hardballer.webp",
       "weapon": "HARDBALLER",
       "rating": null,
       "unlock_rank": 84,
@@ -7801,7 +7801,7 @@
     },
     {
       "id": "coilgun",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/coilgun.webp",
       "weapon": "COILGUN",
       "rating": null,
       "unlock_rank": 87,
@@ -7863,7 +7863,7 @@
     },
     {
       "id": "sawedoff",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/sawedoff.webp",
       "weapon": "SAWED OFF",
       "rating": null,
       "unlock_rank": 90,
@@ -7894,7 +7894,7 @@
     },
     {
       "id": "izhevskpb",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/izhevskpb.webp",
       "weapon": "IZHEVSK PB",
       "rating": null,
       "unlock_rank": 91,
@@ -7925,7 +7925,7 @@
     },
     {
       "id": "makarovpm",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/makarovpm.webp",
       "weapon": "MAKAROV PM",
       "rating": null,
       "unlock_rank": 92,
@@ -7956,7 +7956,7 @@
     },
     {
       "id": "saiga12u",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/saiga12u.webp",
       "weapon": "SAIGA-12U",
       "rating": null,
       "unlock_rank": 95,
@@ -7987,7 +7987,7 @@
     },
     {
       "id": "asmi",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/asmi.webp",
       "weapon": "ASMI",
       "rating": null,
       "unlock_rank": 97,
@@ -8018,7 +8018,7 @@
     },
     {
       "id": "gb22",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gb22.webp",
       "weapon": "GB-22",
       "rating": null,
       "unlock_rank": 99,
@@ -8049,7 +8049,7 @@
     },
     {
       "id": "deaglexix",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/deaglexix.webp",
       "weapon": "DEAGLE XIX",
       "rating": null,
       "unlock_rank": 102,
@@ -8080,7 +8080,7 @@
     },
     {
       "id": "mp1911",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mp1911.webp",
       "weapon": "MP1911",
       "rating": null,
       "unlock_rank": 106,
@@ -8111,7 +8111,7 @@
     },
     {
       "id": "automagiii",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/automagiii.webp",
       "weapon": "AUTOMAG III",
       "rating": null,
       "unlock_rank": 109,
@@ -8142,7 +8142,7 @@
     },
     {
       "id": "armpistol",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/armpistol.webp",
       "weapon": "ARM PISTOL",
       "rating": null,
       "unlock_rank": 110,
@@ -8173,7 +8173,7 @@
     },
     {
       "id": "judge",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/judge.webp",
       "weapon": "JUDGE",
       "rating": null,
       "unlock_rank": 113,
@@ -8204,7 +8204,7 @@
     },
     {
       "id": "obrez",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/obrez.webp",
       "weapon": "OBREZ",
       "rating": null,
       "unlock_rank": 117,
@@ -8235,7 +8235,7 @@
     },
     {
       "id": "gsh18",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gsh18.webp",
       "weapon": "GSH-18",
       "rating": null,
       "unlock_rank": 119,
@@ -8266,7 +8266,7 @@
     },
     {
       "id": "gyrojetmarki",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gyrojetmarki.webp",
       "weapon": "GYROJET MARK I",
       "rating": null,
       "unlock_rank": 122,
@@ -8297,7 +8297,7 @@
     },
     {
       "id": "gsp",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/gsp.webp",
       "weapon": "GSP",
       "rating": null,
       "unlock_rank": 131,
@@ -8328,7 +8328,7 @@
     },
     {
       "id": "sass308",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/sass308.webp",
       "weapon": "SASS 308",
       "rating": null,
       "unlock_rank": 132,
@@ -8359,7 +8359,7 @@
     },
     {
       "id": "executioner",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/executioner.webp",
       "weapon": "EXECUTIONER",
       "rating": null,
       "unlock_rank": 137,
@@ -8390,7 +8390,7 @@
     },
     {
       "id": "grizzly",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/grizzly.webp",
       "weapon": "GRIZZLY",
       "rating": null,
       "unlock_rank": 143,
@@ -8421,7 +8421,7 @@
     },
     {
       "id": "m2011",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/m2011.webp",
       "weapon": "M2011",
       "rating": null,
       "unlock_rank": 146,
@@ -8452,7 +8452,7 @@
     },
     {
       "id": "u41622",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/u41622.webp",
       "weapon": "U-416/22",
       "rating": null,
       "unlock_rank": 152,
@@ -8483,7 +8483,7 @@
     },
     {
       "id": "alien",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/alien.webp",
       "weapon": "ALIEN",
       "rating": null,
       "unlock_rank": 179,
@@ -8514,7 +8514,7 @@
     },
     {
       "id": "thunder",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/thunder.webp",
       "weapon": "THUNDER",
       "rating": null,
       "unlock_rank": 190,
@@ -8545,7 +8545,7 @@
     },
     {
       "id": "aek919k",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/aek919k.webp",
       "weapon": "AEK-919K",
       "rating": null,
       "unlock_rank": 191,
@@ -8576,7 +8576,7 @@
     },
     {
       "id": "af2011a1",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/af2011a1.webp",
       "weapon": "AF2011-A1",
       "rating": null,
       "unlock_rank": 201,
@@ -8607,7 +8607,7 @@
     },
     {
       "id": "rsh12",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/rsh12.webp",
       "weapon": "RSH-12",
       "rating": null,
       "unlock_rank": 221,
