@@ -156,7 +156,7 @@
   const none = document.getElementById('wp-abuild-noresult');
   const defaultOpen = new Set(cats.filter(c => c.open));
   const active = new Set();
-  const themeOk = theme => !active.size || active.has(theme);
+  const themeOk = themes => !active.size || (themes || '').split(' ').some(t => active.has(t));
   const run = () => {
     const words = (input?.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;

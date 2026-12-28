@@ -194,20 +194,24 @@ function buildCard(b,w){
   const changed=before!=null&&String(before)!==String(now)&&!(b.no_stock_comparison||[]).includes(key);
   return '<div'+(changed?' class="wp-build-changed"':'')+'><dt>'+label+'</dt><dd>'+e(now)+(changed?' <small>stock '+e(before)+'</small>':'')+'</dd></div>';
  }).join('');
- return '<article class="wp-build" id="'+w.id+'" data-theme="'+e(b.theme||'')+'"><a class="wp-build-art" href="'+href(w)+'">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'')+badge(w)+'</a>'+
- '<div class="wp-build-head">'+(b.theme?themePill(b.theme):'')+'<h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+
+ return '<article class="wp-build" id="'+w.id+'" data-theme="'+e(themesOf(b).join(' '))+'"><a class="wp-build-art" href="'+href(w)+'">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'')+badge(w)+'</a>'+
+ '<div class="wp-build-head">'+(themesOf(b).length?'<div class="wp-theme-row">'+themePills(b)+'</div>':'')+'<h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+
  buildSlots(b)+'<dl class="wp-build-stats">'+rows+'</dl>'+
  '<p class="wp-build-range">'+e(b.range_note)+'</p></article>';
 }
 // Build themes. A build's theme is a colour-coded tag; content files use the keys.
-const THEMES={'low-recoil':'Low recoil','mobility':'Mobility','ttk':'Time to kill'};
+// A build has one main theme and may add extra theme keys in tags (e.g. a low recoil build that is also suppressed).
+const THEMES={'low-recoil':'Low recoil','mobility':'Mobility','ttk':'Time to kill','long-range':'Long range','cqb':'Close quarters',
+ 'stealth':'Stealth','hipfire':'Hipfire','wallbang':'Wallbang'};
+const themesOf=b=>[...new Set([b.theme,...(b.tags||[])].filter(Boolean))];
+const themePills=b=>themesOf(b).map(themePill).join('');
 const CHANNEL_VIDEOS='https://www.youtube.com/@creeper_minion/videos';
-const themePill=t=>{if(!THEMES[t])throw new Error('Unknown build theme '+t);return '<span class="wp-theme wp-theme-'+t+'">'+e(THEMES[t])+'</span>';};
+function themePill(t){if(!THEMES[t])throw new Error('Unknown build theme '+t);return '<span class="wp-theme wp-theme-'+t+'">'+e(THEMES[t])+'</span>';}
 const SECONDARY_SLOTS=BUILD_SLOTS.filter(([k])=>k!=='underbarrel');
 // Compact slot list for alternate builds. Blank slots stay hidden.
 const altSlots=(slots,keys)=>'<dl class="wp-abuild-slots">'+keys.filter(([k])=>slots?.[k]).map(([k,label])=>
  '<div'+(slots[k]==='Default'?' class="wp-build-stock"':'')+'><dt>'+label+'</dt><dd>'+e(slots[k])+'</dd></div>').join('')+'</dl>';
-const altBuild=(b,keys)=>'<div class="wp-abuild" data-theme="'+e(b.theme)+'">'+themePill(b.theme)+altSlots(b.slots,keys)+'</div>';
+const altBuild=(b,keys)=>'<div class="wp-abuild" data-theme="'+e(themesOf(b).join(' '))+'"><div class="wp-theme-row">'+themePills(b)+'</div>'+altSlots(b.slots,keys)+'</div>';
 // content/weapon-videos.json entries with an id can be the source of a build card.
 // Without a published URL the card links to the channel's videos instead.
 function videoCard(v){
@@ -229,8 +233,8 @@ function altSection(alt,all){
  const keys=[...groups.keys()].sort((a,b)=>{const [sa,ca]=a.split(' / '),[sb,cb]=b.split(' / ');return sa===sb?byOrder(ca,cb):sa.localeCompare(sb);});
  const card=([kind,g,w])=>{
   const name=w?w.weapon:g.name,rank=w?w.unlock_rank:g.rank,img=w?safeImg(w.thumbnail):'';
-  const themes=[...new Set(g.builds.map(b=>b.theme))].join(' ');
-  const search=[name,w?.class,g.class,w?.previous_in_game_names,...g.builds.flatMap(b=>[THEMES[b.theme],...Object.values(b.slots||{})])].filter(Boolean).join(' ').toLowerCase();
+  const themes=[...new Set(g.builds.flatMap(themesOf))].join(' ');
+  const search=[name,w?.class,g.class,w?.previous_in_game_names,...g.builds.flatMap(b=>[...themesOf(b).map(t=>THEMES[t]),...Object.values(b.slots||{})])].filter(Boolean).join(' ').toLowerCase();
   return '<article class="wp-agun" data-search="'+e(search)+'" data-themes="'+e(themes)+'"><div class="wp-agun-head">'+(img?'<img src="'+e(img)+'" alt="" loading="lazy">':'')+
    '<div><h4>'+(w?'<a href="'+href(w)+'">'+e(name)+'</a>':e(name))+'</h4><p>Rank '+e(txt(rank))+(g.builds.length>1?' · '+g.builds.length+' builds':'')+'</p></div></div>'+
    g.builds.map(b=>altBuild(b,kind==='p'?BUILD_SLOTS:SECONDARY_SLOTS)).join('')+'</article>';
@@ -291,7 +295,7 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  '<strong>'+e(x.weapon)+'</strong><small>'+e(x.class||'')+'</small>'+badge(x)+'</a>').join('')+
  '</div></section>':'';
  const buildHTML=build?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT</p><h2 id="wp-build">'+e(w.weapon)+' build from the videos</h2></div><a href="/builds/#'+w.id+'">STATS & ALL BUILDS ↗</a></div>'+
-  (build.theme?'<p class="wp-build-theme">'+themePill(build.theme)+'</p>':'')+buildSlots(build)+(video?'<div class="wp-profile-vsource">'+videoCard(video)+'</div>':'')+'</section>':'';
+  (build.theme?'<p class="wp-build-theme">'+themePills(build)+'</p>':'')+buildSlots(build)+(video?'<div class="wp-profile-vsource">'+videoCard(video)+'</div>':'')+'</section>':'';
  const altHTML=altBuilds&&altBuilds.length?'<section class="wp-section" aria-labelledby="wp-abuilds"><div class="wp-section-row"><div><p class="wp-kicker">MORE LOADOUTS</p><h2 id="wp-abuilds">Alternate '+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL ALTERNATE BUILDS ↗</a></div>'+
   '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,BUILD_SLOTS)).join('')+'</div></section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
@@ -381,10 +385,10 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  const featured=featuredVideos(videoSource,all),builds=buildSource?.builds||[];
  for(const b of builds)if(!ids.has(b.weapon))throw new Error('Unknown weapon ID '+b.weapon+' in builds.json');
  const alt=altSource&&Array.isArray(altSource.primaries)?altSource:null;
- for(const g of alt?.primaries||[]){if(!ids.has(g.weapon))throw new Error('Unknown weapon ID '+g.weapon+' in alternate-builds.json');for(const b of g.builds||[])themePill(b.theme);}
- for(const g of alt?.secondaries||[])for(const b of g.builds||[])themePill(b.theme);
+ for(const g of alt?.primaries||[]){if(!ids.has(g.weapon))throw new Error('Unknown weapon ID '+g.weapon+' in alternate-builds.json');for(const b of g.builds||[]){themePill(b.theme);(b.tags||[]).forEach(themePill);}}
+ for(const g of alt?.secondaries||[])for(const b of g.builds||[]){themePill(b.theme);(b.tags||[]).forEach(themePill);}
  const vids=new Map((videoSource?.videos||[]).filter(v=>v.id).map(v=>[v.id,v]));
- for(const b of builds){if(b.theme)themePill(b.theme);if(b.video&&!vids.has(b.video))throw new Error('Unknown video '+b.video+' in builds.json');}
+ for(const b of builds){themesOf(b).forEach(themePill);if(b.video&&!vids.has(b.video))throw new Error('Unknown video '+b.video+' in builds.json');}
  files['builds/index.html']=makeBuilds(builds,all,alt,videoSource);
  files['ranks/index.html']=makeRanks(all);
  for(const w of all){const build=builds.find(b=>b.weapon===w.id);

@@ -73,6 +73,9 @@ assert.ok(withAlt['builds/index.html'].includes('id="alternate"')&&withAlt['buil
 assert.ok(!generateSite({weapons:[w]},{weapons:[]})['weapons/example/index.html'].includes('wp-abuild'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'typo',builds:[]}]}),/Unknown weapon ID typo in alternate-builds/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'speed',slots:{}}]}]}),/Unknown build theme speed/);
+const tagged=generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'low-recoil',tags:['stealth','wallbang'],slots:{ammo:'AP'}}]}]});
+assert.ok(tagged['builds/index.html'].includes('data-theme="low-recoil stealth wallbang"')&&tagged['builds/index.html'].includes('wp-theme-stealth')&&tagged['builds/index.html'].includes('data-theme-filter="long-range"'));
+assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'ttk',tags:['speedy'],slots:{}}]}]}),/Unknown build theme speedy/);
 const vsrc={videos:[{id:'guide',title:'Guide',url:'',weapons:['example'],thumbnail:'/assets/thumbnails/videos/guide.webp'}]};
 const vb=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},vsrc,{builds:[{...build,theme:'ttk',video:'guide'}]});
 assert.ok(vb['builds/index.html'].includes('https://www.youtube.com/@creeper_minion/videos')&&vb['builds/index.html'].includes('/assets/thumbnails/videos/guide.webp'));

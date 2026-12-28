@@ -63,11 +63,15 @@ Empty stat and detail fields stay hidden until they have a value. Unknown hit mu
 content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
 always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
 content/alternate-builds.json holds alternate builds for every primary (by weapon ID) and secondary (by name, class
-and rank). A gun can list several builds, each with a theme: low-recoil, mobility or ttk (time to kill). They fill the
+and rank). A gun can list several builds, each with a main theme: low-recoil, mobility or ttk (time to kill). A build
+can add extra themes in tags: long-range, cqb (close quarters), stealth, hipfire or wallbang. Tags were set from the
+slots: long or heavy barrels and high-power scopes are long-range, shotguns and short barrels are cqb, integral
+suppressors, SD barrels and subsonic ammo are stealth, a laser or Hera grip in the underbarrel slot is hipfire, and
+armor piercing ammo is wallbang. The theme filters on /builds/ match the main theme or any tag. They fill the
 Alternate builds list on /builds/ (one collapsible section per category, with search and theme filters) and an
 Alternate builds section on each profile. Blank slots stay hidden. The first set was read by hand from a community
 loadout sheet's November 2026 builds and tagged low-recoil.
-Builds in content/builds.json may also have a theme and a video, the id of an entry in content/weapon-videos.json.
+Builds in content/builds.json may also have a theme, tags and a video, the id of an entry in content/weapon-videos.json.
 That entry's thumbnail links to its YouTube URL, or to the channel's Videos page until the URL is filled in.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
 using the country mapping in scripts/country_flags.json. Both sheet sync workflows
@@ -80,6 +84,11 @@ so a stale CSV export cannot erase supplemental fields. Existing scheduled sync,
 thumbnail precedence, stable weapon IDs and page generation are unchanged.
 
 ## Editorial content
+
+Descriptions (the Overview on each profile) are filled from content/weapon-supplement.json while the Sheet's
+Description cell is blank. Each one records its description_source: CreeperMinion's own video script, or a short
+factual write-up of the real-world gun and its stock stats where no script covers it. Typing a Description into the
+Sheet replaces the supplement's text on the next sync.
 
 - Stats, unlock ranks, tiers, profile details and Description come from content/weapon-stats.json.
 - Armory guns take their video links from weapons.json.

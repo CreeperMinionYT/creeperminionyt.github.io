@@ -201,7 +201,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": "Starter weapon, 1000 firerate burst mode, 100+ stud 3-hit kill limb range, poor pen",
-      "description": null,
+      "description": "The AK-12 is the starter assault rifle: easy to use, with low recoil anyone can control and one of the longest max damage ranges among rifles. Its 1000 RPM burst mode can fire much faster than the 700 RPM auto if you time it right. The downside is a 4-hit kill to the body at all ranges, which leaves it weak next to the other AKs.",
       "notes": "Starter weapon, 1000 firerate burst mode, 100+ stud 3-hit kill limb range, poor pen"
     },
     {
@@ -232,7 +232,7 @@
       "previous_in_game_names": "BREN 2",
       "historical_information": null,
       "in_game_notes": "Newer starter weapon, good all arounder, great firerate within class",
-      "description": null,
+      "description": "The VZ. 806 is the best starter assault rifle, and I highly recommend giving it a chance over the AK-12. It has an 850 fire rate, easy recoil, solid penetration and quick reloads, and it's built for aiming down sights. It can't 3-shot the body and the hipfire is dicey, but built for recoil and aim stability it's one of the most reliable guns in the game.",
       "notes": "Newer starter weapon, good all arounder, great firerate within class"
     },
     {
@@ -263,7 +263,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MSBS-B is the bullpup version of Poland's MSBS Grot rifle from Fabryka Broni Radom. In Phantom Forces it's an assault rifle that unlocks at Rank 5 and fires at 780 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -294,7 +294,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AN-94 is Russia's Nikonov rifle, best known for its two-round hyper-burst. In Phantom Forces it's an assault rifle that unlocks at Rank 10 and fires at 600 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -325,7 +325,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AS Val is a Soviet integrally suppressed assault rifle that fires subsonic 9x39mm. In Phantom Forces it's an assault rifle that unlocks at Rank 15 and fires at 800 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -356,7 +356,7 @@
       "previous_in_game_names": "SCAR-L",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MK16 SOCOM is FN's SCAR-L, the 5.56mm SCAR developed for U.S. special operations. In Phantom Forces it's an assault rifle that unlocks at Rank 16 and fires at 650 RPM, with a 4-hit body kill at every range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -387,7 +387,7 @@
       "previous_in_game_names": "AUG A1",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The UAR A1 is the original AUG, and it's a rifle designed for range, with a long 185-stud damage falloff and a fast 3,200 muzzle velocity. It isn't especially strong at point blank, but it's a good budget all-rounder at a low rank.",
       "notes": ""
     },
     {
@@ -418,7 +418,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M16A4 is the flat-top, rail-equipped M16 that the U.S. military adopted in the late 1990s. In Phantom Forces it's an assault rifle that unlocks at Rank 22 and fires three-round bursts at 900 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -449,7 +449,7 @@
       "previous_in_game_names": "G36; STG-91",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AR36 is the abusive older sibling of its family, and it overshadows the AR36K and AR36C constantly. It's a jack of all trades with no real weakness: a 750 fire rate, very little horizontal recoil and surprisingly accurate hipfire, so you can beam people across the map without letting go of the trigger. Swap to .300 Blackout and it becomes a close to mid range powerhouse, all at Rank 25.",
       "notes": ""
     },
     {
@@ -480,7 +480,7 @@
       "previous_in_game_names": null,
       "historical_information": "The M16A1 entered U.S. military service in 1967.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The M16A1 became the standard M16 in 1967, after the early Vietnam jamming problems were fixed, and thankfully the one in Phantom Forces doesn't jam. It fires at 950 RPM and has the fastest reload of any assault rifle at 1.61 seconds, which is good, because the 20-round magazine lasts a little over a second. The M855 conversion gives you 30 rounds and a 3-shot to the body.",
       "notes": ""
     },
     {
@@ -511,7 +511,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M16A3 is the fully automatic version of the M16A2, used mainly by the U.S. Navy. In Phantom Forces it's an assault rifle that unlocks at Rank 31 and fires at 800 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -542,7 +542,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Howa Type 20 is Japan's current service rifle, adopted in 2020. In Phantom Forces it's an assault rifle that unlocks at Rank 35 and fires at 650 RPM, with a 3-hit body kill up close that becomes 4 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -573,7 +573,7 @@
       "previous_in_game_names": "UAR A2",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The F90 MBR is the old AUG A2 reimagined, and it's just as deadly. The 740 fire rate and easy vertical recoil make it a jack of all trades, and its high muzzle velocity makes hitting targets a piece of cake, so it pairs well with a stronger scope. It lacks firepower at range and has some horizontal kick, but at Rank 39 the grind isn't bad at all.",
       "notes": ""
     },
     {
@@ -604,7 +604,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Daewoo K2 has been South Korea's standard service rifle since the 1980s. In Phantom Forces it's an assault rifle that unlocks at Rank 42 and fires at 750 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -635,7 +635,7 @@
       "previous_in_game_names": null,
       "historical_information": "A later development of the FAMAS family that appeared around 1994.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The FAMAS G2 is the improved FAMAS bullpup that takes NATO-standard magazines. In Phantom Forces it's an assault rifle that unlocks at Rank 45 and fires at 1000 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the highest fire rates among assault rifles.",
       "notes": ""
     },
     {
@@ -666,7 +666,7 @@
       "previous_in_game_names": null,
       "historical_information": "Accepted into Soviet Army service in 1949 following postwar development trials.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-47 hits incredibly hard, with 41 damage for a 3-shot anywhere on the body up close, but its recoil is a lot to handle compared with the AK-15. If you can tame it with a folding grip and a low-power sight, very few guns can hold a candle to it.",
       "notes": ""
     },
     {
@@ -697,7 +697,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The L85A2 is the British Army's upgraded SA80 bullpup, and it's one of the best assault rifles in the class for long range, with a consistent 700 fire rate. The camera recoil is strong, but once you get used to it, it's pretty insane.",
       "notes": ""
     },
     {
@@ -728,7 +728,7 @@
       "previous_in_game_names": "HK416; STG-527",
       "historical_information": null,
       "in_game_notes": "a",
-      "description": null,
+      "description": "The M416, the gun everyone still calls the HK416, is a perennial favorite that has taken its share of nerfs. It's fantastic at fire rate, accuracy, range and mobility, basically everything except damage, which is why .300 Blackout is so strong on it. Built properly it's one of the best rifles for higher level lobbies, but the base gun leaves a lot to be desired.",
       "notes": "a"
     },
     {
@@ -759,7 +759,7 @@
       "previous_in_game_names": null,
       "historical_information": "Developed as a successor to the AKM during the 1970s.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-74 is the Soviet 5.45mm successor to the AKM, adopted in 1974. In Phantom Forces it's an assault rifle that unlocks at Rank 74 and fires at 650 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -790,7 +790,7 @@
       "previous_in_game_names": "FAMAS G2",
       "historical_information": "The original FAMAS variant was adopted by the French military in the late 1970s.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The FAMAS F1 might sound like a hot take, but it's genuinely broken. 31 damage with a 1.10x torso multiplier makes it a 3-shot to the body up close at 900 RPM, and burst mode raises the fire rate even further while cutting the recoil. It's the best burst assault rifle in the game, and you'll survive without those extra 5 bullets.",
       "notes": ""
     },
     {
@@ -821,7 +821,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The QBZ-95 is China's 5.8mm bullpup, and in game it has great all-around bullet performance with a 3-shot to the body up close. The recoil is extremely manageable, which makes quick kills easy.",
       "notes": ""
     },
     {
@@ -852,7 +852,7 @@
       "previous_in_game_names": null,
       "historical_information": "The modernized AK entered production in 1959.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AKM has great stats, with 42 damage for a 3-shot up close, but it can feel inconsistent next to the AK-15. You can also unlock a banana magazine for it, which changes no stats at all but does give you yellow tracers and ejects bananas.",
       "notes": ""
     },
     {
@@ -883,7 +883,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The QBZ-97A is the 5.56mm export version of China's QBZ-95 bullpup. In Phantom Forces it's an assault rifle that unlocks at Rank 97 and fires at 650 RPM, with a 3-hit body kill up close that becomes 4 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -914,7 +914,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-103 has a reputation thanks to its BARS Barrel conversion, which turns it into the AK-109 with an 800 fire rate and a 3-shot anywhere into mid range. Most people build it for recoil, but with a Hera grip and a laser it dominates close-range hipfire fights like no other rifle.",
       "notes": ""
     },
     {
@@ -945,7 +945,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The TAR-21 is IWI's Tavor bullpup, adopted by the Israel Defense Forces. In Phantom Forces it's an assault rifle that unlocks at Rank 111 and fires at 850 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -976,7 +976,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Type 88 is North Korea's 5.45mm rifle, a domestic take on the AK-74. In Phantom Forces it's an assault rifle that unlocks at Rank 122 and fires at 600 RPM, with a 3-hit body kill up close that becomes 5 at range and a 75-round magazine. It has one of the biggest magazines among assault rifles.",
       "notes": ""
     },
     {
@@ -1007,7 +1007,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M231 Firing Port Weapon is an M16 derivative made to be fired from the ports of the M2 Bradley. In Phantom Forces it's an assault rifle that unlocks at Rank 123 and fires at 1225 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the highest fire rates among assault rifles.",
       "notes": ""
     },
     {
@@ -1038,7 +1038,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The C7A2 doesn't look impressive at 29 damage, but it holds its full damage a long way out and keeps a 4-hit kill deep into mid range. An 800 fire rate, some of the lowest recoil in the class and a 1.97 second tactical reload make it the best at close to medium range, and 6.5 Grendel or .20 Tact turn it into a 3-hit kill. It's the only gun that survived from my previous Top 5 assault rifles list.",
       "notes": ""
     },
     {
@@ -1069,7 +1069,7 @@
       "previous_in_game_names": "AK-12",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "This is the later AK-12 design that Russia adopted, more conventional than the 2012 prototype. In Phantom Forces it's an assault rifle that unlocks at Rank 134 and fires at 700 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1100,7 +1100,7 @@
       "previous_in_game_names": null,
       "historical_information": "The in-game model is based on the Lage MAX-11/15 project for the M11/Nine platform, publicly demonstrated in 2018.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MAC-15 is based on the Lage MAX-11/15 from the U.S. firm Lage Manufacturing. In Phantom Forces it's an assault rifle that unlocks at Rank 141 and fires at 650 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1131,7 +1131,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The StG 44 was Germany's World War II assault rifle, often called the first true assault rifle. In Phantom Forces it's an assault rifle that unlocks at Rank 144 and fires at 550 RPM, with a 2-hit body kill up close that becomes 4 at range and a 30-round magazine. It has some of the hardest-hitting rounds among assault rifles.",
       "notes": ""
     },
     {
@@ -1162,7 +1162,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The IMBEL IA2 is the Brazilian Army's service rifle, built by the state-owned IMBEL. In Phantom Forces it's an assault rifle that unlocks at Rank 148 and fires at 900 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1193,7 +1193,7 @@
       "previous_in_game_names": "BREN 3",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The CZ BREN 3 is the newest member of Czech maker CZ's BREN rifle family. In Phantom Forces it's an assault rifle that unlocks at Rank 153 and fires at 805 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1224,7 +1224,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The L85A3 is the latest upgrade of the British Army's SA80 bullpup. In Phantom Forces it's an assault rifle that unlocks at Rank 158 and fires at 700 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has some of the slowest movement among assault rifles.",
       "notes": ""
     },
     {
@@ -1255,7 +1255,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-15 has the best traits of the other AKs with none of their problems. 38 damage at 700 RPM keeps a 3-shot to the body, and 7.62x39mm gives it above-average penetration and suppression. The recoil is a little rough, but the default stock nearly cancels it out at some ADS cost. My only real complaints are the low muzzle velocity and the Rank 163 unlock.",
       "notes": ""
     },
     {
@@ -1286,7 +1286,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SPEAR LT has a neat gimmick: after about five bullets it taps into a third recoil layer that destroys your aim. Fire it in short bursts and you get a 3-shot to the body up close at 850 RPM, with surprisingly good handling and reload times. It's killer at point blank, but I can't recommend it over an AK.",
       "notes": ""
     },
     {
@@ -1317,7 +1317,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The VHS-D2 is a Croatian bullpup from HS Produkt, adopted by the Croatian Army. In Phantom Forces it's an assault rifle that unlocks at Rank 172 and fires at 850 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the fastest muzzle velocities among assault rifles.",
       "notes": ""
     },
     {
@@ -1348,7 +1348,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-19 is a 5.56mm NATO version of Kalashnikov's AK-12 family, aimed at export. In Phantom Forces it's an assault rifle that unlocks at Rank 178 and fires at 700 RPM, with a 3-hit body kill up close that becomes 6 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1379,7 +1379,7 @@
       "previous_in_game_names": "M38A5",
       "historical_information": "The earlier M38A5 game model was based on the HK416A5. The exact real-world counterpart of the renamed A7 model requires confirmation.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's an assault rifle that unlocks at Rank 183 and fires at 850 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1410,7 +1410,7 @@
       "previous_in_game_names": null,
       "historical_information": "Designed at the Kovrov Machinebuilding Plant under S. I. Koksharov and tested during the late-1980s Abakan program. Small batches were made for Russian internal affairs troops in the early 2000s.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AEK-971 is a Soviet-designed rifle from Kovrov with a balanced recoil system that softens the kick. In Phantom Forces it's an assault rifle that unlocks at Rank 197 and fires at 900 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -1441,7 +1441,7 @@
       "previous_in_game_names": "COLT ACR; XM-ACR",
       "historical_information": null,
       "in_game_notes": "Fires Duplex",
-      "description": null,
+      "description": "The Colt ACR was an experimental rifle from the U.S. Advanced Combat Rifle program that fired duplex rounds. In Phantom Forces it's an assault rifle that unlocks at Rank 202 and fires at 650 RPM, with a 5-hit body kill up close that becomes 8 at range and a 30-round magazine.",
       "notes": "Fires Duplex"
     },
     {
@@ -1472,7 +1472,7 @@
       "previous_in_game_names": "G11K2",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The G11K2 was Heckler & Koch's futuristic caseless rifle, developed in West Germany and cancelled after the Cold War. In Phantom Forces it's an assault rifle that unlocks at Rank 211 and fires at up to 2100 RPM in burst, with a 3-hit body kill up close that becomes 4 at range and a 45-round magazine. It has one of the highest fire rates among assault rifles.",
       "notes": ""
     },
     {
@@ -1503,7 +1503,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M14 replaced the M1 Garand as the U.S. service rifle in the late 1950s, firing 7.62mm NATO. In Phantom Forces it's a battle rifle that unlocks at Rank 2 and fires at 750 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has one of the highest fire rates among battle rifles.",
       "notes": ""
     },
     {
@@ -1534,7 +1534,7 @@
       "previous_in_game_names": "BEOWULF ECR; BELERON ECR",
       "historical_information": "Alexander Arms introduced the .50 Beowulf family in 2001. The exact date of the ECR model, rather than the cartridge or first rifle in the family, has not been confirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Beowulf ECR is an Alexander Arms AR-pattern rifle built around the heavy .50 Beowulf cartridge. In Phantom Forces it's a battle rifle that unlocks at Rank 21 and fires at 680 RPM, with a 2-hit body kill up close that becomes 3 at range and a 10-round magazine. It has some of the best mobility among battle rifles.",
       "notes": ""
     },
     {
@@ -1565,7 +1565,7 @@
       "previous_in_game_names": "SCAR-H",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MK17 SOCOM is FN's SCAR-H, the 7.62mm SCAR built for U.S. special operations. In Phantom Forces it's a battle rifle that unlocks at Rank 30 and fires at 550 RPM, with a 3-hit body kill at every range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -1596,7 +1596,7 @@
       "previous_in_game_names": "G3A3",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The STG-59H is the G3A3, a heavy-hitting battle rifle with a 2.00x headshot multiplier and phenomenal damage: 44 to the body up close at 540 RPM, with plenty of range. The recoil is surprisingly easy, so the only real adjustment is the slower fire rate and the 20 rounds you have to ration.",
       "notes": ""
     },
     {
@@ -1627,7 +1627,7 @@
       "previous_in_game_names": "AG-3",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AG-3 is Norway's license-built version of the Heckler & Koch G3 battle rifle. In Phantom Forces it's a battle rifle that unlocks at Rank 76 and fires at 580 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine. It has some of the best mobility among battle rifles.",
       "notes": ""
     },
     {
@@ -1658,7 +1658,7 @@
       "previous_in_game_names": "HK417; STG-528",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HK417A2 is Heckler & Koch's 7.62mm big brother to the HK416. In Phantom Forces it's a battle rifle that unlocks at Rank 78 and fires at 600 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has some of the best mobility among battle rifles.",
       "notes": ""
     },
     {
@@ -1689,7 +1689,7 @@
       "previous_in_game_names": null,
       "historical_information": "FN introduced folding-stock FAL paratrooper variants in the early 1960s. The 50.63 is one of these variants; the exact year specific to this model is uncertain.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The FAL 50.63 Para is the short-barreled, folding-stock paratrooper version of FN's FAL. In Phantom Forces it's a battle rifle that unlocks at Rank 89 and fires at 675 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -1720,7 +1720,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Henry 45-70 has a slow fire rate and an abysmal reload, but its damage, penetration and suppression are unmatched together. It's one of the hardest guns to use well, and one of the most rewarding.",
       "notes": ""
     },
     {
@@ -1751,7 +1751,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The FAL 50.00 is the standard fixed-stock FN FAL, the Cold War rifle known as the right arm of the free world. In Phantom Forces it's a battle rifle that unlocks at Rank 107 and fires at 650 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has one of the slowest reloads among battle rifles.",
       "notes": ""
     },
     {
@@ -1782,7 +1782,7 @@
       "previous_in_game_names": "BREN 2 BR",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The BREN 2 BR is the 7.62mm NATO battle rifle version of CZ's BREN 2. In Phantom Forces it's a battle rifle that unlocks at Rank 129 and fires at 805 RPM, with a 3-hit body kill up close that becomes 4 at range and a 25-round magazine. It has one of the highest fire rates among battle rifles.",
       "notes": ""
     },
     {
@@ -1813,7 +1813,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-308 is Kalashnikov's 7.62mm NATO battle rifle based on the AK-12. In Phantom Forces it's a battle rifle that unlocks at Rank 142 and fires at 700 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine. It has some of the slowest movement among battle rifles.",
       "notes": ""
     },
     {
@@ -1844,7 +1844,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "This is the 7.62mm battle rifle version of Brazil's IMBEL IA2. In Phantom Forces it's a battle rifle that unlocks at Rank 154 and fires at 700 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has one of the slowest reloads among battle rifles.",
       "notes": ""
     },
     {
@@ -1875,7 +1875,7 @@
       "previous_in_game_names": "MCX SPEAR",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M7 is SIG Sauer's 6.8mm rifle, chosen by the U.S. Army's Next Generation Squad Weapon program. In Phantom Forces it's a battle rifle that unlocks at Rank 165 and fires at 800 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine. It has one of the highest fire rates among battle rifles.",
       "notes": ""
     },
     {
@@ -1906,7 +1906,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HCAR is Ohio Ordnance Works' modern take on the Browning Automatic Rifle. In Phantom Forces it's a battle rifle that unlocks at Rank 181 and fires at 480 RPM, with a 2-hit body kill up close that becomes 3 at range and a 30-round magazine. It has one of the biggest magazines among battle rifles.",
       "notes": ""
     },
     {
@@ -1937,7 +1937,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a battle rifle that unlocks at Rank 193 and fires at 650 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has one of the quickest reloads among battle rifles.",
       "notes": ""
     },
     {
@@ -1968,7 +1968,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The ShAK-12 is a Russian bullpup that fires huge 12.7x55mm rounds, built for close-quarters assault units. In Phantom Forces it's a battle rifle that unlocks at Rank 212 and fires at 520 RPM, with a 2-hit body kill up close that becomes 3 at range and a 10-round magazine. It has some of the hardest-hitting rounds among battle rifles.",
       "notes": ""
     },
     {
@@ -1999,7 +1999,7 @@
       "previous_in_game_names": null,
       "historical_information": "The game represents a bullpup interpretation of the civilian SCAR platform; the exact commercial conversion and its introduction year have not been confirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a battle rifle that unlocks at Rank 218 and fires at 480 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -2030,7 +2030,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": "Sweet Spot Damage Chart",
-      "description": null,
+      "description": "The RM 277 is the only battle rifle with a sweet spot damage chart, and probably the most unique gun from the 4th of July update. It has two automatic fire modes, an integrated suppressor and very high muzzle velocity and penetration, and inside its sweet spot it 2-shots the head. The downsides are the reload, the lack of attachments and, obviously, the Rank 277 unlock.",
       "notes": "Sweet Spot Damage Chart"
     },
     {
@@ -2057,11 +2057,11 @@
       "country_of_origin": "Canada",
       "year_introduced": 2026,
       "weapon_family": "AR-15 / M16",
-      "real_world_designation": "Colt Canada C8A4",
+      "real_world_designation": "Colt Canada C25 (Canadian Modular Assault Rifle)",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The C25 is based on the Colt Canada C25, Canada's new service rifle, and the developers built it to bring back the original 2016 M4A1 with some modern power creep. It's a Rank 0 jack of all trades with almost zero recoil, a high fire rate and a quick reload. It can't 3-shot the body, drops to a 6-hit kill at range and has pretty atrocious hipfire, but its huge range of builds lets it fit whatever play style you want.",
       "notes": ""
     },
     {
@@ -2092,7 +2092,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M4A1 is the iconic AR-15 carbine and a Rank 0 starter. A 780 fire rate, high point-blank damage for a close-range 3-shot and very fast reloads make it a favorite of high level players. The hipfire and rotational recoil are on the rough side, and it drops to a 6-shot kill at range.",
       "notes": ""
     },
     {
@@ -2123,7 +2123,7 @@
       "previous_in_game_names": "G36K; STG-91K",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The G36K is the short-barreled carbine version of Heckler & Koch's G36. In Phantom Forces it's a carbine that unlocks at Rank 6 and fires at 750 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2154,7 +2154,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "Don't let the burst scare you off. The M4 fires 950 RPM three-round bursts with barely any recoil or spread, so you land several hits per burst, and it 3-shots the body and 2-shots the head up close. Add a 1.89 second reload and great mobility, and this Rank 14 carbine has topped two of my Top 5 lists. I hate burst as much as the next guy, but it's worth it here.",
       "notes": ""
     },
     {
@@ -2185,7 +2185,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MSBS-C is the shiny pink little brother of the MSBS-B, and I much prefer it. An 835 fire rate and extremely manageable recoil make it one of the easiest carbines to pick up and dominate with, even with nothing more than a suppressor on it. The catch is range: it drops to 19 damage, a 6-hit body kill, in longer fights.",
       "notes": ""
     },
     {
@@ -2216,7 +2216,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The L22 is the carbine version of the British SA80, used mainly by vehicle crews. In Phantom Forces it's a carbine that unlocks at Rank 28 and fires at 775 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2247,7 +2247,7 @@
       "previous_in_game_names": "AKU12",
       "historical_information": "A speculative compact variant of the original AK-12 prototype, inspired by the AKS-74U. No official real-world model or introduction year is established.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a carbine that unlocks at Rank 35 and fires at 800 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2278,7 +2278,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The OTs-14 Groza is a Russian bullpup built around AK parts, and the Groza-1 fires 7.62x39mm. In Phantom Forces it's a carbine that unlocks at Rank 42 and fires at 750 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2309,7 +2309,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The OTS-126 is a carbine conversion of the PP-2000 machine pistol, and its mobility is second to none. Walk speed, ADS speed and aiming walk speed are all some of the highest in the game, it reloads a 44-round magazine in 2.26 seconds, and the hipfire is precise by default. With 7N31 SAP ammo it keeps a 4-hit kill to the body at every range, with purely vertical recoil.",
       "notes": ""
     },
     {
@@ -2340,7 +2340,7 @@
       "previous_in_game_names": "AK-12C",
       "historical_information": "In Phantom Forces, the AK-12C was remodeled and replaced by the AK-9 in update 11.3.0. Its representation draws on the pre-production AK-12 platform rather than exactly reproducing the earlier real AK-9.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-9 is a compact Kalashnikov carbine chambered in subsonic 9x39mm. In Phantom Forces it's a carbine that unlocks at Rank 51 and fires at 700 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -2371,7 +2371,7 @@
       "previous_in_game_names": "AUG A3",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AUG A3 is the updated Steyr AUG with a rail for modern optics. In Phantom Forces it's a carbine that unlocks at Rank 52 and fires at 720 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the fastest muzzle velocities among carbines.",
       "notes": ""
     },
     {
@@ -2402,7 +2402,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HK USC is the semi-automatic civilian carbine version of the UMP45. In Phantom Forces it's a carbine that unlocks at Rank 58 and fires at 580 RPM, with a 2-hit body kill up close that becomes 4 at range and a 10-round magazine. It has one of the quickest reloads among carbines.",
       "notes": ""
     },
     {
@@ -2433,7 +2433,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Daewoo K1A is a South Korean carbine originally built for special forces. In Phantom Forces it's a carbine that unlocks at Rank 63 and fires at 900 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2464,7 +2464,7 @@
       "previous_in_game_names": null,
       "historical_information": "The SR-3M is a later development of the SR-3 Vikhr, which entered Russian service in the 1990s. The exact year of the modernized SR-3M is not established here.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The SR-3M Vikhr is a compact Russian rifle that fires subsonic 9x39mm, related to the AS Val. In Phantom Forces it's a carbine that unlocks at Rank 69 and fires at 900 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine. It has some of the best mobility among carbines.",
       "notes": ""
     },
     {
@@ -2495,7 +2495,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SCAR-SC is FN's subcompact version of the SCAR. In Phantom Forces it's a carbine that unlocks at Rank 75 and fires at 625 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -2526,7 +2526,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Groza-4 is the 9x39mm version of the OTs-14 Groza bullpup. In Phantom Forces it's a carbine that unlocks at Rank 79 and fires at 700 RPM, with a 3-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -2557,7 +2557,7 @@
       "previous_in_game_names": "MC51",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MC51 is a shortened G3-pattern carbine made in the United Kingdom by FR Ordnance. In Phantom Forces it's a carbine that unlocks at Rank 86 and fires at 600 RPM, with a 2-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -2588,7 +2588,7 @@
       "previous_in_game_names": null,
       "historical_information": "Remington introduced its revolving rifle in 1865, derived from its earlier percussion revolvers. The 1858 name refers to the earlier patent rather than the introduction of the revolving rifle.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The 1858 Carbine is a carbine take on the 1858 New Army revolver, with crazy damage. The fire rate and overall stats are slow, but its stopping power is insane, with one-shot potential to the head and body up close.",
       "notes": ""
     },
     {
@@ -2619,7 +2619,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SA58 OSW is DS Arms' short-barreled version of the FN FAL. In Phantom Forces it's a carbine that unlocks at Rank 98 and fires at 680 RPM, with a 3-hit body kill up close that becomes 4 at range and a 30-round magazine. It has some of the slowest movement among carbines.",
       "notes": ""
     },
     {
@@ -2650,7 +2650,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-105 is a compact Kalashnikov, and its BARS Barrel conversion turns it into the AK-107, with tiny rotational and downward recoil that becomes unbelievably easy to control. With it you can gun someone down from the other side of the map.",
       "notes": ""
     },
     {
@@ -2681,7 +2681,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Rossi Circuit Judge is a Brazilian revolving carbine that fires .45 Colt and .410 shotshells. In Phantom Forces it's a carbine that unlocks at Rank 114 and fires at up to 360 RPM in double action, with a one-shot to the body up close that becomes a 2-hit kill at range and a 5-round magazine. It has some of the hardest-hitting rounds among carbines.",
       "notes": ""
     },
     {
@@ -2712,7 +2712,7 @@
       "previous_in_game_names": "C8A2",
       "historical_information": "An improved Canadian C8 carbine configuration developed by Colt Canada. The precise introduction year of the A3 variant remains unconfirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The C8A3 is a Colt Canada carbine used by the Canadian Armed Forces. In Phantom Forces it's a carbine that unlocks at Rank 119 and fires at 850 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine. It has some of the best mobility among carbines.",
       "notes": ""
     },
     {
@@ -2743,7 +2743,7 @@
       "previous_in_game_names": "KAC SRR",
       "historical_information": "The real-world KAC suppressed revolver rifle was based on the Ruger Redhawk. The game has used the names KAC SRR and R Squared.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The R Squared is based on the KAC SRR, basically a Ruger Redhawk with a stock and an integral suppressor, the drunk, irresponsible uncle of the revolver family. It 2-shots to the torso at any range and 1-shots the head, and the stock makes it hyper-accurate with fast recoil recovery. The aim of the game is headshots, so line them up.",
       "notes": ""
     },
     {
@@ -2774,7 +2774,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Gyrojet Carbine fires little rockets, so expect insane bullet drop. The rounds accelerate in flight and do more damage the further they go, which takes a while to get used to but pays off with lots of one-taps.",
       "notes": ""
     },
     {
@@ -2805,7 +2805,7 @@
       "previous_in_game_names": null,
       "historical_information": "The game identifies this as the X95-R 330. It belongs to the Israeli X95 series, which grew out of the Tavor project.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The X95 is IWI's compact Tavor bullpup. In Phantom Forces it's a carbine that unlocks at Rank 130 and fires at 950 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the highest fire rates among carbines.",
       "notes": ""
     },
     {
@@ -2836,7 +2836,7 @@
       "previous_in_game_names": null,
       "historical_information": "Q's Sugar Weasel was commercially introduced in 2019 as a more economical member of its AR-pattern product line.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Sugar Weasel is a lightweight AR-pattern rifle from Q, the U.S. company behind the Honey Badger. In Phantom Forces it's a carbine that unlocks at Rank 137 and fires at 750 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the quickest reloads among carbines.",
       "notes": ""
     },
     {
@@ -2867,7 +2867,7 @@
       "previous_in_game_names": "STG-448",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M337 started life as the HK337 and has been renamed more times than I can keep track of. Chambered in .300 Blackout, it packs a crazy punch: 38 damage and a 1.10x torso multiplier give it a 3-shot to the body into mid range at 750 RPM, with stellar handling. It doesn't have many good attachments, so the base gun is mostly what you get, but it's criminally underrated.",
       "notes": ""
     },
     {
@@ -2898,7 +2898,7 @@
       "previous_in_game_names": "HK51B",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HK51B is a shortened, G3-pattern carbine built by American makers. In Phantom Forces it's a carbine that unlocks at Rank 157 and fires at 950 RPM, with a 3-hit body kill up close that becomes 5 at range and a 100-round magazine. It has one of the highest fire rates among carbines.",
       "notes": ""
     },
     {
@@ -2929,7 +2929,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Virtus is essentially a super-juiced Honey Badger, integral suppressor and all. A 35-round magazine, an 840 fire rate and steady recoil make it great in almost any situation, though its damage falls off quickly and there's no limb multiplier. Worth looking into, especially if you like carbines.",
       "notes": ""
     },
     {
@@ -2960,7 +2960,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Mini Fix is a compact rifle from Q, the company behind The Fix. In Phantom Forces it's a carbine that unlocks at Rank 175 and fires at 120 RPM, with a one-shot to the body up close that becomes a 2-hit kill at range and a 30-round magazine. It has some of the best mobility among carbines.",
       "notes": ""
     },
     {
@@ -2991,7 +2991,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The EF88 is the Australian Army's improved AUG-based rifle, made by Thales Australia. In Phantom Forces it's a carbine that unlocks at Rank 188 and fires at 850 RPM, with a 3-hit body kill up close that becomes 6 at range and a 30-round magazine. It has one of the fastest muzzle velocities among carbines.",
       "notes": ""
     },
     {
@@ -3022,7 +3022,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "When the AEK-973S released, calling it busted was an understatement. Even after the 4th of July nerfs to its reload, recoil and hipfire, it's still one of the strongest carbines: 900 RPM, a 3-hit kill out to about 60 studs, 1.40 studs of penetration and minimal recoil. The only thing holding it back is the Rank 192 unlock.",
       "notes": ""
     },
     {
@@ -3053,7 +3053,7 @@
       "previous_in_game_names": "CAN CANNON",
       "historical_information": "X Products dates the commercial release of its Can Cannon recreational launcher to 2015.",
       "in_game_notes": "Can Cannon (duh)",
-      "description": null,
+      "description": "Have you ever wanted to fire cans out of an AR-15? The Cola Cannon, formerly the Can Cannon, lets you launch cans, tennis balls, golf balls and even cannonballs, and you can change the ammo behind the projectile too. It hits hard, but the next shot takes forever to fire.",
       "notes": "Can Cannon (duh)"
     },
     {
@@ -3084,7 +3084,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PKP Bychok is a bullpup version of Russia's PKP Pecheneg machine gun. In Phantom Forces it's a carbine that unlocks at Rank 254 and fires at 700 RPM, with a 3-hit body kill up close that becomes 4 at range and a 100-round magazine. It has one of the biggest magazines among carbines.",
       "notes": ""
     },
     {
@@ -3115,7 +3115,7 @@
       "previous_in_game_names": null,
       "historical_information": "TsKIB SOO of Tula presented the MTs-569 and related MTs-570 hunting-carbine prototypes in 2020.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MTs-569 is a large-caliber Russian revolving rifle related to the RSh-12 revolver. In Phantom Forces it's a carbine that unlocks at Rank 269 and fires at up to 210 RPM in double action, with a one-shot to the body up close that becomes a 2-hit kill at range and a 5-round magazine. It has some of the hardest-hitting rounds among carbines.",
       "notes": ""
     },
     {
@@ -3141,12 +3141,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "United States",
       "year_introduced": 2011,
-      "weapon_family": null,
+      "weapon_family": "Kel-Tec KSG",
       "real_world_designation": "Kel-Tec KSG",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Kel-Tec KSG is a bullpup pump shotgun with twin magazine tubes. In Phantom Forces it's a shotgun that unlocks at Rank 1 and fires 8 pellets per shot, holding 14 shells. It has one of the biggest magazines among shotguns.",
       "notes": ""
     },
     {
@@ -3172,12 +3172,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "United States",
       "year_introduced": 1950,
-      "weapon_family": null,
+      "weapon_family": "Remington 870",
       "real_world_designation": "Remington Model 870",
       "previous_in_game_names": "Remington 870",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "Unlocked at Rank 11, the Model 870 is arguably the best shotgun in the class. Nine pellets per shot give it absurd one-shot potential, and its damage holds much further out than most shotguns. The 100 fire rate makes it best at single picks, but with the default irons and a handstop you can run around quickscoping people. There's no better feeling than quickscoping with a shotgun.",
       "notes": ""
     },
     {
@@ -3204,11 +3204,11 @@
       "country_of_origin": "Russia",
       "year_introduced": null,
       "weapon_family": "Kalashnikov AK",
-      "real_world_designation": null,
+      "real_world_designation": "Kalashnikov AK-12/76 prototype shotgun",
       "previous_in_game_names": "DBV12",
       "historical_information": "A speculative shotgun interpretation of the original AK-12 platform, also represented in Battlefield 4. The game changelog documents its transition from DBV12.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AK-12/76 is a 12-gauge shotgun prototype built on Kalashnikov's AK-12. In Phantom Forces it's a shotgun that unlocks at Rank 24 and fires 8 pellets per shot, holding 10 shells. It has one of the biggest magazines among shotguns.",
       "notes": ""
     },
     {
@@ -3234,12 +3234,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "United States",
       "year_introduced": 1937,
-      "weapon_family": null,
+      "weapon_family": "Ithaca 37",
       "real_world_designation": "Ithaca Model 37",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Ithaca 37 is a classic American pump shotgun that loads and ejects through the bottom. In Phantom Forces it's a shotgun that unlocks at Rank 37 and fires 9 pellets per shot, holding 5 shells. It has one of the quickest reloads among shotguns.",
       "notes": ""
     },
     {
@@ -3270,7 +3270,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Cobray Terminator is a cheap single-shot 12-gauge from the 1980s. In Phantom Forces it's a shotgun that unlocks at Rank 50 and fires 9 pellets per shot, holding 1 shell. It has some of the best mobility among shotguns.",
       "notes": ""
     },
     {
@@ -3301,7 +3301,7 @@
       "previous_in_game_names": null,
       "historical_information": "A compact derivative of the KS-23 developed around the end of the Soviet period. Trial examples were submitted in December 1991.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The KS-23 is a Russian 23mm shotgun first built for riot control. In Phantom Forces it's a shotgun that unlocks at Rank 56 and fires 9 pellets per shot, holding 3 shells. It has some of the slowest movement among shotguns.",
       "notes": ""
     },
     {
@@ -3332,7 +3332,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Saiga-12 is a Kalashnikov-pattern semi-automatic shotgun from Izhmash. In Phantom Forces it's a shotgun that unlocks at Rank 63 and fires 8 pellets per shot, holding 5 shells. It has one of the highest fire rates among shotguns.",
       "notes": ""
     },
     {
@@ -3363,7 +3363,7 @@
       "previous_in_game_names": null,
       "historical_information": "A game representation of a traditional Stevens side-by-side shotgun. The exact historic model is not firmly established, so a specific production date would be misleading.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Stevens DB draws on Stevens' classic side-by-side double-barrel shotguns. In Phantom Forces it's a shotgun that unlocks at Rank 81 and fires 9 pellets per shot, holding 2 shells. It has some of the best mobility among shotguns.",
       "notes": ""
     },
     {
@@ -3394,7 +3394,7 @@
       "previous_in_game_names": null,
       "historical_information": "The commercial E-Shotgun electromagnetic launcher has been associated with the CA-09 and PD-90 names. A related Chinese CS/LW21 version was unveiled in 2023; the date of the original design is not established here.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a shotgun that unlocks at Rank 87 and fires at up to 2500 RPM in burst, with a 5-hit body kill up close that becomes 13 at range and a 25-round magazine. It has one of the highest fire rates among shotguns.",
       "notes": ""
     },
     {
@@ -3425,7 +3425,7 @@
       "previous_in_game_names": null,
       "historical_information": "The Turkish Hunt Group SCX12 is documented in 2023 trade coverage. Its external styling recalls the FN SCAR, but it is a distinct shotgun rather than an actual FN SCAR model.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The SCX-12 is a semi-automatic shotgun from Turkey's Hunt Group. In Phantom Forces it's a shotgun that unlocks at Rank 99 and fires 8 pellets per shot, holding 10 shells. It has one of the highest fire rates among shotguns.",
       "notes": ""
     },
     {
@@ -3451,12 +3451,12 @@
       "fire_modes": "Auto",
       "country_of_origin": "United States",
       "year_introduced": 2005,
-      "weapon_family": null,
+      "weapon_family": "Atchisson AA-12",
       "real_world_designation": "Atchisson AA-12",
       "previous_in_game_names": null,
       "historical_information": "Maxwell Atchisson's early shotgun design was acquired by Military Police Systems in 1987. The redesigned modern version appeared in the mid-2000s.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AA-12 is a fully automatic shotgun first designed by Maxwell Atchisson. In Phantom Forces it's a shotgun that unlocks at Rank 112 and fires 8 pellets per shot, holding 8 shells. It has one of the slowest reloads among shotguns.",
       "notes": ""
     },
     {
@@ -3482,12 +3482,12 @@
       "fire_modes": "Semi, Pump Action",
       "country_of_origin": "Italy",
       "year_introduced": 1979,
-      "weapon_family": null,
+      "weapon_family": "Franchi SPAS",
       "real_world_designation": "Franchi SPAS-12",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Franchi SPAS-12 is an Italian combat shotgun that switches between pump and semi-auto. In Phantom Forces it's a shotgun that unlocks at Rank 120 and fires 8 pellets per shot, holding 7 shells.",
       "notes": ""
     },
     {
@@ -3513,12 +3513,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "Italy",
       "year_introduced": 2011,
-      "weapon_family": null,
+      "weapon_family": "Beretta DT",
       "real_world_designation": "Beretta DT11",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Beretta DT11 is an Italian over-under competition shotgun. In Phantom Forces it's a shotgun that unlocks at Rank 133 and fires 9 pellets per shot, holding 2 shells. It has one of the fastest muzzle velocities among shotguns.",
       "notes": ""
     },
     {
@@ -3549,7 +3549,7 @@
       "previous_in_game_names": null,
       "historical_information": "Developed from American Atchisson-derived work by Gilbert Equipment and manufactured by Daewoo in South Korea around the end of the 1980s.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The USAS-12 is a South Korean automatic shotgun from Daewoo. In Phantom Forces it's a shotgun that unlocks at Rank 189 and fires 8 pellets per shot, holding 10 shells. It has one of the biggest magazines among shotguns.",
       "notes": ""
     },
     {
@@ -3580,7 +3580,7 @@
       "previous_in_game_names": "MP5K",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SMX-9K is just the MP5K, the MP5 with the barrel and stock cut off. It keeps the MP5's close-range 3-shot with a faster 900 fire rate, one of the easiest recoil patterns in the class and great handling, which makes it perfect for aggressive pushes. And it's a Rank 0 gun.",
       "notes": ""
     },
     {
@@ -3611,7 +3611,7 @@
       "previous_in_game_names": "UMP45",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PDX-45 is the UMP45, Heckler & Koch's .45 ACP machine pistol, and it's something close to the prime Mike Tyson of the PDW world. At only Rank 5 it trades fire rate for 45 damage up close, with low recoil and very fast aiming. The ammo types change it a lot: .45 Super adds punch and velocity, while the .40 S&W conversion turns it into a faster-firing UMP40.",
       "notes": ""
     },
     {
@@ -3642,7 +3642,7 @@
       "previous_in_game_names": "G36C; STG-91C",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The G36C is the compact version of Heckler & Koch's G36. In Phantom Forces it's a PDW that unlocks at Rank 7 and fires at 750 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -3673,7 +3673,7 @@
       "previous_in_game_names": "MP7; X46",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The X46A2 is one of my favorite PDWs in the game. A 950 fire rate and virtually nonexistent recoil make it a laser beam, and the 1.10x torso multiplier stretches its 4-hit kill range well past what the 25 damage suggests. I have more kills on it than on the M4 and AR36 combined, so take that as you will.",
       "notes": ""
     },
     {
@@ -3704,7 +3704,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MAC-10 is the iconic box of bullets. It has an insane 1090 fire rate and crazy damage up close, which gradually decays the further out you go.",
       "notes": ""
     },
     {
@@ -3730,12 +3730,12 @@
       "fire_modes": "Auto, Semi",
       "country_of_origin": "Belgium",
       "year_introduced": 1990,
-      "weapon_family": null,
+      "weapon_family": "FN P90",
       "real_world_designation": "FN P90",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The FN P90 is a Belgian PDW with a 50-round magazine that sits on top of the gun. In Phantom Forces it's a PDW that unlocks at Rank 24 and fires at 950 RPM, with a 4-hit body kill up close that becomes 6 at range and a 50-round magazine.",
       "notes": ""
     },
     {
@@ -3766,7 +3766,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MP9 is a compact Swiss machine pistol from B&T, developed from Steyr's TMP. In Phantom Forces it's a PDW that unlocks at Rank 29 and fires at 1000 RPM, with a 4-hit body kill up close that becomes 6 at range and a 32-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -3797,7 +3797,7 @@
       "previous_in_game_names": "SCAR PDW",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SCAR PDW is FN's compact, short-barreled SCAR. In Phantom Forces it's a PDW that unlocks at Rank 32 and fires at 650 RPM, with a 4-hit body kill at every range and a 20-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -3828,7 +3828,7 @@
       "previous_in_game_names": "COLT MARS",
       "historical_information": "Colt's experimental Miniature Assault Rifle System was designed and tested by Michael Harris and James Taylor in 1996; a patent application followed in 1997.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Colt MARS was a 1990s Colt PDW prototype chambered in 5.56x30mm. In Phantom Forces it's a PDW that unlocks at Rank 36 and fires at 825 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the fastest muzzle velocities among PDWs.",
       "notes": ""
     },
     {
@@ -3859,7 +3859,7 @@
       "previous_in_game_names": "MP5",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SMX-9 is the MP5, which almost anyone can recognize at a glance. It's a standard but solid all-around SMG with a 3-shot to the body up close, a high fire rate and great accuracy, and it excels at point blank.",
       "notes": ""
     },
     {
@@ -3890,7 +3890,7 @@
       "previous_in_game_names": "COLT SMG 633; SMG 633",
       "historical_information": "Colt's Model R0633 was a specialized member of its 1980s submachine-gun program associated with the US Department of Energy. A surviving example is dated 1988; the exact first introduction year is uncertain.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Colt 633 is a compact 9mm AR-pattern submachine gun, and the DOE version was made for the U.S. Department of Energy. In Phantom Forces it's a PDW that unlocks at Rank 49 and fires at 1000 RPM, with a 4-hit body kill up close that becomes 6 at range and a 32-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -3921,7 +3921,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Sterling L2A3 was the British Army's standard submachine gun from the 1950s. In Phantom Forces it's a PDW that unlocks at Rank 53 and fires at 550 RPM, with a 3-hit body kill up close that becomes 4 at range and a 34-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -3952,7 +3952,7 @@
       "previous_in_game_names": "MP5SD",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SMX-9SD is one of the many MP5s, with well-balanced stats, a 3-shot kill up close, an integrated suppressor and recoil that's hard to beat.",
       "notes": ""
     },
     {
@@ -3983,7 +3983,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Honey Badger is a compact, integrally suppressed .300 Blackout PDW, now made by Q. In Phantom Forces it's a PDW that unlocks at Rank 62 and fires at 800 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the quickest reloads among PDWs.",
       "notes": ""
     },
     {
@@ -4014,7 +4014,7 @@
       "previous_in_game_names": "MP10",
       "historical_information": "The in-game MP10 lineage is attributed to American Special Weapons and Coharie Arms, rather than an official Heckler & Koch MP5 variant.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MP10 is a modified MP5 from Coharie Arms with an integral flashlight. In Phantom Forces it's a PDW that unlocks at Rank 66 and fires at 850 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -4045,7 +4045,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M3A1 Grease Gun was the cheap, stamped-steel U.S. submachine gun of World War II and Korea. In Phantom Forces it's a PDW that unlocks at Rank 71 and fires at 450 RPM, with a 2-hit body kill up close that becomes 4 at range and a 30-round magazine. It has some of the hardest-hitting rounds among PDWs.",
       "notes": ""
     },
     {
@@ -4076,7 +4076,7 @@
       "previous_in_game_names": "MP5/10",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MP5/10 is Heckler & Koch's 10mm Auto version of the MP5, introduced in 1992. In Phantom Forces it's a PDW that unlocks at Rank 74 and fires at 800 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -4107,7 +4107,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Uzi is the iconic Israeli submachine gun designed by Uziel Gal. In Phantom Forces it's a PDW that unlocks at Rank 77 and fires at 600 RPM, with a 3-hit body kill up close that becomes 5 at range and a 25-round magazine.",
       "notes": ""
     },
     {
@@ -4138,7 +4138,7 @@
       "previous_in_game_names": "AUG A3 PARA",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "A lot of players think the UAR A3 Para is the weakest of the AUGs, and that couldn't be more wrong. Its biggest strength is consistency: manageable recoil, a solid fire rate and 37 damage that keeps a 3-hit kill well into mid range. It's basically an assault rifle with SMG mobility, and that reliability makes it one of the most dependable guns you can run.",
       "notes": ""
     },
     {
@@ -4169,7 +4169,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Daewoo K7 is a South Korean integrally suppressed 9mm submachine gun. In Phantom Forces it's a PDW that unlocks at Rank 84 and fires at 1100 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine. It has one of the highest fire rates among PDWs.",
       "notes": ""
     },
     {
@@ -4194,13 +4194,13 @@
       "penetration": null,
       "fire_modes": "Auto, Semi",
       "country_of_origin": "Soviet Union",
-      "year_introduced": 1978,
+      "year_introduced": 1979,
       "weapon_family": "Kalashnikov AK",
       "real_world_designation": "Avtomat Kalashnikova Skladnoy obraztsa 1974 Ukorochennyy (AKS-74U)",
       "previous_in_game_names": "Krinkov",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AKS-74U doesn't play like an SMG. It hits like an LMG, reaches like an assault rifle and fires like an SMG, with 37 damage for a consistent 3-shot kill that holds out to mid range. The recoil at 735 RPM is there, but it's predictable and much easier than most AKs. It doesn't need gimmicks. It just wins fights.",
       "notes": ""
     },
     {
@@ -4231,7 +4231,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PPSh-41 was the Soviet Union's mass-produced submachine gun of World War II, known for its 71-round drum. In Phantom Forces it's a PDW that unlocks at Rank 92 and fires at 1250 RPM, with a 4-hit body kill up close that becomes 6 at range and a 71-round magazine. It has one of the highest fire rates among PDWs.",
       "notes": ""
     },
     {
@@ -4262,7 +4262,7 @@
       "previous_in_game_names": null,
       "historical_information": "A semi-fictional compact interpretation of the FN FAL 50.63 Para; an official real-world model and introduction date for the exact game configuration have not been established.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a PDW that unlocks at Rank 96 and fires at 700 RPM, with a 2-hit body kill up close that becomes 4 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -4293,7 +4293,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Vector 45 is one of the most iconic SMGs in the game, and its biggest strength is simple: fire rate. At 1200 RPM with 40 damage up close, the fight is basically over before anyone can react. The magazine disappears in what feels like half a second and the recoil can be a lot, but for pure close-range dominance it's one of the most dangerous weapons you can run.",
       "notes": ""
     },
     {
@@ -4324,7 +4324,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PP-19 Bizon is a Russian submachine gun with a large helical magazine under the barrel. In Phantom Forces it's a PDW that unlocks at Rank 105 and fires at 700 RPM, with a 3-hit body kill up close that becomes 5 at range and a 53-round magazine. It has one of the biggest magazines among PDWs.",
       "notes": ""
     },
     {
@@ -4355,7 +4355,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MP 40 was the standard German submachine gun of World War II. In Phantom Forces it's a PDW that unlocks at Rank 108 and fires at 550 RPM, with a 3-hit body kill up close that becomes 5 at range and a 32-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -4386,7 +4386,7 @@
       "previous_in_game_names": null,
       "historical_information": "The X95 family was developed in Israel as a derivative of the Tavor. The submachine-gun variant was publicly documented by 2012, but its precise introduction date remains unconfirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The X95 SMG is the 9mm version of IWI's compact Tavor bullpup. In Phantom Forces it's a PDW that unlocks at Rank 115 and fires at 800 RPM, with a 3-hit body kill up close that becomes 6 at range and a 32-round magazine.",
       "notes": ""
     },
     {
@@ -4417,7 +4417,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Thompson is the American submachine gun of the Prohibition era and World War II. In Phantom Forces it's a PDW that unlocks at Rank 121 and fires at 725 RPM, with a 3-hit body kill up close that becomes 6 at range and a 20-round magazine. It has some of the slowest movement among PDWs.",
       "notes": ""
     },
     {
@@ -4448,7 +4448,7 @@
       "previous_in_game_names": null,
       "historical_information": "The RARAN 1130 was an experimental Russian design derived from the Makarov pistol. No confirmed production or adoption year has been found.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The RAMA 1130 is based on the RARAN 1130, a one-off Makarov-based machine pistol prototype, and it's seriously slept on. A 950 fire rate and 31 damage let it compete with heavier SMGs up close, and the 80-round drum makes it an automatic multi-kill machine. It has one of the tightest hipfires in the class, and the reload is only a little slower than average.",
       "notes": ""
     },
     {
@@ -4479,7 +4479,7 @@
       "previous_in_game_names": null,
       "historical_information": "The in-game model draws on the Lage MAX-31 product family, developed for the MAC-pattern platform.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MAC-31 is based on the Lage MAX-31 from the U.S. firm Lage Manufacturing. In Phantom Forces it's a PDW that unlocks at Rank 131 and fires at 600 RPM, with a 3-hit body kill up close that becomes 5 at range and a 50-round magazine.",
       "notes": ""
     },
     {
@@ -4510,7 +4510,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "This is a submachine gun version of Brazil's IMBEL IA2. In Phantom Forces it's a PDW that unlocks at Rank 139 and fires at 700 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -4541,7 +4541,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The BWC9 is a 9mm design from Swiss maker Brügger & Thomet. In Phantom Forces it's a PDW that unlocks at Rank 149 and fires at 720 RPM, with a 3-hit body kill up close that becomes 5 at range and a 21-round magazine. It has some of the best mobility among PDWs.",
       "notes": ""
     },
     {
@@ -4572,7 +4572,7 @@
       "previous_in_game_names": null,
       "historical_information": "A game-specific AR-pattern concept associated with Guncrafter Industries' .50 GI cartridge; no exact commercial firearm designation has been confirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Five-0 might be the strangest weapon I've ever used. It only has binary and 2-round burst modes, and binary fires a second bullet when you release the trigger, which takes some getting used to. It hits hard, with 46 damage and a 1.20x torso multiplier for a 2-shot to the body up close, but you'll need to reach Rank 155.",
       "notes": ""
     },
     {
@@ -4603,7 +4603,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Luty might just be the worst gun in Phantom Forces. It's a homemade submachine gun made of sheet metal and bolts, the fire rate sounds like it's having an aneurysm, and the bullets only go where you want about half the time. That's your reward for reaching Rank 159.",
       "notes": ""
     },
     {
@@ -4634,7 +4634,7 @@
       "previous_in_game_names": "HK416C; STG-527C",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HK416C is the compact version of Heckler & Koch's HK416. In Phantom Forces it's a PDW that unlocks at Rank 164 and fires at 680 RPM, with a 3-hit body kill up close that becomes 6 at range and a 20-round magazine. It has one of the fastest muzzle velocities among PDWs.",
       "notes": ""
     },
     {
@@ -4665,7 +4665,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Rattler plays like a Virtus with much better handling and mobility, at the cost of a 20-round magazine that empties fast at 880 RPM. The recoil is very manageable and it 3-shots up close, almost like a high fire rate battle rifle. The .223 Rem conversion gets you those extra 10 bullets back.",
       "notes": ""
     },
     {
@@ -4696,7 +4696,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The FAMAS Commando is the shortened version of France's FAMAS bullpup. In Phantom Forces it's a PDW that unlocks at Rank 194 and fires at 1100 RPM, with a 4-hit body kill up close that becomes 6 at range and a 30-round magazine. It has one of the highest fire rates among PDWs.",
       "notes": ""
     },
     {
@@ -4727,7 +4727,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The QBU-88 is a Chinese bullpup marksman rifle that fires 5.8mm rounds. In Phantom Forces it's a DMR that is available from Rank 0 and fires at 520 RPM, with a 3-hit body kill at every range and a 10-round magazine. It has some of the best mobility among DMRs.",
       "notes": ""
     },
     {
@@ -4758,7 +4758,7 @@
       "previous_in_game_names": "MK11",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Mk 11 is Knight's Armament's 7.62mm semi-automatic sniper rifle, built on the SR-25 and used by U.S. forces. In Phantom Forces it's a DMR that unlocks at Rank 3 and fires at 480 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine. It has some of the slowest movement among DMRs.",
       "notes": ""
     },
     {
@@ -4789,7 +4789,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SKS is the Soviet semi-automatic carbine adopted in 1949, just before the AK took over. In Phantom Forces it's a DMR that unlocks at Rank 13 and fires at 570 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has some of the best mobility among DMRs.",
       "notes": ""
     },
     {
@@ -4820,7 +4820,7 @@
       "previous_in_game_names": "SL-8; VG-98",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SL8 is Heckler & Koch's civilian sporting rifle based on the G36. In Phantom Forces it's a DMR that unlocks at Rank 34 and fires at 670 RPM, with a 3-hit body kill up close that becomes 4 at range and a 30-round magazine. It has one of the biggest magazines among DMRs.",
       "notes": ""
     },
     {
@@ -4851,7 +4851,7 @@
       "previous_in_game_names": null,
       "historical_information": "The OTs-03 shortened Dragunov project originated in the Soviet period and was revived around 1991 for Russian internal affairs forces. Service dates are generally given from 1994.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The SVU is a Russian bullpup conversion of the Dragunov sniper rifle. In Phantom Forces it's a DMR that unlocks at Rank 38 and fires at 480 RPM, with a 2-hit body kill at every range and a 10-round magazine. It has some of the hardest-hitting rounds among DMRs.",
       "notes": ""
     },
     {
@@ -4882,7 +4882,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The VSS Vintorez is a Soviet integrally suppressed sniper rifle that fires 9x39mm. In Phantom Forces it's a DMR that unlocks at Rank 46 and fires at 700 RPM, with a 2-hit body kill at every range and a 10-round magazine. It has one of the highest fire rates among DMRs.",
       "notes": ""
     },
     {
@@ -4913,7 +4913,7 @@
       "previous_in_game_names": "MSG90",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MSG90 is Heckler & Koch's G3-based marksman rifle, a lighter and cheaper relative of the PSG1. In Phantom Forces it's a DMR that unlocks at Rank 59 and fires at 460 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine. It has some of the slowest movement among DMRs.",
       "notes": ""
     },
     {
@@ -4944,7 +4944,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M21 is the accurized M14 that U.S. Army snipers used from the Vietnam War onward. In Phantom Forces it's a DMR that unlocks at Rank 68 and fires at 400 RPM, with a 2-hit body kill up close that becomes 3 at range and a 10-round magazine. It has some of the hardest-hitting rounds among DMRs.",
       "notes": ""
     },
     {
@@ -4975,7 +4975,7 @@
       "previous_in_game_names": "BEOWULF TCR; BELERON TCR",
       "historical_information": "The TCR belongs to Alexander Arms' .50 Beowulf product family, which originated in 2001. A model-specific commercial introduction year is not confirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The NEOWULF TCR, formerly the Beleron TCR, hits for over 50 damage up close with a 1.30x torso and 2.00x headshot multiplier, so a headshot up close is a one-shot. It's good at long range and even with hipfire, but with only 7 rounds you do have to hit your shots.",
       "notes": ""
     },
     {
@@ -5006,7 +5006,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SA58 SPR is DS Arms' precision version of the FN FAL. In Phantom Forces it's a DMR that unlocks at Rank 78 and fires at 560 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine. It has some of the slowest movement among DMRs.",
       "notes": ""
     },
     {
@@ -5037,7 +5037,7 @@
       "previous_in_game_names": "SCAR SSR",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Mk 20 SSR is FN's sniper support version of the SCAR-H. In Phantom Forces it's a DMR that unlocks at Rank 85 and fires at 450 RPM, with a 2-hit body kill at every range and a 10-round magazine. It has some of the hardest-hitting rounds among DMRs.",
       "notes": ""
     },
     {
@@ -5068,7 +5068,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The R-10/22 is what the developers called fun but definitely not meta defining. It has 25 rounds with nonexistent recoil, and while body shots barely tickle, the 3.20x headshot multiplier rewards anyone who can hit heads. With hollow point ammo it even one-shots the head up close. Fun, but I wouldn't buy it.",
       "notes": ""
     },
     {
@@ -5099,7 +5099,7 @@
       "previous_in_game_names": null,
       "historical_information": "The civilian Saiga series originated in Soviet hunting-rifle development in the 1970s; later production rifles were exported from Russia in the 1990s. The precise game variant's introduction is not established.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The Saiga is Izhmash's semi-automatic, Kalashnikov-pattern civilian rifle. In Phantom Forces it's a DMR that unlocks at Rank 106 and fires at 480 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine.",
       "notes": ""
     },
     {
@@ -5130,7 +5130,7 @@
       "previous_in_game_names": null,
       "historical_information": "A speculative marksman-rifle derivative of the original AK-12 design. It is not the same model as the later real-world Chukavin sniper rifle.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's a DMR that unlocks at Rank 116 and fires at 700 RPM, with a 3-hit body kill at every range and a 20-round magazine. It has one of the highest fire rates among DMRs.",
       "notes": ""
     },
     {
@@ -5161,7 +5161,7 @@
       "previous_in_game_names": "BREN 2 PPS",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The BREN 2 PPS is the marksman version of CZ's BREN 2. In Phantom Forces it's a DMR that unlocks at Rank 135 and fires at 560 RPM, with a 2-hit body kill up close that becomes 3 at range and a 10-round magazine.",
       "notes": ""
     },
     {
@@ -5192,7 +5192,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AUG A3 M2 is a later variant of Steyr's AUG A3. In Phantom Forces it's a DMR that unlocks at Rank 156 and fires at 500 RPM, with a 30-round magazine. It has one of the biggest magazines among DMRs.",
       "notes": ""
     },
     {
@@ -5223,7 +5223,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Regulator is a close-range, high-damage DMR. A 650 fire rate and a 2.10x headshot multiplier mean a headshot plus one more hit kills well into long range, with surprisingly little recoil. It can't 2-shot the body and you shouldn't expect much from range, but it's one of the better DMRs you can prebuy.",
       "notes": ""
     },
     {
@@ -5254,7 +5254,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The G28 is Heckler & Koch's 7.62mm marksman rifle based on the HK417, adopted by the German Army. In Phantom Forces it's a DMR that unlocks at Rank 182 and fires at 490 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine. It has one of the slowest reloads among DMRs.",
       "notes": ""
     },
     {
@@ -5285,7 +5285,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MK12 SPR is technically a DMR, but it has almost perfect stats for a close-range battle rifle. It has semi and full-auto modes, and its 1.15x torso and 1.80x headshot multipliers give it a 2-shot to the head and a 3-shot to the body. Full auto kicks a lot harder, but I think most people will run it like a battle rifle anyway.",
       "notes": ""
     },
     {
@@ -5309,14 +5309,14 @@
       "limb_mult": "1.00x",
       "penetration": null,
       "fire_modes": "Auto",
-      "country_of_origin": "Denmark",
+      "country_of_origin": "Canada",
       "year_introduced": 2004,
       "weapon_family": "AR-15 / M16",
       "real_world_designation": "Colt Canada Light Support Weapon (LSV M/04)",
       "previous_in_game_names": "COLT LMG",
       "historical_information": "The Danish LSV M/04 (Let Støttevåben) was manufactured by Colt Canada and adopted in Denmark in 2004.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The LSV M/04, the old Colt LMG, is a perfect starter LMG. Great penetration and suppression, 60 rounds at 700 RPM and 35 damage up close make it strong, though the reload is slow and the hipfire and movement are weak when you're not aiming. It has some of the best attachment potential of any LMG.",
       "notes": ""
     },
     {
@@ -5347,7 +5347,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M249 SAW is the U.S. military's version of FN's Minimi light machine gun. In Phantom Forces it's an LMG that is available from Rank 0 and fires at 850 RPM, with a 4-hit body kill up close that becomes 6 at range and a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -5378,7 +5378,7 @@
       "previous_in_game_names": "M60",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M60E6 has been terrorizing lobbies for about as long as the game has existed. It's basically a fully automatic battle rifle with 100 rounds: 40 damage and a 1.10x torso multiplier give it a 3-shot up close and a 4-hit kill at every range, plus solid penetration. You have to drag this hunk of metal around, since the reload, walk speed and ADS are all slow, but at Rank 19 it's hard to beat.",
       "notes": ""
     },
     {
@@ -5409,7 +5409,7 @@
       "previous_in_game_names": "AUG HBAR",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AUG HBAR is the heavy-barrel squad automatic version of the Steyr AUG. In Phantom Forces it's an LMG that unlocks at Rank 27 and fires at 730 RPM, with a 4-hit body kill up close that becomes 5 at range and a 42-round magazine. It has one of the fastest muzzle velocities among LMGs.",
       "notes": ""
     },
     {
@@ -5440,7 +5440,7 @@
       "previous_in_game_names": "MG36; MG91",
       "historical_information": "The German government ordered the MG36 in July 1995, but a subsequent contract change meant that the original MG36 order was not fulfilled as planned.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MG36 is the light support version of the G36, with a heavier barrel and a drum magazine. In Phantom Forces it's an LMG that unlocks at Rank 33 and fires at 750 RPM, with a 4-hit body kill up close that becomes 5 at range and a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -5471,7 +5471,7 @@
       "previous_in_game_names": null,
       "historical_information": "A speculative light-machine-gun variant of the original AK-12 prototype. The game model should not be assigned the introduction date of the later production RPK-16.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's an LMG that unlocks at Rank 37 and fires at 700 RPM, with a 4-hit body kill up close that becomes 5 at range and a 45-round magazine. It has some of the best mobility among LMGs.",
       "notes": ""
     },
     {
@@ -5502,7 +5502,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The L86 is the long-barreled light support weapon of the British SA80 family. In Phantom Forces it's an LMG that unlocks at Rank 43 and fires at 750 RPM, with a 3-hit body kill up close that becomes 5 at range and a 30-round magazine. It has one of the fastest muzzle velocities among LMGs.",
       "notes": ""
     },
     {
@@ -5533,7 +5533,7 @@
       "previous_in_game_names": null,
       "historical_information": "A semi-fictional AK-12 variant with inspiration from experimental Kalashnikov designs. Its exact game configuration has no established real-world service introduction.",
       "in_game_notes": null,
-      "description": null,
+      "description": "In Phantom Forces it's an LMG that unlocks at Rank 44 and fires at 850 RPM, with a 4-hit body kill up close that becomes 6 at range and a 95-round magazine.",
       "notes": ""
     },
     {
@@ -5564,7 +5564,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The RPK is the Soviet light machine gun version of the AKM, with a longer, heavier barrel. In Phantom Forces it's an LMG that unlocks at Rank 54 and fires at 600 RPM, with a 3-hit body kill up close that becomes 4 at range and a 40-round magazine. It has some of the best mobility among LMGs.",
       "notes": ""
     },
     {
@@ -5595,7 +5595,7 @@
       "previous_in_game_names": "HK21E",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The HK21E is Heckler & Koch's belt-fed machine gun built on the G3 design. In Phantom Forces it's an LMG that unlocks at Rank 67 and fires at 800 RPM, with a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -5626,7 +5626,7 @@
       "previous_in_game_names": "SCAR HAMR",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The FN HAMR was FN's SCAR-based entry for the U.S. Marine Corps automatic rifle program. In Phantom Forces it's an LMG that unlocks at Rank 72 and fires at 550 RPM, with a 3-hit body kill up close that becomes 4 at range and a 50-round magazine.",
       "notes": ""
     },
     {
@@ -5657,7 +5657,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The RPK-74 is the 5.45mm light machine gun version of the AK-74. In Phantom Forces it's an LMG that unlocks at Rank 88 and fires at 600 RPM, with a 3-hit body kill up close that becomes 5 at range and a 45-round magazine. It has some of the best mobility among LMGs.",
       "notes": ""
     },
     {
@@ -5688,7 +5688,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The QJB-95 is the light support version of China's QBZ-95 bullpup. In Phantom Forces it's an LMG that unlocks at Rank 95 and fires at 650 RPM, with a 75-round magazine. It has one of the fastest muzzle velocities among LMGs.",
       "notes": ""
     },
     {
@@ -5719,7 +5719,7 @@
       "previous_in_game_names": null,
       "historical_information": "The Kampfwertsteigerung (combat effectiveness upgrade) of the German MG3 was publicly documented in 2014; the date of formal service introduction is not established.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MG3KWS is an upgraded version of Germany's MG3, itself a descendant of the World War II MG 42. In Phantom Forces it's an LMG that unlocks at Rank 101 and fires at 1000 RPM, with a 3-hit body kill up close that becomes 4 at range and a 50-round magazine. It has one of the highest fire rates among LMGs.",
       "notes": ""
     },
     {
@@ -5750,7 +5750,7 @@
       "previous_in_game_names": null,
       "historical_information": "FN developed heavy-barrel variants of the FAL during the Cold War, including the 50.41 and 50.42. The 50.41's exact first introduction year remains uncertain.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The FALO is the heavy-barrel squad automatic version of FN's FAL. In Phantom Forces it's an LMG that unlocks at Rank 109 and fires at 730 RPM, with a 3-hit body kill up close that becomes 4 at range and a 30-round magazine.",
       "notes": ""
     },
     {
@@ -5775,13 +5775,13 @@
       "penetration": null,
       "fire_modes": "Auto",
       "country_of_origin": "United States",
-      "year_introduced": 1940,
+      "year_introduced": 1938,
       "weapon_family": "Browning BAR",
       "real_world_designation": "Browning M1918A2",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M1918A2 Browning Automatic Rifle served U.S. squads through World War II and Korea. In Phantom Forces it's an LMG that unlocks at Rank 118 and fires at 500 RPM, with a 2-hit body kill up close that becomes 3 at range and a 20-round magazine. It has some of the hardest-hitting rounds among LMGs.",
       "notes": ""
     },
     {
@@ -5812,7 +5812,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M27 IAR is a Heckler & Koch HK416 variant adopted by the U.S. Marine Corps as an automatic rifle. In Phantom Forces it's an LMG that unlocks at Rank 127 and fires at 780 RPM, with a 4-hit body kill up close that becomes 5 at range and a 30-round magazine. It has some of the best mobility among LMGs.",
       "notes": ""
     },
     {
@@ -5843,7 +5843,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The RPK-16 is Kalashnikov's light machine gun based on the AK-12. In Phantom Forces it's an LMG that unlocks at Rank 151 and fires at 700 RPM, with a 4-hit body kill up close that becomes 5 at range and a 95-round magazine.",
       "notes": ""
     },
     {
@@ -5874,7 +5874,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PKP Pecheneg is a modernized Russian PKM with a forced-air cooled barrel. In Phantom Forces it's an LMG that unlocks at Rank 161 and fires at 800 RPM, with a 3-hit body kill up close that becomes 4 at range and a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -5905,7 +5905,7 @@
       "previous_in_game_names": null,
       "historical_information": "Developed at Gorenje in Velenje, then part of Yugoslavia, under Bogdan Ambrožič. The design drew on the American-180 and was presented publicly in October 1989.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The MGV-176 is a Yugoslav .22 caliber gun with a huge pan magazine, based on the American-180. In Phantom Forces it's an LMG that unlocks at Rank 176 and fires at 1450 RPM, with a 7-hit body kill up close that becomes 9 at range and a 161-round magazine. It has one of the highest fire rates among LMGs.",
       "notes": ""
     },
     {
@@ -5936,7 +5936,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PKM is the modernized Soviet PK general-purpose machine gun. In Phantom Forces it's an LMG that unlocks at Rank 186 and fires at 600 RPM, with a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -5967,7 +5967,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Stoner 96 is the big dog of American LMGs, protecting liberty from across the map. 100 rounds with torso and headshot multipliers and a 3,050 muzzle velocity clearly demonstrate the patriotic spirit.",
       "notes": ""
     },
     {
@@ -5998,7 +5998,7 @@
       "previous_in_game_names": null,
       "historical_information": "The Barsuk was developed in the early 1990s as a modernization of the PKM. A precise first service or production year remains unconfirmed.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AEK-999 Barsuk is a Russian upgrade of the PKM from Kovrov. In Phantom Forces it's an LMG that unlocks at Rank 222 and fires at 650 RPM, with a 3-hit body kill up close that becomes 4 at range and a 100-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -6029,7 +6029,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The ChainSAW is a compact, belt-fed Knight's Armament machine gun based on the Stoner LMG. In Phantom Forces it's an LMG that unlocks at Rank 226 and fires at 600 RPM, with a 200-round magazine. It has one of the biggest magazines among LMGs.",
       "notes": ""
     },
     {
@@ -6060,7 +6060,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The MG 42 was Germany's World War II machine gun, famous for its extremely high rate of fire. In Phantom Forces it's an LMG that unlocks at Rank 242 and fires at 1200 RPM, with a 3-hit body kill up close that becomes 4 at range and a 50-round magazine. It has one of the highest fire rates among LMGs.",
       "notes": ""
     },
     {
@@ -6091,7 +6091,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The REAPR-338 fires massive .338 Norma Magnum rounds, though calling it an LMG is generous with only 20 rounds on the belt. It 2-shots anywhere up close at 500 RPM and even one-shots the head at short range, and the recoil isn't bad for what it is. The big downside is the 5.79 second reload, so conserve your bullets.",
       "notes": ""
     },
     {
@@ -6117,12 +6117,12 @@
       "fire_modes": "Auto",
       "country_of_origin": "Russia",
       "year_introduced": null,
-      "weapon_family": null,
+      "weapon_family": "KORD",
       "real_world_designation": "6P62",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The KORD is a Russian 12.7mm heavy machine gun. In Phantom Forces it's an LMG that unlocks at Rank 362 and fires at 400 RPM, with a one-shot to the body up close that becomes a 2-hit kill at range and a 14-round magazine. It has some of the hardest-hitting rounds among LMGs.",
       "notes": ""
     },
     {
@@ -6153,7 +6153,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Intervention is a Rank 0 starter that's still one of the best snipers in the game. It has the longest one-shot body range of the traditional bolt-actions, 4.00 studs of penetration and a generous 7-round magazine. It's heavy and slow to aim, so it shines at mid to long range, but a CQB barrel and removed stock turn it into a fun-sized one-shot brick. And please, don't prebuy the BFG.",
       "notes": ""
     },
     {
@@ -6184,7 +6184,7 @@
       "previous_in_game_names": "Remington 700",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Remington Model 700 is one of the most popular bolt-action rifles ever made, and the base of the U.S. M24 and M40. In Phantom Forces it's a sniper rifle that unlocks at Rank 12 and fires at 50 RPM, and it one-shots the body up close.",
       "notes": ""
     },
     {
@@ -6215,7 +6215,7 @@
       "previous_in_game_names": null,
       "historical_information": "Chinese precision rifle associated with the QBU-141 designation. Earlier CS/LR3 examples were documented in competitive use by 2011; the exact adoption year is uncertain.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The CS/LR-3 is a Chinese bolt-action sniper rifle. In Phantom Forces it's a sniper rifle that unlocks at Rank 26 and fires at 75 RPM, and it one-shots the body up close. It has one of the biggest magazines among sniper rifles.",
       "notes": ""
     },
     {
@@ -6246,7 +6246,7 @@
       "previous_in_game_names": null,
       "historical_information": "A suppressed member of Accuracy International's Arctic Warfare family. The exact AWS introduction date should not be inferred from the date of the original AW rifle.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The AWS is Accuracy International's suppressed version of its Arctic Warfare rifle. In Phantom Forces it's a sniper rifle that unlocks at Rank 41 and fires at 69 RPM, and it one-shots the body up close. It has one of the biggest magazines among sniper rifles.",
       "notes": ""
     },
     {
@@ -6272,12 +6272,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "United States",
       "year_introduced": 2000,
-      "weapon_family": null,
+      "weapon_family": "Serbu BFG-50",
       "real_world_designation": "Serbu BFG-50",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Serbu BFG-50 is a single-shot .50 BMG rifle from the U.S. maker Serbu Firearms. In Phantom Forces it's a sniper rifle that unlocks at Rank 65 and fires at 20 RPM, and it one-shots the body at every range. It has some of the hardest-hitting rounds among sniper rifles.",
       "notes": ""
     },
     {
@@ -6308,7 +6308,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The AWM is as vanilla a sniper as you can ask for, one-shotting the body out to about 100 studs with a standard bolt and sitting above average in almost every stat. Throw on .308 Win and it becomes the AWP, with a deeper magazine and a much faster bolt.",
       "notes": ""
     },
     {
@@ -6339,7 +6339,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The TRG-42 is a consistent, safe bet for one-shots to the body up close, with a fire rate that can feel slow when the cycle animation just keeps going. The TRG-22 Kit conversion speeds it up and doubles the magazine to 10 rounds, if that slower bolt gets in the way of your fun.",
       "notes": ""
     },
     {
@@ -6370,7 +6370,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Mosin Nagant is the original high-speed, mobility-focused sniper, with one of the highest skill ceilings in the class. It has consistent damage at every range, great bullet performance, fire rate and handling, and its 1.8x irons cycle each round automatically. Once you learn to hit headshots and jump around fast, it's an absolute beast at close to mid range.",
       "notes": ""
     },
     {
@@ -6401,7 +6401,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The SVDS is the folding-stock version of the Dragunov sniper rifle. In Phantom Forces it's a sniper rifle that unlocks at Rank 104 and fires at 300 dropping to 200 RPM, with a 10-round magazine. It has one of the highest fire rates among sniper rifles.",
       "notes": ""
     },
     {
@@ -6432,7 +6432,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M110A1 CSASS is the strongest of the semi-automatic snipers in my opinion. It 2-shots the body at any range and fires far faster than the bolt-actions, so you can delete enemies disturbingly fast with a bigger margin for error. It kicks at range, but the handling is efficient, the reload is brief and there aren't any glaring downsides.",
       "notes": ""
     },
     {
@@ -6463,7 +6463,7 @@
       "previous_in_game_names": null,
       "historical_information": "A member of the Chinese CS/LR4 precision rifle series. The A variant was documented in competitive use in 2016, but its first introduction date remains uncertain.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The CS/LR-4A is a Chinese bolt-action precision rifle. In Phantom Forces it's a sniper rifle that unlocks at Rank 117 and fires at 55 RPM, and it one-shots the body up close. It has one of the quickest reloads among sniper rifles.",
       "notes": ""
     },
     {
@@ -6494,7 +6494,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Fix looks like it was put together from IKEA blueprints, but it's beyond broken. Past 50 studs every bullet one-taps the body, it fires faster than most bolt-actions, and the handling is mind boggling for a sniper, with a standard 14 walk speed. The catch is the 1,050 muzzle velocity, so you have to lead your shots, but once you get used to it you can't put it down.",
       "notes": ""
     },
     {
@@ -6525,7 +6525,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M1903, also known as the Springfield, is like the Mosin Nagant with almost every stat increased except fire rate, and no sweet spots. It's a guaranteed one-shot to the torso up close, the damage falloff is gentle, and the mobility is absurdly good. The Communists just got outclassed.",
       "notes": ""
     },
     {
@@ -6556,7 +6556,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The K14 is a South Korean bolt-action sniper rifle made by S&T Motiv. In Phantom Forces it's a sniper rifle that unlocks at Rank 138 and fires at 78 RPM, with a 2-hit body kill and a one-shot to the head up close. It has one of the biggest magazines among sniper rifles.",
       "notes": ""
     },
     {
@@ -6587,7 +6587,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The RCS-10/22 is the sniper rifle version of the R-10/22, with a polymer frame and a 10-round magazine at a very high fire rate for a sniper. Headshots hit hard, but body shots at range take 7 hits. Fun to mess around with, but it won't be in my regular rotation.",
       "notes": ""
     },
     {
@@ -6613,12 +6613,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "France",
       "year_introduced": 1995,
-      "weapon_family": null,
+      "weapon_family": "PGM Hécate",
       "real_world_designation": "PGM Hécate II",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The PGM Hécate II is the French Army's .50 caliber anti-materiel rifle. In Phantom Forces it's a sniper rifle that unlocks at Rank 150 and fires at 28 RPM, and it one-shots the body at every range. It has one of the slowest reloads among sniper rifles.",
       "notes": ""
     },
     {
@@ -6649,7 +6649,7 @@
       "previous_in_game_names": null,
       "historical_information": "Grünig + Elmiger Swiss sporting target rifle known as the Future Target FT300. A precise date of initial commercial introduction has not been established.",
       "in_game_notes": null,
-      "description": null,
+      "description": "The FT300 is a Swiss single-shot precision target rifle from Grünig & Elmiger. In Phantom Forces it's a sniper rifle that unlocks at Rank 160 and fires at 35 RPM, with a 2-hit body kill and a one-shot to the head up close. It has one of the quickest reloads among sniper rifles.",
       "notes": ""
     },
     {
@@ -6680,7 +6680,7 @@
       "previous_in_game_names": "M107",
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The M82A1 is a .50 cal with a 300 fire rate and a 10-round magazine, so naturally not every bullet one-shots. It follows a sweet spot chart: it can't one-shot the body up close, but it does further out, and a headshot always kills. The handling and recoil are rough, but every bullet carries huge penetration and suppression.",
       "notes": ""
     },
     {
@@ -6711,7 +6711,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Ballista is a multi-caliber bolt-action rifle developed by Unique Alpine and FN. In Phantom Forces it's a sniper rifle that unlocks at Rank 180 and fires at 40 RPM, and it one-shots the body up close.",
       "notes": ""
     },
     {
@@ -6737,12 +6737,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "Austria",
       "year_introduced": 1998,
-      "weapon_family": null,
+      "weapon_family": "Steyr Scout",
       "real_world_designation": "Steyr Scout",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Scout Rifle has a deep magazine and one of the fastest bolt actions in the class. It doesn't have much killing power unless you consistently tap heads with its 3.50x headshot multiplier, but the movement is amazing.",
       "notes": ""
     },
     {
@@ -6768,12 +6768,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "West Germany",
       "year_introduced": 1982,
-      "weapon_family": null,
+      "weapon_family": "Walther WA 2000",
       "real_world_designation": "Walther WA 2000",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The WA2000 is a perennial favorite of mine: a semi-automatic sniper with an insane fire rate for its class, easy recoil and a one-shot to the body up close. Mobility is its biggest issue, and at Rank 200 the M110A1 CSASS edges it out, but it's still a joy to use.",
       "notes": ""
     },
     {
@@ -6799,12 +6799,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "Canada",
       "year_introduced": 2005,
-      "weapon_family": null,
+      "weapon_family": "PGW Timberwolf",
       "real_world_designation": "C14 Timberwolf Medium Range Sniper Weapon System (MRSWS)",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The Timberwolf is a .338 Lapua sniper with a sweet spot damage chart and an unusually long one-shot torso window, which the hunting or precision barrels can shift. It fires fast for its caliber and carries 4.20 studs of penetration. It can't one-shot up close and the handling is clunky, so it's clearly good, but it doesn't quite justify the Rank 210 unlock.",
       "notes": ""
     },
     {
@@ -6830,12 +6830,12 @@
       "fire_modes": "Semi",
       "country_of_origin": "South Africa",
       "year_introduced": 1998,
-      "weapon_family": null,
+      "weapon_family": "Denel NTW",
       "real_world_designation": "Denel NTW-20",
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The NTW-20 is Denel's 20mm anti-materiel rifle from South Africa, and it one-shots anything it touches. It's also the slowest gun in the game, with a base walk speed of 10 when most guns sit at 14, and a heavy barrel drags it down even further if you'd like to spend the whole round walking to the hill.",
       "notes": ""
     },
     {
@@ -6866,7 +6866,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The DSR-50 is a German .50 BMG bullpup sniper rifle from DSR-Precision. In Phantom Forces it's a sniper rifle that unlocks at Rank 230 and fires at 35 RPM, and it one-shots the body at every range.",
       "notes": ""
     },
     {
@@ -6897,7 +6897,7 @@
       "previous_in_game_names": null,
       "historical_information": null,
       "in_game_notes": null,
-      "description": null,
+      "description": "The VKS is a Russian suppressed bolt-action rifle that fires a huge 12.7x55mm subsonic round. In Phantom Forces it's a sniper rifle that unlocks at Rank 250 and fires at 55 RPM, and it one-shots the body at every range. It has some of the hardest-hitting rounds among sniper rifles.",
       "notes": ""
     }
   ]

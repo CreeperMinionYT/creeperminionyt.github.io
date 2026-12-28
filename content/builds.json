@@ -82,7 +82,10 @@
       },
       "range_note": "Full damage to 59 studs, minimum from 189.",
       "theme": "low-recoil",
-      "video": "top5-low-rank-guns"
+      "video": "top5-low-rank-guns",
+      "tags": [
+        "stealth"
+      ]
     },
     {
       "weapon": "model870",
@@ -105,7 +108,10 @@
         "damage"
       ],
       "theme": "ttk",
-      "video": "top5-low-rank-guns"
+      "video": "top5-low-rank-guns",
+      "tags": [
+        "cqb"
+      ]
     },
     {
       "weapon": "msbsc",
