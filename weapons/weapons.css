@@ -545,3 +545,34 @@ a.wp-vhead:hover strong,a.wp-vhead:focus-visible strong{color:#d9bcff}
 @media (max-width:860px){.wp-vgroup .wp-build-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.wp-vgroup .wp-build-grid{grid-template-columns:minmax(0,1fr)}.wp-vgroup .wp-build-art{height:120px}}
 .wp-profile-build+.wp-profile-build{margin-top:20px;padding-top:18px;border-top:1px solid #2d405a}
+
+/* /builds/: one tile per video, linking to that video's own builds page. */
+.wp-vtile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.wp-vtile{display:flex;flex-direction:column;overflow:hidden;border:1px solid #425a75;border-radius:10px;background:#132237;color:#fff;text-decoration:none;transition:border-color .15s,transform .15s}
+.wp-vtile[hidden]{display:none}
+.wp-vtile:hover,.wp-vtile:focus-visible{border-color:var(--wp-purple);transform:translateY(-2px)}
+.wp-vtile-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 45%,#34496a,#1b2f48 40%,#101d30 82%)}
+.wp-vtile-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wp-vtile-gun img{object-fit:contain;padding:9% 12% 16%;filter:drop-shadow(0 10px 10px #0009)}
+.wp-vtile-art b{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:999px;background:rgba(10,16,28,.85);border:1px solid #6a5394;font-size:10px;letter-spacing:.1em;color:#e0bbff}
+.wp-vtile-art::after{content:"▶";position:absolute;right:10px;bottom:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(196,48,43,.95);font-size:11px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.wp-vtile-text{display:flex;flex-direction:column;gap:5px;padding:11px 12px 13px;flex:1}
+.wp-vtile-text small{font-size:9px;font-weight:900;letter-spacing:.14em;color:#7ccde1}
+.wp-vtile-short .wp-vtile-text small{color:#ff9d5c}
+.wp-vtile-text strong{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.wp-vtile-text em{margin-top:auto;font-style:normal;font-size:11px;color:#a9bfd6}
+@media (max-width:1150px){.wp-vtile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.wp-vtile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.wp-vtile-grid{gap:10px}.wp-vtile-text strong{font-size:13px}}
+/* /builds/<video>/ hero */
+.wp-vpage-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:18px;padding:22px;border:1px solid #4b4f7a;border-radius:14px;background:radial-gradient(ellipse 60% 90% at 85% 40%,rgba(184,112,255,.22),transparent 70%),linear-gradient(110deg,#1d2c46,#121b2e)}
+.wp-vpage-art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid #4a6585;background:linear-gradient(135deg,#2b2245,#173148)}
+.wp-vpage-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wp-vpage-art b{position:relative;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(196,48,43,.95);font-size:22px;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.55);transition:transform .15s}
+.wp-vpage-art:hover b{transform:scale(1.08)}
+.wp-vpage-copy h1{margin:10px 0 0;font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere}
+.wp-vpage-copy>p:not(.wp-kicker){color:#b8c9da;line-height:1.6;font-size:14px;margin:12px 0 0}
+.wp-vpage-copy .wp-hero-links{margin-top:18px}
+.wp-vgroup-page{margin-top:14px}
+@media (max-width:760px){.wp-vpage-hero{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}}
+@media (max-width:520px){.wp-vtile-art b{left:7px;bottom:7px;padding:3px 7px;font-size:8.5px}.wp-vtile-art::after{right:7px;bottom:7px;width:24px;height:24px;font-size:9px}}

@@ -152,6 +152,7 @@
   const cats = [...document.querySelectorAll('.wp-acat')];
   const videoBuilds = [...document.querySelectorAll('.wp-build[data-theme]')];
   const groups = [...document.querySelectorAll('.wp-vgroup')];
+  const tiles = [...document.querySelectorAll('.wp-vtile[data-theme]')];
   const count = document.getElementById('wp-abuild-count');
   const none = document.getElementById('wp-abuild-noresult');
   const defaultOpen = new Set(cats.filter(c => c.open));
@@ -180,6 +181,7 @@
     }
     for (const card of videoBuilds) card.hidden = !themeOk(card.dataset.theme);
     for (const group of groups) group.hidden = !group.querySelector('.wp-build:not([hidden])');
+    for (const tile of tiles) tile.hidden = !themeOk(tile.dataset.theme);
     if (count) count.textContent = shown + (shown === 1 ? ' GUN' : ' GUNS');
     if (none) none.hidden = shown > 0;
   };

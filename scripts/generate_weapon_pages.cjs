@@ -40,5 +40,17 @@ for(const id of oldIds){
    }
  }
 }
+// Same for video build pages that are no longer in the Videos tab.
+let oldPages=[];
+try{oldPages=JSON.parse(fs.readFileSync(path.join(ROOT,'builds','manifest.json'),'utf8')).video_pages||[];}catch{}
+const currentPages=new Set(JSON.parse(pages['builds/manifest.json']).video_pages);
+for(const slug of oldPages){
+ if(currentPages.has(slug)||!/^[a-z0-9][a-z0-9-]{1,79}$/.test(slug))continue;
+ const target=path.join(ROOT,'builds',slug,'index.html');
+ if(fs.existsSync(target)){
+   drift++;
+   if(!check){fs.unlinkSync(target);try{fs.rmdirSync(path.dirname(target));}catch{}}
+ }
+}
 console.log((check?'Checked':'Generated')+' '+current.size+' weapon profiles. Files needing updates: '+drift);
 if(check&&drift)process.exitCode=1;

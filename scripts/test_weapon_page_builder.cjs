@@ -85,7 +85,9 @@ assert.ok(tagged['builds/index.html'].includes('data-theme="low-recoil stealth w
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'ttk',tags:['speedy'],slots:{}}]}]}),/Unknown build theme speedy/);
 const vsrc={videos:[{id:'guide',title:'Guide',url:'',weapons:['example'],thumbnail:'/assets/thumbnails/videos/guide.webp'}]};
 const vb=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},vsrc,{builds:[{...build,theme:'ttk',video:'guide'}]});
-assert.ok(vb['builds/index.html'].includes('https://www.youtube.com/@creeper_minion/videos')&&vb['builds/index.html'].includes('/assets/thumbnails/videos/guide.webp'));
+assert.ok(vb['builds/index.html'].includes('href="/builds/guide/"')&&vb['builds/index.html'].includes('/assets/thumbnails/videos/guide.webp'),'Builds page links each video to its own page');
+assert.ok(vb['builds/guide/index.html'].includes('https://www.youtube.com/@creeper_minion/videos')&&vb['builds/guide/index.html'].includes('<h1>Guide</h1>')&&vb['sitemap.xml'].includes('/builds/guide/'),'Video builds page');
+assert.deepEqual(JSON.parse(vb['builds/manifest.json']).video_pages,['guide']);
 const vb2=generateSite({weapons:[w]},{weapons:[]},{videos:[{...vsrc.videos[0],url:'https://youtu.be/abcdefghijk'}]},{builds:[{...build,video:'guide'}]});
 assert.ok(vb2['weapons/example/index.html'].includes('href="https://youtu.be/abcdefghijk"'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},vsrc,{builds:[{...build,video:'nope'}]}),/Unknown video nope/);
@@ -111,9 +113,10 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  const vs={videos:[{id:'gun-short',title:'Example Build',url:'https://www.youtube.com/shorts/AbCdEfGhIj0',weapons:['example']},{id:'long',title:'Long <video>',url:'https://www.youtube.com/watch?v=ZyXwVuTsRq1',weapons:['example']}]};
  const site=generateSite({weapons:[{...w,max_damage:30,min_damage:24,magazine_size:30}]},{weapons:[]},vs,{builds:[{weapon:'example',slots,stats:{},video:'long'},{weapon:'example',slots:{...slots,ammo:'Hollow Point'},stats:{},video:'gun-short'}]});
  const page=site['builds/index.html'],prof=site['weapons/example/index.html'];
- assert.ok(page.includes('id="example"')&&page.includes('id="example-2"'),'Second build of a gun gets its own anchor');
- assert.ok(page.indexOf('Example Build')<page.indexOf('Long &lt;video&gt;'),'Video groups follow the Videos tab order');
- assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-build-vthumb')&&page.includes('wp-vhead-short')&&page.includes('FROM THE SHORT · 1 BUILD'),'Each card links its video with a thumbnail');
+ const sp=site['builds/gun-short/index.html'];
+ assert.ok(sp.includes('id="example-2"')&&site['builds/long/index.html'].includes('id="example"'),'Second build of a gun gets its own anchor');
+ assert.ok(page.indexOf('Example Build')<page.indexOf('Long &lt;video&gt;'),'Video tiles follow the Videos tab order');
+ assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-vtile-short')&&sp.includes('CREEPERMINION SHORT · 1 BUILD')&&sp.includes('More video builds')&&sp.includes('href="/builds/long/"'),'Video tiles and their pages');
  assert.ok(!page.includes('undefined'),'No missing values on the page');
- assert.ok(prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
+ assert.ok(prof.includes('href="/builds/long/#example"')&&prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
 }
