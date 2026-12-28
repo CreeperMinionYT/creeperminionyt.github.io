@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Refresh the wide homepage card from the channel's Videos playlist.
+"""Refresh the wide homepage card from the channel's Videos playlist, and keep an archive of
+every upload seen (uploads) for the Videos page and the gun pages.
 The two vertical Shorts are curated in content/latest-videos.json.
 """
 import datetime as dt
@@ -61,15 +62,29 @@ def latest_feed_items():
     return entries
 
 
+ARCHIVE_LIMIT = 400
+
+
+def merge_uploads(previous, entries):
+    """Keep every upload seen so far. The feed only lists the latest 15, so the archive grows over time."""
+    seen = {}
+    for item in list(previous or []) + entries:
+        if VIDEO_ID.fullmatch(str(item.get('id', ''))) and item.get('title'):
+            seen[item['id']] = {'id': item['id'], 'title': item['title'], 'published': item.get('published', '')}
+    return sorted(seen.values(), key=lambda e: e['published'], reverse=True)[:ARCHIVE_LIMIT]
+
+
 def refresh(previous):
-    latest = latest_feed_items()[0]
+    entries = latest_feed_items()
+    latest = entries[0]
     updated = dict(previous)
+    updated['uploads'] = merge_uploads(previous.get('uploads'), entries)
     updated['channel_id'] = CHANNEL_ID
     updated['featured'] = {'id': latest['id'], 'title': latest['title'], 'type': 'video'}
     updated['source'] = 'youtube-videos-playlist; shorts-pinned'
 
     # Don't commit or redeploy when nothing changed (including the timestamp).
-    comparable = ('featured', 'shorts', 'source', 'channel_id')
+    comparable = ('featured', 'shorts', 'source', 'channel_id', 'uploads')
     if all(updated.get(k) == previous.get(k) for k in comparable):
         print('Video data unchanged; no write needed')
         return

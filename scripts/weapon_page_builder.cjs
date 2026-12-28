@@ -21,7 +21,7 @@ function shotsToKill(w){
 }
 
 const SITE='https://creeperminion.com';
-const CORE=['/','/builds/','/ranks/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
+const CORE=['/','/builds/','/ranks/','/videos/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=x=>x===null||x===undefined||String(x).trim()===''?'—':String(x);
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -56,6 +56,7 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  (directory?'':'<link rel="stylesheet" href="/weapons/profile-panels.css">\n')+
  '<script src="/sidebar.js" defer></script>\n'+
  '<script src="/weapons/library.js" defer></script>\n'+
+ '<script src="/weapons/channel-videos.js" defer></script>\n'+
  '</head><body class="wp-page"><div class="wp-shell">'+
  '<header class="wp-top"><a class="wp-brand" href="/">CREEPER<span>MINION</span></a><a class="wp-toplink" href="/statistics/">WEAPON STATISTICS ↗</a></header>\n'+
  '<nav class="wp-crumb" aria-label="Breadcrumb">'+
@@ -312,7 +313,12 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
  classRanks(w,all);
- const content=hero+overviewSection(w)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+details(w,originHTML)+
+ // Filled in the browser from the channel feed: videos naming this gun, then a subscribe prompt.
+ const matchIds=[w.id,...String(w.previous_in_game_names||'').split(/[;,]/).map(nameId)].filter(Boolean);
+ const channelHTML='<section class="wp-section" id="wp-channel" hidden data-name="'+e(w.weapon)+'" data-match="'+e([...new Set(matchIds)].join(' '))+'">'+
+  '<div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION VIDEOS</p><h2>'+e(w.weapon)+' on the channel</h2></div><a href="/videos/">ALL VIDEOS ↗</a></div>'+
+  '<div class="cm-vgrid"></div></section>';
+ const content=hero+overviewSection(w)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+channelHTML+details(w,originHTML)+
  related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
@@ -321,6 +327,20 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  return wrap(w.weapon+' Phantom Forces Stats, Tier & Unlock | CreeperMinion',description,href(w),img,w.weapon,content);
 }
 
+// /videos/: every channel upload from content/latest-videos.json, rendered in the browser so it stays
+// current between page builds. The gun list lets each video link to the guns its title names.
+function makeVideos(all){
+ const guns=all.map(w=>[w.id,w.weapon,...String(w.previous_in_game_names||'').split(/[;,]/).map(nameId).filter(Boolean)]);
+ const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / VIDEOS</p>'+
+  '<h1>CHANNEL <em>VIDEOS</em></h1><p>Every CreeperMinion upload, newest first. Each video links to the guns it covers, so you can jump straight to their stats and builds.</p>'+
+  '<div class="wp-hero-links"><a class="wp-primary-button" href="https://www.youtube.com/@creeper_minion?sub_confirmation=1" target="_blank" rel="noopener noreferrer">SUBSCRIBE ON YOUTUBE ↗</a>'+
+  '<a class="wp-secondary-button" href="/builds/">SEE THE BUILDS</a></div></section>'+
+  '<section class="wp-library-section" id="cm-videos"><div class="wp-library-tools"><label for="cm-video-search">SEARCH VIDEOS</label>'+
+  '<input id="cm-video-search" type="search" placeholder="Gun or video name" autocomplete="off"><span class="cm-vcount"></span></div>'+
+  '<div class="cm-vgrid cm-vgrid-page"></div></section>'+
+  '<script type="application/json" id="cm-guns">'+JSON.stringify(guns).replace(/</g,'\\u003c')+'</script>';
+ return wrap('CreeperMinion Phantom Forces Videos: Builds, Tier Lists and Reviews','Every CreeperMinion Phantom Forces video, with links to the stats and builds of each gun it covers.','/videos/','/assets/resources/share-card.jpg','Videos',body,true);
+}
 // /ranks/: what a player can use at their rank. Static list, filtered by weapons/library.js.
 const TIER_ORDER={S:0,A:1,B:2,C:3,D:4,F:5};
 function makeRanks(all){
@@ -397,6 +417,7 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  for(const b of builds){themesOf(b).forEach(themePill);if(b.video&&!vids.has(b.video))throw new Error('Unknown video '+b.video+' in builds.json');}
  files['builds/index.html']=makeBuilds(builds,all,alt,videoSource);
  files['ranks/index.html']=makeRanks(all);
+ files['videos/index.html']=makeVideos(all);
  for(const w of all){const build=builds.find(b=>b.weapon===w.id);
   files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),build,(w.slot==='Secondary'?(alt?.secondaries||[]).filter(g=>nameId(g.name)===w.id):(alt?.primaries||[]).filter(g=>g.weapon===w.id)).flatMap(g=>g.builds||[]),build?.video?vids.get(build.video):null);}
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+

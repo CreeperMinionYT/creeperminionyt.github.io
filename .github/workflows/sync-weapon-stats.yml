@@ -65,7 +65,7 @@ jobs:
         shell: bash
         run: |
           # Staging is necessary to detect brand-new and deleted weapon pages.
-          git add -A -- content/weapon-stats.json content/builds.json content/alternate-builds.json content/weapon-videos.json assets/flags weapons builds ranks sitemap.xml
+          git add -A -- content/weapon-stats.json content/builds.json content/alternate-builds.json content/weapon-videos.json assets/flags weapons builds ranks videos sitemap.xml
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No changes to weapon data or generated profiles.'

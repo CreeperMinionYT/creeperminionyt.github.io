@@ -38,6 +38,7 @@ on:
       - 'weapons/library.js'
       - 'builds/**'
       - 'ranks/**'
+      - 'videos/**'
       - 'weapons.json'
       - 'sitemap.xml'
       - '.github/workflows/sync-weapon-stats.yml'
@@ -63,6 +64,7 @@ jobs:
           node --check scripts/weapon_profile_panels.cjs
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
+          node --check weapons/channel-videos.js
           node --check script.js
           node --check daily.js
           node --check tier-lists/tiers.js

@@ -485,3 +485,31 @@ body.wp-page{
 .wp-rank-none{margin:6px 0 0;color:#9ab0c7;font-size:14px}
 .wp-rank-next .wp-rank-card small{color:#f2bf55}
 @media(max-width:600px){.wp-rank-tools input[type=range]{flex-basis:100%}}
+
+/* Channel videos: gun pages (#wp-channel) and the Videos page (#cm-videos), filled by channel-videos.js. */
+#wp-channel[hidden]{display:none}
+.cm-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:4px}
+.cm-vgrid-page{margin-top:16px}
+.cm-vitem{display:flex;flex-direction:column;gap:8px}
+.cm-vitem[hidden]{display:none}
+.cm-vcard{display:flex;flex-direction:column;border:1px solid #3d5571;border-radius:7px;overflow:hidden;background:#17263b;color:#fff;text-decoration:none;transition:border-color .15s,transform .15s;height:100%}
+.cm-vcard:hover,.cm-vcard:focus-visible{border-color:#a78ce3;transform:translateY(-2px)}
+.cm-vcard-art{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#2b2245,#173148)}
+.cm-vcard-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-vcard-play{position:absolute;inset:0;margin:auto;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:rgba(113,79,163,.92);font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.cm-vcard-text{display:flex;flex-direction:column;gap:5px;padding:11px 12px 13px;flex:1}
+.cm-vcard-text small{font-size:9px;font-weight:900;letter-spacing:.14em;color:#7ccde1}
+.cm-vcard-short .cm-vcard-text small{color:#ff9d5c}
+.cm-vcard-text strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.cm-vcard-text em{margin-top:auto;font-style:normal;font-size:10px;font-weight:900;color:#bfa5df}
+.cm-vguns{display:flex;flex-wrap:wrap;gap:6px}
+.cm-vguns a{font-size:10px;font-weight:900;letter-spacing:.06em;color:#e0bbff;border:1px solid #6a5394;border-radius:999px;padding:4px 9px;text-decoration:none}
+.cm-vguns a:hover{background:#3b3259}
+.cm-subscribe{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:14px;padding:16px 18px;border:1px solid #8a3b3b;border-radius:7px;background:linear-gradient(100deg,#3a1720,#2a1a2e)}
+.cm-subscribe span{display:block;font-size:10px;font-weight:900;letter-spacing:.13em;color:#ff8f8f}
+.cm-subscribe strong{display:block;margin-top:5px;font-size:15px;line-height:1.4}
+.cm-subscribe a{flex:none;padding:12px 18px;border-radius:5px;background:#c4302b;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;text-decoration:none}
+.cm-subscribe a:hover{background:#e0403a}
+@media (max-width:620px){.cm-subscribe{flex-direction:column;align-items:stretch}.cm-subscribe a{text-align:center}.cm-vgrid{grid-template-columns:1fr 1fr}.cm-vcard-text strong{font-size:12px}}
+@media (max-width:360px){.cm-vgrid{grid-template-columns:1fr}}
+.wp-library-hero .wp-hero-links{margin-top:18px}
