@@ -58,7 +58,7 @@ assert.throws(()=>profileWith(guide('https://youtu.be/abcdefghijk',['typo'])),/U
 
 const build={weapon:'example',slots:{optics:'Dot',barrel:'Default',underbarrel:'Grip',other:'Laser',ammo:'Default'},stats:{damage:'34 → 20',headshot:'1.40x',torso:'1.10x',magazine:30,fire_rate:750},range_note:'Note'};
 const withBuild=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},null,{builds:[build]});
-assert.ok(withBuild['builds/index.html'].includes('34 → 20 <small>stock 30 → 24</small>'));
+assert.ok(withBuild['builds/index.html'].includes('<dd>Dot</dd>')&&!withBuild['builds/index.html'].includes('wp-build-stats'),'Build cards list slots only');
 assert.ok(withBuild['weapons/example/index.html'].includes('/builds/#example'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,weapon:'typo'}]}),/Unknown weapon ID typo/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,slots:{}}]}),/missing optics/);
@@ -113,7 +113,7 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  const page=site['builds/index.html'],prof=site['weapons/example/index.html'];
  assert.ok(page.includes('id="example"')&&page.includes('id="example-2"'),'Second build of a gun gets its own anchor');
  assert.ok(page.indexOf('Example Build')<page.indexOf('Long &lt;video&gt;'),'Video groups follow the Videos tab order');
- assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-vhead-short')&&page.includes('FROM THE SHORT · 1 BUILD'),'Video header shows the YouTube thumbnail');
- assert.ok(!page.includes('undefined')&&!page.includes('stock 30')&&page.includes('<dd>30</dd>'),'Blank build stats show stock values');
+ assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-build-vthumb')&&page.includes('wp-vhead-short')&&page.includes('FROM THE SHORT · 1 BUILD'),'Each card links its video with a thumbnail');
+ assert.ok(!page.includes('undefined'),'No missing values on the page');
  assert.ok(prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
 }

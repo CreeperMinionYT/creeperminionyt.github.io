@@ -514,23 +514,34 @@ body.wp-page{
 @media (max-width:360px){.cm-vgrid{grid-template-columns:1fr}}
 .wp-library-hero .wp-hero-links{margin-top:18px}
 
-/* /builds/: each set of video builds sits under its video's thumbnail and title. */
-.wp-vgroup{margin-top:30px}
-.wp-vgroup+.wp-vgroup{padding-top:26px;border-top:1px solid #2d405a}
-.wp-vhead{display:flex;align-items:center;gap:20px;padding:14px;margin-bottom:14px;border:1px solid #4a6585;border-radius:12px;background:linear-gradient(110deg,#22325062,#16203400),linear-gradient(110deg,#1d2c46,#141d30);color:#fff;text-decoration:none;transition:border-color .15s,transform .15s}
-a.wp-vhead:hover,a.wp-vhead:focus-visible{border-color:var(--wp-purple);transform:translateY(-1px)}
-.wp-vhead-art{position:relative;flex:none;width:min(46%,320px);aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#2b2245,#173148)}
-.wp-vhead-short .wp-vhead-art{width:min(30%,150px);aspect-ratio:9/16}
-.wp-vhead-art img{width:100%;height:100%;object-fit:cover;display:block}
-.wp-vhead-art b{position:absolute;inset:0;margin:auto;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(196,48,43,.92);font-size:17px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.wp-vhead>span:last-child{display:grid;gap:8px;min-width:0}
+/* /builds/: each video's builds sit under a one-line header; every card links its video with a small thumbnail. */
+.wp-vgroup{margin-top:26px}
+.wp-vgroup+.wp-vgroup{padding-top:20px;border-top:1px solid #2d405a}
+.wp-vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px;color:#fff;text-decoration:none}
 .wp-vhead small{font-size:10px;font-weight:900;letter-spacing:.13em;color:#b9a0dc}
 .wp-vhead-short small{color:#ff9d5c}
-.wp-vhead strong{font-size:clamp(18px,2.4vw,26px);line-height:1.2;overflow-wrap:anywhere}
+.wp-vhead strong{font-size:clamp(17px,2vw,22px);line-height:1.2;overflow-wrap:anywhere}
 .wp-vhead em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.1em;color:#c69ff2}
-.wp-vhead-none{border-style:dashed}
+a.wp-vhead:hover strong,a.wp-vhead:focus-visible strong{color:#d9bcff}
+.wp-vgroup .wp-build-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:0}
+.wp-vgroup .wp-build-art{height:104px}
+.wp-vgroup .wp-build-art img{max-height:84px}
+.wp-vgroup .wp-build-art .wp-tier{top:8px;right:8px;transform:scale(.82);transform-origin:top right}
+.wp-vgroup .wp-build-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:11px 12px 10px}
+.wp-build-title{min-width:0}
+.wp-vgroup .wp-build-head h2{font-size:19px}
+.wp-vgroup .wp-build-head p{font-size:11px}
+.wp-vgroup .wp-theme-row{gap:4px;margin-bottom:6px}
+.wp-vgroup .wp-theme{font-size:8.5px;padding:3px 7px}
+.wp-vgroup .wp-build-slots>div{padding:6px 12px;gap:8px}
+.wp-vgroup .wp-build-slots dt{font-size:11px}
+.wp-vgroup .wp-build-slots dd{font-size:12px}
+.wp-build-vthumb{position:relative;flex:none;display:grid;place-items:center;width:74px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid #4a6585;background:linear-gradient(135deg,#2b2245,#173148)}
+.wp-build-vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wp-build-vthumb b{position:relative;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(196,48,43,.95);color:#fff;font-size:9px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.wp-build-vthumb:hover,.wp-build-vthumb:focus-visible{border-color:var(--wp-purple)}
+.wp-build-vthumb:hover b{transform:scale(1.1)}
+@media (max-width:1150px){.wp-vgroup .wp-build-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.wp-vgroup .wp-build-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.wp-vgroup .wp-build-grid{grid-template-columns:minmax(0,1fr)}.wp-vgroup .wp-build-art{height:120px}}
 .wp-profile-build+.wp-profile-build{margin-top:20px;padding-top:18px;border-top:1px solid #2d405a}
-@media (max-width:620px){.wp-vhead{flex-direction:column;align-items:stretch;gap:12px}.wp-vhead-art{width:100%}.wp-vhead-short{flex-direction:row;align-items:center}.wp-vhead-short .wp-vhead-art{width:34%}}
-.wp-vhead .wp-vhead-noart,.wp-vhead-short .wp-vhead-noart{width:54px;aspect-ratio:1;border-radius:50%;background:none}
-.wp-vhead-noart b{width:54px;height:54px}
-@media (max-width:620px){.wp-vhead:has(.wp-vhead-noart){flex-direction:row;align-items:center}.wp-vhead .wp-vhead-noart{width:54px}}

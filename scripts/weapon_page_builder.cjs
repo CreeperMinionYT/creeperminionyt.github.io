@@ -192,18 +192,14 @@ const buildSlots=b=>'<dl class="wp-build-slots">'+BUILD_SLOTS.map(([key,label])=
  return '<div'+(part==='Default'?' class="wp-build-stock"':'')+'><dt>'+label+'</dt><dd>'+e(part)+'</dd></div>';
 }).join('')+'</dl>';
 // Stock comparisons use the live database, so they follow later balance changes.
-function buildCard(b,w){
- const stock={damage:[w.max_damage,w.min_damage].join(' → '),headshot:w.headshot_mult,torso:w.torso_mult,magazine:w.magazine_size,fire_rate:w.fire_rate};
- // A blank build stat in the sheet shows the stock value, unmarked.
- const rows=[['damage','Damage'],['headshot','Headshot'],['torso','Torso'],['magazine','Magazine'],['fire_rate','Fire rate']].map(([key,label])=>{
-  const given=b.stats?.[key]!=null&&String(b.stats[key]).trim()!=='',now=given?b.stats[key]:txt(stock[key]),before=stock[key];
-  const changed=given&&before!=null&&String(before)!==String(now)&&!(b.no_stock_comparison||[]).includes(key);
-  return '<div'+(changed?' class="wp-build-changed"':'')+'><dt>'+label+'</dt><dd>'+e(now)+(changed?' <small>stock '+e(before)+'</small>':'')+'</dd></div>';
- }).join('');
+// Compact card for /builds/: gun, themes and a small clickable thumbnail of the video it came from, then the slots.
+function buildCard(b,w,v){
+ const url=v?(safeVideo(v.url)||CHANNEL_VIDEOS):'',img=v?videoThumb(v):'';
+ const thumb=v?'<a class="wp-build-vthumb'+(img?'':' wp-build-vthumb-none')+'" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e((safeVideo(v.url)?'Watch ':'Find ')+v.title+' on YouTube')+'" title="'+e(v.title)+'">'+
+  (img?'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></a>':'';
  return '<article class="wp-build" id="'+e(b.anchor||w.id)+'" data-theme="'+e(themesOf(b).join(' '))+'"><a class="wp-build-art" href="'+href(w)+'">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'')+badge(w)+'</a>'+
- '<div class="wp-build-head">'+(themesOf(b).length?'<div class="wp-theme-row">'+themePills(b)+'</div>':'')+'<h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+
- buildSlots(b)+'<dl class="wp-build-stats">'+rows+'</dl>'+
- (b.range_note?'<p class="wp-build-range">'+e(b.range_note)+'</p>':'')+'</article>';
+ '<div class="wp-build-head"><div class="wp-build-title">'+(themesOf(b).length?'<div class="wp-theme-row">'+themePills(b)+'</div>':'')+'<h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+thumb+'</div>'+
+ buildSlots(b)+'</article>';
 }
 // Build themes. A build's theme is a colour-coded tag; content files use the keys.
 // A build has one main theme and may add extra theme keys in tags (e.g. a low recoil build that is also suppressed).
@@ -230,12 +226,10 @@ function videoCard(v){
 // /builds/ group header: the video's thumbnail and title, then every build from it.
 function videoHeader(v,count){
  const label=count+(count===1?' BUILD':' BUILDS');
- if(!v)return '<div class="wp-vhead wp-vhead-none"><span><small>MORE CREEPERMINION BUILDS</small><strong>Builds from the channel</strong><em>'+label+'</em></span></div>';
- const url=safeVideo(v.url)||CHANNEL_VIDEOS,img=videoThumb(v),short=isShort(v);
+ if(!v)return '<div class="wp-vhead wp-vhead-none"><small>MORE CREEPERMINION BUILDS · '+label+'</small></div>';
+ const url=safeVideo(v.url)||CHANNEL_VIDEOS,short=isShort(v);
  return '<a class="wp-vhead'+(short?' wp-vhead-short':'')+'" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+
-  // Without a thumbnail (no link yet) the header stays compact, with just the play mark.
-  '<span class="wp-vhead-art'+(img?'':' wp-vhead-noart')+'">'+(img?'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></span>'+
-  '<span><small>FROM THE '+(short?'SHORT':'VIDEO')+' · '+label+'</small><strong>'+e(v.title)+'</strong><em>'+(safeVideo(v.url)?'WATCH ON YOUTUBE ↗':'FIND IT ON YOUTUBE ↗')+'</em></span></a>';
+  '<small>FROM THE '+(short?'SHORT':'VIDEO')+' · '+label+'</small><strong>'+e(v.title)+'</strong><em>'+(safeVideo(v.url)?'WATCH ↗':'FIND IT ↗')+'</em></a>';
 }
 const ORDER=['Assault Rifle','Battle Rifle','Carbine','PDW','DMR','LMG','Sniper Rifle','Shotgun','Pistol','Machine Pistol','Revolver','Other'];
 // Secondary alternate builds are keyed by name; this matches the importer's weapon ID slug.
@@ -285,7 +279,7 @@ function makeBuilds(builds,all,alt,videos){
  // Groups follow the Videos tab order; builds with no video come last.
  const order=[...vids.keys()];
  const videoBlocks=[...byVideo.entries()].sort((a,b)=>((order.indexOf(a[0])+999)%999)-((order.indexOf(b[0])+999)%999)).map(([id,list])=>'<div class="wp-vgroup">'+videoHeader(vids.get(id),list.length)+
-  '<div class="wp-build-grid">'+list.map(([b,w])=>buildCard(b,w)).join('')+'</div></div>').join('');
+  '<div class="wp-build-grid">'+list.map(([b,w])=>buildCard(b,w,vids.get(b.video))).join('')+'</div></div>').join('');
  const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / LOADOUTS</p>'+
  '<h1>WEAPON <em>BUILDS</em></h1><p>Setups from CreeperMinion videos, then alternate builds for every gun. Each build is tagged by what it is good at.</p>'+
  (alt?'<p class="wp-build-jump"><a href="#alternate">Jump to alternate builds ↓</a></p>':'')+'</section>'+themeBar()+
