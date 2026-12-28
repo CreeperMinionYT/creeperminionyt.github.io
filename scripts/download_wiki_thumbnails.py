@@ -22,6 +22,7 @@ import csv
 import io
 import json
 import re
+import unicodedata
 import sys
 import time
 from html.parser import HTMLParser
@@ -49,6 +50,7 @@ MAX_IMAGE_BYTES = 12_000_000
 PAGE_ALIASES = {
     'BFG-50': 'BFG 50',
     'BFG 50': 'BFG 50',
+    'SKORPION VZ.61': 'Škorpion vz. 61',
 }
 
 
@@ -61,7 +63,9 @@ class WikiAPIError(RuntimeError):
 
 
 def normalize(text):
-    return re.sub(r'[^a-z0-9]+', '', (text or '').lower())
+    # Accents are dropped so ŠKORPION matches SKORPION.
+    plain = unicodedata.normalize('NFD', text or '').encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '', plain.lower())
 
 
 def fetch(url, *, max_bytes=3_000_000):
