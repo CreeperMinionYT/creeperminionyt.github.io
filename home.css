@@ -42,6 +42,9 @@ body.home-page button { font: inherit; }
 }
 .home-socials a:hover, .home-socials a:focus-visible { border-color: var(--home-purple); background: #27394d; }
 .home-socials a span { font-size: 16px; font-weight: 400; }
+.home-socials a { min-width: 46px; }
+.home-social-icon { display: block; width: 24px; height: 24px; }
+.home-socials a:first-child .home-social-icon { width: 27px; height: 19px; }
 .home-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 35px 0 18px; }
 .home-kicker, .home-type, .home-tile-kicker {
   color: var(--home-purple); font-size: 10px; font-weight: 800; letter-spacing: .18em;
@@ -90,7 +93,9 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
   .home-header { padding: 0 0 20px 46px; min-height: 55px; gap: 8px; }
   .home-wordmark { font-size: clamp(16px, 5.5vw, 29px); letter-spacing: .025em; }
   .home-socials { gap: 4px; }
-  .home-socials a { min-width: 31px; min-height: 32px; padding: 5px; font-size: 10px; }
+  .home-socials a { min-width: 36px; min-height: 34px; padding: 6px; font-size: 10px; }
+  .home-social-icon { width: 20px; height: 20px; }
+  .home-socials a:first-child .home-social-icon { width: 23px; height: 16px; }
   .home-socials a span { display: none; }
   .home-section-heading { margin-top: 24px; }
   .home-video-grid { gap: 10px; }
