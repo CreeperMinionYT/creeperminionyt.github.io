@@ -63,7 +63,8 @@ Empty stat and detail fields stay hidden until they have a value. Unknown hit mu
 content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
 always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
 content/alternate-builds.json holds alternate builds for every primary (by weapon ID) and secondary (by name, class
-and rank). A gun can list several builds, each with a main theme: low-recoil, mobility or ttk (time to kill). A build
+and rank). A secondary build matches its Sheet row when the name, ignoring accents and punctuation, gives the same
+weapon ID, so ŠKORPION VZ.61 links to skorpionvz61. A gun can list several builds, each with a main theme: low-recoil, mobility or ttk (time to kill). A build
 can add extra themes in tags: long-range, cqb (close quarters), stealth, hipfire or wallbang. Tags were set from the
 slots: long or heavy barrels and high-power scopes are long-range, shotguns and short barrels are cqb, integral
 suppressors, SD barrels and subsonic ammo are stealth, a laser or Hera grip in the underbarrel slot is hipfire, and
@@ -71,6 +72,10 @@ armor piercing ammo is wallbang. The theme filters on /builds/ match the main th
 Alternate builds list on /builds/ (one collapsible section per category, with search and theme filters) and an
 Alternate builds section on each profile. Blank slots stay hidden. The first set was read by hand from a community
 loadout sheet's November 2026 builds and tagged low-recoil.
+Secondaries are Sheet rows with Slot set to Secondary and Class set to Pistol, Machine Pistol, Revolver or Other.
+They get the same profile pages, categories, Rank Planner sections, statistics and shots-to-kill tables as primaries,
+listed after the primaries. The first secondary stats came from the Phantom Forces wiki in December 2026. Reload times
+older than 2026 on the wiki were left blank, as were values the wiki could not give reliably.
 Builds in content/builds.json may also have a theme, tags and a video, the id of an entry in content/weapon-videos.json.
 That entry's thumbnail links to its YouTube URL, or to the channel's Videos page until the URL is filled in.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py

@@ -221,7 +221,13 @@ function videoCard(v){
   (img?'<img src="'+e(img)+'" alt="" loading="lazy">':'')+
   '<span><small>FROM THE VIDEO</small><strong>'+e(v.title)+'</strong><em>'+(safeVideo(v.url)?'WATCH ON YOUTUBE ↗':'FIND IT ON YOUTUBE ↗')+'</em></span></a>';
 }
-const ORDER=['Assault Rifle','Battle Rifle','Carbine','PDW','DMR','LMG','Sniper Rifle','Shotgun'];
+const ORDER=['Assault Rifle','Battle Rifle','Carbine','PDW','DMR','LMG','Sniper Rifle','Shotgun','Pistol','Machine Pistol','Revolver','Other'];
+// Secondary alternate builds are keyed by name; this matches the importer's weapon ID slug.
+const nameId=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const secondaryFor=(g,all)=>all.find(w=>w.slot==='Secondary'&&w.id===nameId(g.name))||null;
+// Primary classes first, then secondary, each in ORDER.
+const groupKey=w=>(w.slot||'Other')+' / '+(w.class||'Other');
+const byGroup=(a,b)=>{const [sa,ca]=a.split(' / '),[sb,cb]=b.split(' / ');return sa===sb?byOrder(ca,cb):sa.localeCompare(sb);};
 const byOrder=(a,b)=>((ORDER.indexOf(a)+99)%99)-((ORDER.indexOf(b)+99)%99)||a.localeCompare(b);
 function altSection(alt,all){
  if(!alt)return '';
@@ -229,8 +235,8 @@ function altSection(alt,all){
  for(const g of alt.primaries||[]){const w=byId.get(g.weapon);if(!w||!(g.builds||[]).length)continue;
   const k='Primary / '+(w.class||'Other');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(['p',g,w]);}
  for(const g of alt.secondaries||[]){if(!(g.builds||[]).length)continue;
-  const k='Secondary / '+(g.class||'Other');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(['s',g,null]);}
- const keys=[...groups.keys()].sort((a,b)=>{const [sa,ca]=a.split(' / '),[sb,cb]=b.split(' / ');return sa===sb?byOrder(ca,cb):sa.localeCompare(sb);});
+  const k='Secondary / '+(g.class||'Other');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(['s',g,secondaryFor(g,all)]);}
+ const keys=[...groups.keys()].sort(byGroup);
  const card=([kind,g,w])=>{
   const name=w?w.weapon:g.name,rank=w?w.unlock_rank:g.rank,img=w?safeImg(w.thumbnail):'';
   const themes=[...new Set(g.builds.flatMap(themesOf))].join(' ');
@@ -297,7 +303,7 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  const buildHTML=build?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT</p><h2 id="wp-build">'+e(w.weapon)+' build from the videos</h2></div><a href="/builds/#'+w.id+'">STATS & ALL BUILDS ↗</a></div>'+
   (build.theme?'<p class="wp-build-theme">'+themePills(build)+'</p>':'')+buildSlots(build)+(video?'<div class="wp-profile-vsource">'+videoCard(video)+'</div>':'')+'</section>':'';
  const altHTML=altBuilds&&altBuilds.length?'<section class="wp-section" aria-labelledby="wp-abuilds"><div class="wp-section-row"><div><p class="wp-kicker">MORE LOADOUTS</p><h2 id="wp-abuilds">Alternate '+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL ALTERNATE BUILDS ↗</a></div>'+
-  '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,BUILD_SLOTS)).join('')+'</div></section>':'';
+  '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,w.slot==='Secondary'?SECONDARY_SLOTS:BUILD_SLOTS)).join('')+'</div></section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1 style="--wp-name-len:'+Math.max(6,...String(w.weapon).split(/\s+/).map(x=>x.length))+'">'+e(w.weapon)+'</h1>'+
  '<div class="wp-badges">'+(badge(w)?'<a class="wp-tier-link" aria-label="Find '+e(w.weapon)+' on the tier list" href="/tier-lists/?weapon='+w.id+'">'+badge(w)+'</a>':'')+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
@@ -318,14 +324,14 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
 // /ranks/: what a player can use at their rank. Static list, filtered by weapons/library.js.
 const TIER_ORDER={S:0,A:1,B:2,C:3,D:4,F:5};
 function makeRanks(all){
- const classes=[...new Set(all.map(w=>w.class||'Other'))].sort(byOrder);
+ const classes=[...new Set(all.map(groupKey))].sort(byGroup);
  const maxRank=Math.max(...all.map(w=>Number(w.unlock_rank)||0));
  const card=w=>'<a class="wp-library-card wp-rank-card" href="'+href(w)+'" data-rank="'+e(w.unlock_rank??0)+'" data-tier="'+e(TIER_ORDER[String(w.rating||'').toUpperCase()]??9)+'">'+
   '<span class="wp-library-art">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'◇')+'</span>'+
   '<strong>'+e(w.weapon)+'</strong><small>RANK '+e(txt(w.unlock_rank))+'</small>'+badge(w)+'</a>';
  const blocks=classes.map((c,i)=>{
-  const list=all.filter(w=>(w.class||'Other')===c).sort((a,b)=>(TIER_ORDER[String(a.rating||'').toUpperCase()]??9)-(TIER_ORDER[String(b.rating||'').toUpperCase()]??9)||(a.unlock_rank??0)-(b.unlock_rank??0)||a.weapon.localeCompare(b.weapon));
-  return '<section class="wp-library-section wp-rank-class" aria-labelledby="wp-rc-'+i+'"><div class="wp-section-row"><div><p class="wp-kicker">BEST UNLOCKED</p><h2 id="wp-rc-'+i+'">Primary / '+e(c)+'</h2></div><span class="wp-rank-count"></span></div>'+
+  const list=all.filter(w=>groupKey(w)===c).sort((a,b)=>(TIER_ORDER[String(a.rating||'').toUpperCase()]??9)-(TIER_ORDER[String(b.rating||'').toUpperCase()]??9)||(a.unlock_rank??0)-(b.unlock_rank??0)||a.weapon.localeCompare(b.weapon));
+  return '<section class="wp-library-section wp-rank-class" aria-labelledby="wp-rc-'+i+'"><div class="wp-section-row"><div><p class="wp-kicker">BEST UNLOCKED</p><h2 id="wp-rc-'+i+'">'+e(c)+'</h2></div><span class="wp-rank-count"></span></div>'+
    '<div class="wp-library-grid wp-rank-grid">'+list.map(card).join('')+'</div><p class="wp-rank-none" hidden>Nothing unlocked in this class yet.</p></section>';
  }).join('');
  const upcoming=all.slice().sort((a,b)=>(a.unlock_rank??0)-(b.unlock_rank??0)||a.weapon.localeCompare(b.weapon));
@@ -350,7 +356,7 @@ function makeLibrary(all){
   if(!groups.has(title))groups.set(title,[]);
   groups.get(title).push(w);
  }
- const blocks=[...groups.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([group,weapons],i)=>
+ const blocks=[...groups.entries()].sort(([a],[b])=>byGroup(a,b)).map(([group,weapons],i)=>
  '<section class="wp-library-section" aria-labelledby="wp-group-'+i+'"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON CATEGORY</p>'+
  '<h2 id="wp-group-'+i+'">'+e(group)+'</h2></div><span>'+weapons.length+' GUNS</span></div>'+
  '<div class="wp-library-grid">'+weapons.map(w=>'<a class="wp-library-card" href="'+href(w)+'" data-id="'+e(w.id)+'" data-tier="'+e(w.rating)+'" data-rank="'+e(w.unlock_rank)+'" data-search="'+e([w.weapon,w.class,w.slot,w.previous_in_game_names,w.weapon_family,w.real_world_designation].join(' ').toLowerCase())+'">'+
@@ -392,7 +398,7 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  files['builds/index.html']=makeBuilds(builds,all,alt,videoSource);
  files['ranks/index.html']=makeRanks(all);
  for(const w of all){const build=builds.find(b=>b.weapon===w.id);
-  files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),build,(alt?.primaries||[]).filter(g=>g.weapon===w.id).flatMap(g=>g.builds||[]),build?.video?vids.get(build.video):null);}
+  files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),build,(w.slot==='Secondary'?(alt?.secondaries||[]).filter(g=>nameId(g.name)===w.id):(alt?.primaries||[]).filter(g=>g.weapon===w.id)).flatMap(g=>g.builds||[]),build?.video?vids.get(build.video):null);}
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   CORE.concat(all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+
