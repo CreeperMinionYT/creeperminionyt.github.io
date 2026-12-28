@@ -62,10 +62,13 @@ inside the same bordered panel.
 Empty stat and detail fields stay hidden until they have a value. Unknown hit multipliers show an em dash.
 content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
 always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
-content/community-builds.json holds one loadout per gun from T4T's Phantom Forces loadout sheet (read by hand from
-screenshots, primaries and secondaries as of the sheet's November 9, 2026 update). It fills the Community builds list
-on /builds/ and a Community build section on each profile, always credited with the sheet's name and date. Blank slots
-stay hidden. The sheet's tiers and comments are not copied. Re-read the sheet and update this file after big patches.
+content/alternate-builds.json holds alternate builds for every primary (by weapon ID) and secondary (by name, class
+and rank). A gun can list several builds, each with a theme: low-recoil, mobility or ttk (time to kill). They fill the
+Alternate builds list on /builds/ (one collapsible section per category, with search and theme filters) and an
+Alternate builds section on each profile. Blank slots stay hidden. The first set was read by hand from a community
+loadout sheet's November 2026 builds and tagged low-recoil.
+Builds in content/builds.json may also have a theme and a video, the id of an entry in content/weapon-videos.json.
+That entry's thumbnail links to its YouTube URL, or to the channel's Videos page until the URL is filled in.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
 using the country mapping in scripts/country_flags.json. Both sheet sync workflows
 import any missing flags before generating profiles. Soviet Union and Yugoslavia

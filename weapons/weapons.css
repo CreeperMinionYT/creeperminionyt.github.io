@@ -377,33 +377,78 @@ body.wp-page{
 .wp-build-stats small{display:block;color:#9ab0c7;font-size:12px;font-weight:500}
 .wp-build-range{margin:auto 0 0;padding:9px 18px 18px;color:#b4c8dc;font-size:13px}
 
-/* Community builds (content/community-builds.json) */
+/* Builds page */
 .wp-build-jump{margin:14px 0 0}
 .wp-build-jump a{color:#d9bcff;font-weight:800;text-decoration:none}
 .wp-build-jump a:hover{text-decoration:underline}
-.wp-build-mine{margin-top:30px}
-.wp-community{margin-top:46px;scroll-margin-top:18px}
-.wp-community-credit{margin:8px 0 0;color:#a9bfd6;font-size:13px;line-height:1.5}
-.wp-community-credit a{color:#d9bcff}
-.wp-cbuild-slot-title{margin:30px 0 0;font-size:22px}
-.wp-cbuild-group{margin-top:20px}
-.wp-cbuild-group[hidden],.wp-cbuild[hidden],.wp-cbuild-slot-title[hidden]{display:none!important}
-.wp-cbuild-group h3{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #3d5571;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-.wp-cbuild-group h3 span{color:#94aac3;font-size:11px;margin-left:6px}
-.wp-cbuild-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-.wp-cbuild{border:1px solid #344e66;border-radius:8px;background:#132237;overflow:hidden}
-.wp-cbuild-head{display:flex;align-items:center;gap:12px;padding:10px 12px}
-.wp-cbuild-head img{width:74px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 4px #0008)}
-.wp-cbuild-head h4{margin:0;font-size:16px}
-.wp-cbuild-head h4 a{text-decoration:none}
-.wp-cbuild-head h4 a:hover{color:#d9bcff}
-.wp-cbuild-head p{margin:2px 0 0;color:#9ab0c7;font-size:12px}
-.wp-cbuild-slots{margin:0;border-top:1px solid #2c425b;background:#17273d}
-.wp-cbuild-slots>div{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;font-size:13px}
-.wp-cbuild-slots>div+div{border-top:1px solid #24384f}
-.wp-cbuild-slots dt{color:#9ab0c7}
-.wp-cbuild-slots dd{margin:0;font-weight:800;text-align:right}
-.wp-section .wp-community-credit{margin-top:10px}
 
 /* Small phones: let section links drop under their heading instead of widening the page. */
 @media(max-width:420px){.wp-section-row{flex-wrap:wrap;align-items:flex-start;gap:8px 18px}.wp-section-row>div{min-width:0}}
+
+/* Profile names: long single words shrink to fit instead of breaking mid-word. */
+.wp-hero-copy{container-type:inline-size}
+.wp-hero h1{overflow-wrap:break-word;word-break:normal;font-size:min(clamp(45px,5.9vw,90px),calc(100cqi / (var(--wp-name-len,6) * .6)))}
+@media(max-width:750px){.wp-hero h1{font-size:min(clamp(42px,10vw,65px),calc(100cqi / (var(--wp-name-len,6) * .6)))}}
+/* The menu button sits outside the page on wide screens, so the brand needs no gap. */
+@media(min-width:1480px){.wp-top{padding-left:0}}
+
+/* Build themes */
+.wp-theme{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid currentColor;font:800 11px/1.2 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,currentColor 12%,transparent)}
+.wp-theme::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.wp-theme-low-recoil{color:#5fd6e6}
+.wp-theme-mobility{color:#f2bf55}
+.wp-theme-ttk{color:#ff7a9a}
+.wp-theme-bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:16px}
+.wp-theme-bar>span{font-size:10px;font-weight:900;letter-spacing:.12em;color:#b9a0dc;margin-right:4px}
+.wp-theme-bar button{cursor:pointer;font-family:inherit}
+.wp-theme-bar button[aria-pressed="true"]{background:currentColor}
+.wp-theme-bar button[aria-pressed="true"]{color:#0f1a2c}
+.wp-theme-bar button.wp-theme-low-recoil[aria-pressed="true"]{background:#5fd6e6;border-color:#5fd6e6}
+.wp-theme-bar button.wp-theme-mobility[aria-pressed="true"]{background:#f2bf55;border-color:#f2bf55}
+.wp-theme-bar button.wp-theme-ttk[aria-pressed="true"]{background:#ff7a9a;border-color:#ff7a9a}
+.wp-build-head .wp-theme{margin-bottom:9px}
+.wp-build[hidden],.wp-agun[hidden],.wp-abuild[hidden],.wp-acat[hidden],.wp-vgroup[hidden]{display:none!important}
+.wp-build-theme{margin:0 0 12px}
+
+/* Video source card */
+.wp-vgroup{margin-top:18px}
+.wp-vsource{display:flex;align-items:center;gap:18px;padding:12px;border:1px solid #425a75;border-radius:10px;background:linear-gradient(110deg,#1c2b44,#151f33);text-decoration:none;max-width:640px}
+.wp-vsource:hover{border-color:var(--wp-purple)}
+.wp-vsource img{width:min(42%,240px);aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.wp-vsource span{display:grid;gap:6px;min-width:0}
+.wp-vsource small{font-size:10px;font-weight:900;letter-spacing:.12em;color:#b9a0dc}
+.wp-vsource strong{font-size:clamp(17px,2vw,22px);line-height:1.2}
+.wp-vsource em{font-style:normal;font-size:10px;font-weight:850;letter-spacing:.1em;color:#c69ff2}
+.wp-profile-vsource{margin-top:14px}
+
+/* Alternate builds */
+.wp-alt{margin-top:46px;scroll-margin-top:18px}
+.wp-alt-intro{margin:0;color:#a9bfd6;font-size:14px;line-height:1.5}
+.wp-acats{margin-top:8px}
+.wp-acat{margin-top:22px;border-bottom:1px solid #3d5571}
+.wp-acat>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 18px;padding:6px 0 12px}
+.wp-acat>summary::-webkit-details-marker{display:none}
+.wp-acat>summary .wp-kicker{grid-column:1/-1;margin:0}
+.wp-acat-title{font-size:clamp(22px,2.8vw,37px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.wp-acat-title::after{content:" +";color:#94aac3;font-weight:700}
+.wp-acat[open] .wp-acat-title::after{content:" −"}
+.wp-acat-count{color:#94aac3;font-size:10px;font-weight:900;white-space:nowrap;padding-bottom:6px}
+.wp-agun-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;padding:4px 0 22px}
+.wp-agun{border:1px solid #344e66;border-radius:8px;background:#132237;overflow:hidden}
+.wp-agun-head{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.wp-agun-head img{width:70px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 4px #0008)}
+.wp-agun-head h4{margin:0;font-size:16px}
+.wp-agun-head h4 a{text-decoration:none}
+.wp-agun-head h4 a:hover{color:#d9bcff}
+.wp-agun-head p{margin:2px 0 0;color:#9ab0c7;font-size:12px}
+.wp-abuild{border-top:1px solid #2c425b;background:#17273d;padding:9px 12px 4px}
+.wp-abuild .wp-theme{font-size:10px;padding:3px 8px 3px 7px}
+.wp-abuild-slots{margin:7px 0 0}
+.wp-abuild-slots>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px}
+.wp-abuild-slots dt{color:#9ab0c7}
+.wp-abuild-slots dd{margin:0;font-weight:800;text-align:right}
+.wp-agun-builds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.wp-agun-builds .wp-abuild{border:1px solid #344e66;border-radius:8px}
+.wp-alt>.wp-section-row h2{font-size:clamp(22px,2.8vw,37px);font-weight:900;line-height:1.2;margin:0;letter-spacing:-.02em}
+.wp-alt>.wp-section-row{padding-bottom:12px;border-bottom:1px solid #3d5571;margin-bottom:14px}
+@media(max-width:600px){.wp-abuild-slots{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.wp-abuild-slots>div{flex-direction:column;gap:1px}.wp-abuild-slots dd{text-align:left}}

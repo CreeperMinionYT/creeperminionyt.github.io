@@ -1,5 +1,5 @@
 {
-  "about": "CreeperMinion's setups, read from in-game loadout screens.",
+  "about": "CreeperMinion's setups from the videos, read from in-game loadout screens. theme is low-recoil, mobility or ttk; video is an id from content/weapon-videos.json.",
   "builds": [
     {
       "weapon": "ar36",
@@ -17,7 +17,9 @@
         "magazine": 30,
         "fire_rate": 750
       },
-      "range_note": "Full damage to 49 studs, minimum from 163."
+      "range_note": "Full damage to 49 studs, minimum from 163.",
+      "theme": "ttk",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "intervention",
@@ -38,7 +40,9 @@
       "range_note": "Damage climbs from 70 up close to 90 between 90 and 140 studs, then settles at 75 from 200.",
       "no_stock_comparison": [
         "damage"
-      ]
+      ],
+      "theme": "mobility",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "m4",
@@ -56,7 +60,9 @@
         "magazine": 20,
         "fire_rate": "950B"
       },
-      "range_note": "Full damage to 40 studs, minimum from 138."
+      "range_note": "Full damage to 40 studs, minimum from 138.",
+      "theme": "ttk",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "m60e6",
@@ -74,7 +80,9 @@
         "magazine": 100,
         "fire_rate": 550
       },
-      "range_note": "Full damage to 59 studs, minimum from 189."
+      "range_note": "Full damage to 59 studs, minimum from 189.",
+      "theme": "low-recoil",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "model870",
@@ -95,7 +103,9 @@
       "range_note": "Full damage to 108 studs, minimum from 220.",
       "no_stock_comparison": [
         "damage"
-      ]
+      ],
+      "theme": "ttk",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "msbsc",
@@ -113,7 +123,9 @@
         "magazine": 30,
         "fire_rate": 835
       },
-      "range_note": "Full damage to 62 studs, minimum from 124."
+      "range_note": "Full damage to 62 studs, minimum from 124.",
+      "theme": "mobility",
+      "video": "top5-low-rank-guns"
     },
     {
       "weapon": "x46a2",
@@ -131,7 +143,9 @@
         "magazine": 30,
         "fire_rate": 950
       },
-      "range_note": "Full damage to 51 studs, minimum from 123."
+      "range_note": "Full damage to 51 studs, minimum from 123.",
+      "theme": "low-recoil",
+      "video": "top5-low-rank-guns"
     }
   ]
 }
