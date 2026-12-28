@@ -93,8 +93,10 @@ def build_builds(data, weapons, videos):
         wid = slug(r.get('weapon', ''))
         if wid not in weapons:
             raise ValueError(f'Unknown weapon {r.get("weapon")!r} in {where}')
-        b = {'weapon': wid, 'slots': slots(r, SLOTS)}
-        missing = [k for k in SLOTS if not b['slots'][k]]
+        # Secondaries have no underbarrel slot.
+        keys = [k for k in SLOTS if k != 'underbarrel'] if weapons[wid].get('slot') == 'Secondary' else SLOTS
+        b = {'weapon': wid, 'slots': slots(r, keys)}
+        missing = [k for k in keys if not b['slots'][k]]
         if missing:
             raise ValueError(f'{where} is missing ' + ', '.join(missing) + ' (write Default for a stock part)')
         stats = {}

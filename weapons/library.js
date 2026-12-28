@@ -142,7 +142,7 @@
   refresh();
 })();
 
-/* Builds page: search the alternate builds and filter every build by theme. */
+/* Builds page: search all builds and filter every build by theme. */
 (() => {
   'use strict';
   const input = document.getElementById('wp-abuild-search');

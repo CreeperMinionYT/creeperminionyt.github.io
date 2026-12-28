@@ -22,6 +22,10 @@ class SheetTabTests(unittest.TestCase):
         self.assertEqual(b['stats'], {'damage': '34 → 20', 'magazine': 30})
         self.assertEqual(b['video'], 'top5')
 
+    def test_secondary_builds_have_no_underbarrel(self):
+        b, = build_builds(rows('Weapon,Optics,Barrel,Underbarrel,Other,Ammo\nŠKORPION VZ.61,Dot,Default,,Default,AP\n'), WEAPONS, VIDEOS)
+        self.assertNotIn('underbarrel', b['slots'])
+
     def test_bad_rows_fail_loudly(self):
         with self.assertRaisesRegex(ValueError, 'Unknown weapon'):
             build_builds(rows('Weapon,Optics,Barrel,Underbarrel,Other,Ammo\nNOPE,a,b,c,d,e\n'), WEAPONS, VIDEOS)

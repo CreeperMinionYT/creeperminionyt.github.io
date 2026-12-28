@@ -120,3 +120,19 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  assert.ok(!page.includes('undefined'),'No missing values on the page');
  assert.ok(prof.includes('href="/builds/long/#example"')&&prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
 }
+
+// A secondary's video build lists no underbarrel.
+{
+ const sec={...w,id:'pistol',weapon:'Pistol',slot:'Secondary',class:'Pistol'};
+ const site=generateSite({weapons:[sec]},{weapons:[]},{videos:[{id:'pistol-short',title:'P',url:'',weapons:['pistol']}]},{builds:[{weapon:'pistol',slots:{optics:'Dot',barrel:'Default',other:'Default',ammo:'.50 AE'},stats:{},video:'pistol-short'}]});
+ assert.ok(site['builds/pistol-short/index.html'].includes('.50 AE')&&!site['builds/pistol-short/index.html'].includes('Underbarrel'),'Secondary build has no underbarrel row');
+}
+
+// /builds/ lists video builds in All builds, searchable by video title and linking to the video page.
+{
+ const site=generateSite({weapons:[w]},{weapons:[]},{videos:[{id:'big-video',title:'Big Video',url:'',weapons:[w.id]}]},{builds:[{weapon:w.id,slots:{optics:'Dot',barrel:'Default',underbarrel:'Grip',other:'Default',ammo:'AP'},stats:{},video:'big-video'}]},{schema_version:1,primaries:[],secondaries:[]});
+ const page=site['builds/index.html'];
+ assert.ok(page.includes('All builds')&&page.includes('wp-abuild-video'),'Video builds appear in All builds');
+ assert.match(page,/data-search="[^"]*big video/,'All builds search covers the video title');
+ assert.ok(page.includes('href="/builds/big-video/#'+w.id+'"'),'Video build links to its video page');
+}

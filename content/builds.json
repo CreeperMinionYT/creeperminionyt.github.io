@@ -439,6 +439,24 @@
       "stats": {},
       "theme": "ttk",
       "video": "ar36"
+    },
+    {
+      "weapon": "automagiii",
+      "slots": {
+        "optics": "Half Ring Sight",
+        "barrel": "Default",
+        "other": "Default",
+        "ammo": ".50 AE"
+      },
+      "stats": {
+        "damage": "90 → 35",
+        "headshot": "2.50x",
+        "torso": "1.32x",
+        "magazine": 5
+      },
+      "range_note": "Full damage to 20 studs, minimum from 100.",
+      "theme": "ttk",
+      "video": "automag-iii"
     }
   ]
 }
