@@ -76,7 +76,6 @@ body.home-page button { font: inherit; }
 .home-section-links { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--home-gap); }
 .home-feature-link { position: relative; min-height: 164px; display: flex; flex-direction: column; align-items: start; padding: 24px; gap: 8px; background: var(--home-card); border: 1px solid var(--home-border); text-decoration: none; transition: border-color .18s, transform .18s; }
 a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var(--home-purple); transform: translateY(-2px); }
-.home-armory-link { background: linear-gradient(90deg, rgba(12, 24, 35, .83), rgba(12, 24, 35, .45)), url('assets/resources/WebpageBG2-1280.webp') center 43%/cover; }
 .home-feature-link strong { font-size: clamp(17px, 1.8vw, 24px); letter-spacing: .035em; }
 .home-tile-description { max-width: 250px; color: #c4d1de; line-height: 1.5; font-size: 12px; }
 .home-tile-arrow { position: absolute; right: 18px; top: 18px; color: #fff; }
@@ -112,33 +111,10 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
   .home-media img, .home-feature-link, .home-play span { transition: none; }
 }
 
-.home-tier-link {background:linear-gradient(120deg,#312346,#1a3244)}
-@media(min-width:651px){
-  .home-section-links .home-feature-link:is(.home-compare-link,.home-library-link,.home-tier-link) {grid-column:auto}
-}
 @media(max-width:410px){
   .home-tools a:last-child {font-size:10px}
   .home-tools a {letter-spacing:-.025em}
 }
-/* Featured Compare Weapons entry keeps the existing three homepage tiles intact. */
-.home-compare-link{
-  grid-column:1/-1;min-height:145px;
-  background:radial-gradient(circle at 90% 20%,rgba(112,207,225,.18),transparent 45%),
-    linear-gradient(112deg,#34294d 0%,#182a43 61%,#132437 100%);
-  border-color:#675a83;
-}
-.home-compare-link strong{color:#f5e9ff;letter-spacing:.07em}
-.home-compare-link .home-tile-description{max-width:700px}
-.home-compare-link:hover{border-color:#be8df2}
-@media(max-width:650px){.home-compare-link{grid-column:auto;min-height:147px}}
-
-/* Searchable, individually linked weapon profiles. The existing cards are untouched. */
-.home-library-link{grid-column:1/-1;min-height:145px;background:radial-gradient(circle at 87% 35%,rgba(132,225,237,.14),transparent 40%),linear-gradient(110deg,#1c3048,#18223e 65%,#2b2948);border-color:#536e8b}
-.home-library-link strong{color:#e6efff;letter-spacing:.06em}
-.home-library-link .home-tile-description{max-width:690px}
-.home-library-link:hover{border-color:#9cdeeb}
-@media(max-width:650px){.home-library-link{grid-column:auto}}
-
 .home-tools,.home-tools form,.duel-header,.duel-footer {
   display:flex;align-items:center;gap:20px;
 }
@@ -201,17 +177,6 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
  .duel-pair small {font-size:12px}
 }
 
-/* Builds tile: full-width closing row under the six tool tiles. */
-.home-section-links .home-builds-link{grid-column:1/-1;min-height:135px;background:radial-gradient(circle at 88% 30%,rgba(245,213,94,.12),transparent 42%),linear-gradient(110deg,#2a2a3e,#1a2c44 62%,#16263a);border-color:#6b6a55}
-.home-builds-link strong{color:#fff4cf;letter-spacing:.06em}
-.home-builds-link:hover{border-color:#f5d55e}
-@media(max-width:650px){.home-section-links .home-builds-link{grid-column:auto}}
-.home-builds-link .home-tile-description{max-width:690px}
-
-/* Builds and Rank Planner share the closing row. */
-@media(min-width:651px){.home-section-links .home-builds-link{grid-column:span 2}}
-.home-ranks-link{min-height:135px;background:radial-gradient(circle at 85% 30%,rgba(117,217,233,.14),transparent 45%),linear-gradient(110deg,#1b2d45,#18223e);border-color:#4f6f8c}
-.home-ranks-link:hover{border-color:#75d9e9}
 
 /* ==========================================================
    HERO (Dec 2026): the room render behind a headline, search,
@@ -312,3 +277,31 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
   .home-tools a { padding: 8px 11px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-hero-gun { animation: none; } }
+
+/* Tool tiles: one style for all eight, each with its own accent colour. */
+.home-section-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.home-feature-link {
+  --accent: var(--home-purple);
+  min-height: 170px; padding: 22px 22px 20px; gap: 7px; border-radius: 12px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%), linear-gradient(160deg, #1b2a40, #141f31);
+  border: 1px solid #33485f;
+}
+.home-feature-link::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); opacity: .85; }
+a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var(--accent); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 60%, transparent); }
+.home-tile-icon { width: 30px; height: 30px; margin-bottom: 8px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.home-feature-link .home-tile-kicker { color: var(--accent); }
+.home-feature-link strong { font-size: clamp(17px, 1.5vw, 21px); letter-spacing: .02em; text-transform: uppercase; }
+.home-feature-link .home-tile-description { max-width: none; font-size: 12.5px; }
+.home-tile-arrow { color: var(--accent); }
+@media (max-width: 1100px) { .home-section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .home-section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-feature-link { min-height: 150px; padding: 16px 14px; }
+  .home-tile-icon { width: 24px; height: 24px; margin-bottom: 4px; }
+  .home-feature-link strong { font-size: 15px; }
+  .home-feature-link .home-tile-description { font-size: 11.5px; }
+}
+@media (max-width: 360px) { .home-section-links { grid-template-columns: minmax(0, 1fr); } }
+/* The wordmark starts at the left edge, clearing the menu button only where the two would meet. */
+.home-header { padding-left: max(0px, calc(70px - max(0px, (100vw - var(--home-content-width)) / 2) - 34px)); }
+@media (max-width: 650px) { .home-header { padding-left: 46px; } }

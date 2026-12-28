@@ -21,6 +21,7 @@
         "dragunovsvu"
       ],
       "id": "dragunov-svu",
+      "thumbnail": "/assets/thumbnails/videos/dragunov-svu.webp",
       "kind": "short"
     },
     {
@@ -30,6 +31,7 @@
         "vector45"
       ],
       "id": "vector-45",
+      "thumbnail": "/assets/thumbnails/videos/vector-45.webp",
       "kind": "short"
     },
     {
@@ -39,6 +41,7 @@
         "ak103"
       ],
       "id": "ak-103",
+      "thumbnail": "/assets/thumbnails/videos/ak-103.webp",
       "kind": "short"
     },
     {
@@ -48,6 +51,7 @@
         "honeybadger"
       ],
       "id": "honey-badger",
+      "thumbnail": "/assets/thumbnails/videos/honey-badger.webp",
       "kind": "short"
     },
     {
@@ -57,6 +61,7 @@
         "m60e6"
       ],
       "id": "m60e6",
+      "thumbnail": "/assets/thumbnails/videos/m60e6.webp",
       "kind": "short"
     },
     {
@@ -66,6 +71,7 @@
         "ots126"
       ],
       "id": "ots-126",
+      "thumbnail": "/assets/thumbnails/videos/ots-126.webp",
       "kind": "short"
     },
     {
@@ -174,6 +180,26 @@
         "uara3"
       ],
       "id": "aug-a3",
+      "kind": "short"
+    },
+    {
+      "title": "Model 870 Build",
+      "url": "",
+      "weapons": [
+        "model870"
+      ],
+      "id": "model-870",
+      "thumbnail": "/assets/thumbnails/videos/model-870.webp",
+      "kind": "short"
+    },
+    {
+      "title": "AR36 Build",
+      "url": "",
+      "weapons": [
+        "ar36"
+      ],
+      "id": "ar36",
+      "thumbnail": "/assets/thumbnails/videos/ar36.webp",
       "kind": "short"
     }
   ]

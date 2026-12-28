@@ -576,3 +576,13 @@ a.wp-vhead:hover strong,a.wp-vhead:focus-visible strong{color:#d9bcff}
 .wp-vgroup-page{margin-top:14px}
 @media (max-width:760px){.wp-vpage-hero{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}}
 @media (max-width:520px){.wp-vtile-art b{left:7px;bottom:7px;padding:3px 7px;font-size:8.5px}.wp-vtile-art::after{right:7px;bottom:7px;width:24px;height:24px;font-size:9px}}
+
+/* Shorts: portrait thumbnails shown whole over a blurred copy. */
+.wp-vtile-portrait img:not(.wp-vtile-blur){object-fit:contain}
+.wp-vtile-blur{filter:blur(14px) brightness(.55) saturate(1.3);transform:scale(1.15)}
+.wp-vpage-short .wp-vpage-art{aspect-ratio:auto;height:min(68vh,460px);width:auto;max-width:100%}
+.wp-vpage-short .wp-vpage-art .wp-vpage-img{object-fit:contain}
+.wp-vpage-art .wp-vtile-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wp-build-vthumb-short{width:44px;aspect-ratio:9/16}
+.wp-build-vthumb-short b{width:20px;height:20px;font-size:8px}
+@media (max-width:760px){.wp-vpage-short .wp-vpage-art{height:auto;aspect-ratio:4/5}}
