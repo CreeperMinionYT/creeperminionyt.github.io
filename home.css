@@ -160,7 +160,7 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
 .duel-header,.duel-footer {justify-content:space-between;color:#bfd0e6;font-size:13px}
 .duel-header {font-weight:700}
 .duel-header .home-kicker {color:#dcb0ff}
-.duel h1 {margin:10px 0 17px;font-size:clamp(24px,3vw,38px);letter-spacing:-.03em}
+.duel :is(h1,h2) {margin:10px 0 17px;font-size:clamp(24px,3vw,38px);letter-spacing:-.03em}
 .duel-pair {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .duel-pair::after {
   content:"VS";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-8deg);
@@ -212,3 +212,103 @@ a.home-feature-link:hover, a.home-feature-link:focus-visible { border-color: var
 @media(min-width:651px){.home-section-links .home-builds-link{grid-column:span 2}}
 .home-ranks-link{min-height:135px;background:radial-gradient(circle at 85% 30%,rgba(117,217,233,.14),transparent 45%),linear-gradient(110deg,#1b2d45,#18223e);border-color:#4f6f8c}
 .home-ranks-link:hover{border-color:#75d9e9}
+
+/* ==========================================================
+   HERO (Dec 2026): the room render behind a headline, search,
+   channel buttons and live counts. The daily matchup sits lower down.
+   ========================================================== */
+.home-header { padding-bottom: 18px; }
+.home-wordmark { font-size: clamp(24px, 3.4vw, 42px); }
+.home-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 20px;
+  margin-top: 22px; padding: clamp(26px, 4.2vw, 58px); min-height: 460px;
+  border: 1px solid #4b4f7a; border-radius: 18px;
+  background:
+    radial-gradient(ellipse 60% 80% at 82% 45%, rgba(184,112,255,.30), transparent 70%),
+    linear-gradient(100deg, rgba(10,14,26,.96) 0%, rgba(12,18,34,.88) 44%, rgba(14,22,40,.45) 100%),
+    url('assets/resources/WebpageBG2-1280.webp') center 40%/cover;
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.home-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px);
+}
+.home-hero-copy { min-width: 0; }
+.home-hero-kicker {
+  display: flex; align-items: center; gap: 10px; margin: 0;
+  color: #d9b8ff; font-size: 11px; font-weight: 800; letter-spacing: .18em;
+}
+.home-hero-kicker img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--home-purple); box-shadow: 0 0 18px rgba(184,112,255,.55); }
+.home-hero h1 {
+  margin: 18px 0 0; font-size: clamp(32px, 4.1vw, 58px); line-height: 1.02; letter-spacing: -.035em; font-weight: 900;
+  text-shadow: 0 6px 30px rgba(0,0,0,.45);
+}
+.home-hero h1 em {
+  display: block; font-style: normal;
+  background: linear-gradient(90deg, #e3c2ff, #b870ff 45%, #74d9ea); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.home-hero-text { max-width: 560px; margin: 18px 0 0; color: #c3d2e0; font-size: clamp(14px, 1.25vw, 17px); line-height: 1.6; }
+.home-hero-search { display: flex; max-width: 560px; margin-top: 26px; box-shadow: 0 12px 34px -14px rgba(0,0,0,.8); }
+.home-hero-search input {
+  flex: 1; min-width: 0; height: 52px; padding: 0 18px; border: 1px solid #5a6a8d; border-right: 0; border-radius: 10px 0 0 10px;
+  background: rgba(12,20,36,.92); color: #fff; font: 15px Arial, sans-serif;
+}
+.home-hero-search input::placeholder { color: #9fb2c6; }
+.home-hero-search input:focus { outline: none; border-color: var(--home-purple); box-shadow: 0 0 0 3px rgba(184,112,255,.25); }
+.home-hero-search button {
+  height: 52px; padding: 0 24px; border: 0; border-radius: 0 10px 10px 0; cursor: pointer;
+  background: linear-gradient(135deg, #9a5cf0, #6d3fc4); color: #fff; font-weight: 800; letter-spacing: .04em;
+}
+.home-hero-search button:hover { filter: brightness(1.12); }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.home-cta {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid #55688a; background: rgba(18,28,46,.75); font-size: 13px; font-weight: 800; text-decoration: none;
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.home-cta:hover, .home-cta:focus-visible { border-color: var(--home-purple); transform: translateY(-1px); }
+.home-cta-yt { border-color: #d6403a; background: #c4302b; }
+.home-cta-yt:hover, .home-cta-yt:focus-visible { background: #e0403a; border-color: #ff7a74; }
+.home-hero-stats { display: flex; gap: clamp(18px, 3vw, 42px); margin: 30px 0 0; }
+.home-hero-stats div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.home-hero-stats dd { margin: 0; font-size: clamp(26px, 3vw, 40px); font-weight: 900; line-height: 1; color: #fff; }
+.home-hero-stats dt { color: #9fb5ca; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.home-hero-art { position: relative; height: 100%; min-height: 320px; }
+.home-hero-gun {
+  position: absolute; display: block; height: auto; pointer-events: none;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(184,112,255,.18));
+  animation: home-float 7s ease-in-out infinite;
+}
+.home-hero-gun-1 { width: 96%; right: -4%; top: 6%; transform: rotate(-6deg); }
+.home-hero-gun-2 { width: 100%; right: 2%; top: 38%; transform: rotate(4deg); animation-delay: -2.3s; }
+.home-hero-gun-3 { width: 40%; right: 8%; top: 70%; transform: rotate(-3deg); animation-delay: -4.6s; }
+@keyframes home-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.home-tools { justify-content: flex-start; gap: 8px; margin: 18px 0 6px; }
+.home-tools a {
+  padding: 9px 14px; border: 1px solid var(--home-border); border-radius: 999px; background: rgba(22,34,52,.8);
+  font-size: 12px; letter-spacing: .02em; transition: border-color .16s, background .16s;
+}
+.home-tools a:hover, .home-tools a:focus-visible { border-color: var(--home-purple); background: #26344d; text-decoration: none; }
+.home-daily-heading { margin-top: 40px; }
+@media (max-width: 950px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .home-hero-art { min-height: 0; height: 170px; order: -1; margin: -8px 0 0; }
+  .home-hero-gun-1 { width: 62%; right: auto; left: 2%; top: 4%; }
+  .home-hero-gun-2 { width: 62%; right: 0; top: 30%; }
+  .home-hero-gun-3 { display: none; }
+}
+@media (max-width: 650px) {
+  .home-hero { margin-top: 16px; padding: 22px 18px 24px; border-radius: 14px; }
+  .home-hero-art { height: 120px; }
+  .home-hero-kicker { font-size: 9px; letter-spacing: .12em; }
+  .home-hero-kicker img { width: 28px; height: 28px; }
+  .home-hero h1 { margin-top: 14px; }
+  .home-hero-search input, .home-hero-search button { height: 48px; }
+  .home-hero-search button { padding: 0 16px; }
+  .home-hero-stats { margin-top: 22px; }
+  .home-cta { font-size: 12px; min-height: 40px; }
+  .home-tools { gap: 6px; }
+  .home-tools a { padding: 8px 11px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-hero-gun { animation: none; } }
