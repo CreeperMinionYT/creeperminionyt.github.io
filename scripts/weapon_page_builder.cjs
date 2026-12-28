@@ -394,7 +394,8 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  const channelHTML='<section class="wp-section" id="wp-channel" hidden data-name="'+e(w.weapon)+'" data-match="'+e([...new Set(matchIds)].join(' '))+'">'+
   '<div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION VIDEOS</p><h2>'+e(w.weapon)+' on the channel</h2></div><a href="/videos/">ALL VIDEOS ↗</a></div>'+
   '<div class="cm-vgrid"></div></section>';
- const content=hero+overviewSection(w)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+channelHTML+details(w,originHTML)+
+ // Who the gun is first (overview, then its details), then how it performs, then how to build it.
+ const content=hero+overviewSection(w)+details(w,originHTML)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+channelHTML+
  related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
