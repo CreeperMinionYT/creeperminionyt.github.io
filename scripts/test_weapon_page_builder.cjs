@@ -63,13 +63,21 @@ assert.ok(withBuild['weapons/example/index.html'].includes('/builds/#example'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,weapon:'typo'}]}),/Unknown weapon ID typo/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,slots:{}}]}),/missing optics/);
 
-const community={source:'Sheet <name>',source_url:'https://docs.google.com/spreadsheets/d/x/edit',updated:{primaries:'2026-11-09'},
- primaries:[{weapon:'example',slots:{optics:null,barrel:'Brake',underbarrel:'Grip',other:'Default',ammo:'AP <rounds>'}}],
- secondaries:[{name:'SIDEARM',class:'Pistol',rank:4,slots:{optics:'Dot',barrel:'Default',other:'Default',ammo:'Default'}}]};
-const withCommunity=generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},community);
-const cProfile=withCommunity['weapons/example/index.html'];
-assert.ok(cProfile.includes('id="wp-cbuild"')&&cProfile.includes('AP &lt;rounds&gt;')&&cProfile.includes('Sheet &lt;name&gt;')&&cProfile.includes('updated Nov 9, 2026'));
-assert.ok(!cProfile.includes('<dt>Optics</dt>'),'Blank community slot shown');
-assert.ok(withCommunity['builds/index.html'].includes('id="community"')&&withCommunity['builds/index.html'].includes('SIDEARM'));
-assert.ok(!generateSite({weapons:[w]},{weapons:[]})['weapons/example/index.html'].includes('wp-cbuild'));
-assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{...community,primaries:[{weapon:'typo',slots:{}}]}),/Unknown weapon ID typo in community-builds/);
+const alt={primaries:[{weapon:'example',builds:[{theme:'low-recoil',slots:{optics:null,barrel:'Brake',underbarrel:'Grip',other:'Default',ammo:'AP <rounds>'}},{theme:'ttk',slots:{optics:'Dot',barrel:'Default',underbarrel:'Default',other:'Default',ammo:'Default'}}]}],
+ secondaries:[{name:'SIDEARM',class:'Pistol',rank:4,builds:[{theme:'mobility',slots:{optics:'Dot',barrel:'Default',other:'Default',ammo:'Default'}}]}]};
+const withAlt=generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},alt);
+const aProfile=withAlt['weapons/example/index.html'];
+assert.ok(aProfile.includes('id="wp-abuilds"')&&aProfile.includes('AP &lt;rounds&gt;')&&aProfile.includes('wp-theme-low-recoil')&&aProfile.includes('wp-theme-ttk'));
+assert.ok(!aProfile.includes('<dt>Optics</dt><dd></dd>'),'Blank alternate slot shown');
+assert.ok(withAlt['builds/index.html'].includes('id="alternate"')&&withAlt['builds/index.html'].includes('SIDEARM')&&withAlt['builds/index.html'].includes('Secondary / Pistol'));
+assert.ok(!generateSite({weapons:[w]},{weapons:[]})['weapons/example/index.html'].includes('wp-abuild'));
+assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'typo',builds:[]}]}),/Unknown weapon ID typo in alternate-builds/);
+assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'speed',slots:{}}]}]}),/Unknown build theme speed/);
+const vsrc={videos:[{id:'guide',title:'Guide',url:'',weapons:['example'],thumbnail:'/assets/thumbnails/videos/guide.webp'}]};
+const vb=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},vsrc,{builds:[{...build,theme:'ttk',video:'guide'}]});
+assert.ok(vb['builds/index.html'].includes('https://www.youtube.com/@creeper_minion/videos')&&vb['builds/index.html'].includes('/assets/thumbnails/videos/guide.webp'));
+const vb2=generateSite({weapons:[w]},{weapons:[]},{videos:[{...vsrc.videos[0],url:'https://youtu.be/abcdefghijk'}]},{builds:[{...build,video:'guide'}]});
+assert.ok(vb2['weapons/example/index.html'].includes('href="https://youtu.be/abcdefghijk"'));
+assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},vsrc,{builds:[{...build,video:'nope'}]}),/Unknown video nope/);
+const longName=makeProfile({...w,weapon:'INTERVENTION'},[w],[]);
+assert.ok(longName.includes('--wp-name-len:12'));

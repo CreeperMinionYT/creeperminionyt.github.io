@@ -142,36 +142,55 @@
   refresh();
 })();
 
-/* Builds page: filter the community builds by gun, class or attachment. */
+/* Builds page: search the alternate builds and filter every build by theme. */
 (() => {
   'use strict';
-  const input = document.getElementById('wp-cbuild-search');
-  if (!input) return;
-  const cards = [...document.querySelectorAll('.wp-cbuild')];
-  const groups = [...document.querySelectorAll('.wp-cbuild-group')];
-  const titles = [...document.querySelectorAll('.wp-cbuild-slot-title')];
-  const count = document.getElementById('wp-cbuild-count');
-  const none = document.getElementById('wp-cbuild-noresult');
+  const input = document.getElementById('wp-abuild-search');
+  const themeButtons = [...document.querySelectorAll('[data-theme-filter]')];
+  if (!input && !themeButtons.length) return;
+  const guns = [...document.querySelectorAll('.wp-agun')];
+  const cats = [...document.querySelectorAll('.wp-acat')];
+  const videoBuilds = [...document.querySelectorAll('.wp-build[data-theme]')];
+  const groups = [...document.querySelectorAll('.wp-vgroup')];
+  const count = document.getElementById('wp-abuild-count');
+  const none = document.getElementById('wp-abuild-noresult');
+  const defaultOpen = new Set(cats.filter(c => c.open));
+  const active = new Set();
+  const themeOk = theme => !active.size || active.has(theme);
   const run = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = (input?.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
-    for (const card of cards) {
-      const hit = words.every(word => card.dataset.search.includes(word));
-      card.hidden = !hit;
+    for (const gun of guns) {
+      let any = false;
+      for (const build of gun.querySelectorAll('.wp-abuild')) {
+        build.hidden = !themeOk(build.dataset.theme);
+        if (!build.hidden) any = true;
+      }
+      const hit = any && words.every(word => gun.dataset.search.includes(word));
+      gun.hidden = !hit;
       if (hit) shown++;
     }
-    for (const group of groups) group.hidden = !group.querySelector('.wp-cbuild:not([hidden])');
-    for (const title of titles) {
-      let next = title.nextElementSibling, any = false;
-      while (next && !next.matches('.wp-cbuild-slot-title, .wp-library-noresult')) {
-        if (next.matches('.wp-cbuild-group') && !next.hidden) any = true;
-        next = next.nextElementSibling;
-      }
-      title.hidden = !any;
+    const filtering = words.length > 0 || active.size > 0;
+    for (const cat of cats) {
+      const visible = cat.querySelectorAll('.wp-agun:not([hidden])').length, has = visible > 0;
+      cat.hidden = !has;
+      const label = cat.querySelector('.wp-acat-count');
+      if (label) label.textContent = visible + (visible === 1 ? ' GUN' : ' GUNS');
+      cat.open = filtering ? has : defaultOpen.has(cat);
     }
-    count.textContent = shown + (shown === 1 ? ' BUILD' : ' BUILDS');
-    none.hidden = shown > 0;
+    for (const card of videoBuilds) card.hidden = !themeOk(card.dataset.theme);
+    for (const group of groups) group.hidden = !group.querySelector('.wp-build:not([hidden])');
+    if (count) count.textContent = shown + (shown === 1 ? ' GUN' : ' GUNS');
+    if (none) none.hidden = shown > 0;
   };
-  input.addEventListener('input', run);
+  for (const button of themeButtons) {
+    button.addEventListener('click', () => {
+      const theme = button.dataset.themeFilter;
+      if (active.has(theme)) active.delete(theme); else active.add(theme);
+      button.setAttribute('aria-pressed', String(active.has(theme)));
+      run();
+    });
+  }
+  input?.addEventListener('input', run);
   run();
 })();

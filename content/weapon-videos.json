@@ -3,7 +3,15 @@
     {
       "title": "Top 5 BEST Low Rank Guns",
       "url": "",
-      "weapons": ["m4", "ar36", "m60e6", "model870", "msbsc"]
+      "weapons": [
+        "m4",
+        "ar36",
+        "m60e6",
+        "model870",
+        "msbsc"
+      ],
+      "id": "top5-low-rank-guns",
+      "thumbnail": "/assets/thumbnails/videos/top5-low-rank-guns.webp"
     }
   ]
 }

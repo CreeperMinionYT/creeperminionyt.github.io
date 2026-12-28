@@ -30,7 +30,7 @@ on:
       - 'content/weapon-videos.json'
       - 'content/weapon-supplement.json'
       - 'content/builds.json'
-      - 'content/community-builds.json'
+      - 'content/alternate-builds.json'
       - 'armory/**'
       - 'script.js'
       - 'weapons/library.js'

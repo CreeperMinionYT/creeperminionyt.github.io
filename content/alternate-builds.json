@@ -1,0 +1,2587 @@
+{
+ "about": "Alternate builds for every gun. Each build has a theme: low-recoil, mobility or ttk (time to kill). A gun can list several builds. Optics are a personal choice.",
+ "primaries": [
+  {
+   "weapon": "ak12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "BARS Barrel", "underbarrel": "Vertical Grip", "other": "Full Stock", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "weapon": "vz806",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "Extend Stock", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "msbsb",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "Red Laser", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "an94",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "asval",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Suppressor", "underbarrel": "Vertical Grip", "other": "Full Stock", "ammo": "9x39mm BP"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk16socom",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Extended Stock", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "uara1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Folded Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m16a4",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Collapsible Stock", "ammo": ".25-45 Sharps"}
+    }
+   ]
+  },
+  {
+   "weapon": "ar36",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Extend Stock", "ammo": ".300 BLK"}
+    }
+   ]
+  },
+  {
+   "weapon": "m16a1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Angled Grip", "other": "A2 Stock", "ammo": "M855"}
+    }
+   ]
+  },
+  {
+   "weapon": "m16a3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Potato Grip", "other": "Burst Grouping", "ammo": "6.5 Grendel"}
+    }
+   ]
+  },
+  {
+   "weapon": "type20",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Integral Suppressor", "underbarrel": "Potato Grip", "other": "Extend Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "f90mbr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Marksman Barrel", "underbarrel": "Potato Grip", "other": "Red Laser", "ammo": ".224 Valkyrie"}
+    }
+   ]
+  },
+  {
+   "weapon": "k2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Marksman Barrel", "underbarrel": "Potato Grip", "other": "Full Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "famasg2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak47",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Underfolded Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "l85a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m416",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "M16 Stock", "ammo": "6.8x43mm SPC"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak74",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Collapsible Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "famasf1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "qbz95",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "akm",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Vertical Grip", "other": "Collapsible Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "qbz97a",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak103",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "BARS Barrel", "underbarrel": "Vertical Grip", "other": "Yellow Laser", "ammo": "6.5 Grendel"}
+    }
+   ]
+  },
+  {
+   "weapon": "tar21",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Duplex"}
+    }
+   ]
+  },
+  {
+   "weapon": "type88",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "T-Brake", "underbarrel": "Potato Grip", "other": "Full Stock", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "m231",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DCL 120", "barrel": "X-Ring", "underbarrel": "Pistol Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "c7a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Carbine Barrel", "underbarrel": "Handstop", "other": "Yellow Laser", "ammo": ".20 Tact"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak12m",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "Extended Stock", "ammo": "Super Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "mac15",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "weapon": "stg44",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Green Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "ia2ar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Muzzle Booster", "underbarrel": "Potato Grip", "other": "Collapsible Stock", "ammo": ".223 Rem"}
+    }
+   ]
+  },
+  {
+   "weapon": "vz808",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Marksman Barrel", "underbarrel": "Potato Grip", "other": "Extend Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "l85a3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "T-Brake", "underbarrel": "Potato Grip", "other": "Yellow Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak15",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Potato Grip", "other": "Gen 4 Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "spearlt",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Halbek Device", "underbarrel": "Potato Grip", "other": "MOE Stock", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "weapon": "vhsd2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "Red Laser", "ammo": "Beta C Drum Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak19",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Extended Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m38a7",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Potato Grip", "other": "Full Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "aek971",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Halbek Device", "underbarrel": "Potato Grip", "other": "Carbine Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m16a2e2acr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Potato Grip", "other": "Full Stock", "ammo": "Phase-1 Duplex"}
+    }
+   ]
+  },
+  {
+   "weapon": "gerat90",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Vertical Grip", "other": "Green Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "c25",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Default", "ammo": ".20 Tact"}
+    }
+   ]
+  },
+  {
+   "weapon": "m4a1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Compensator", "underbarrel": "Sideways Grip", "other": "Light Stock", "ammo": ".25-45 Sharps"}
+    }
+   ]
+  },
+  {
+   "weapon": "ar36k",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Light Stock", "ammo": ".300 BLK"}
+    }
+   ]
+  },
+  {
+   "weapon": "m4",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Skeleton Grip", "other": "Light Stock", "ammo": ".25-45 Sharps"}
+    }
+   ]
+  },
+  {
+   "weapon": "l22a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "X-Ring", "underbarrel": "Angled Grip", "other": "Default", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "msbsc",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "HBAR KIT", "underbarrel": "Potato Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak12u",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Compensator", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "groza1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ots126",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Collapsible Stock", "ammo": "7N31 SAP"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak9",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Squad Barrel", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "uara3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Integral Suppressor", "underbarrel": "Folding Grip", "other": "Default", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "pdc45",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Skeleton Grip", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "weapon": "k1a",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Kousaku Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "sr3m",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Folding Grip", "other": "Buffer Tube Stock", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk16socomsc",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Integral Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Subsonic"}
+    }
+   ]
+  },
+  {
+   "weapon": "groza4",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Default", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "9x39mm BP"}
+    }
+   ]
+  },
+  {
+   "weapon": "stg89c",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Yellow Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "1858carbine",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA11 Acog", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "sa58osw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Buffer Tube Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak105",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "5.56x45mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "jury",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Long Barrel", "underbarrel": "Handstop", "other": "Default", "ammo": "Exotic Slugs"}
+    }
+   ]
+  },
+  {
+   "weapon": "rsquared",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Default", "underbarrel": "Handstop", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "gyrojetcarbine",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Default", "underbarrel": "Handstop", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "c8a3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Carbine Barrel", "underbarrel": "Folding Grip", "other": "SOPMOD Stock", "ammo": ".20 Tact"}
+    }
+   ]
+  },
+  {
+   "weapon": "x95r",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Default", "ammo": ".300 BLK"}
+    }
+   ]
+  },
+  {
+   "weapon": "saltyweasel",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Compact Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m337",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mg89b",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "virtus",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Integral Suppressor", "underbarrel": "Folding Grip", "other": "Pistol Brace", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "minifix",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "SD Barrel", "underbarrel": "Skeleton Grip", "other": "Reduced Mag", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ef88",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Marksman Barrel", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "aek973s",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Angled Grip", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "colacannon",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Cannon Ball", "underbarrel": "Handstop", "other": "Default", "ammo": ".50 Beowulf"}
+    }
+   ]
+  },
+  {
+   "weapon": "pkpbychok",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Red Laser", "other": "Default", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "mts569",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "smx9k",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Compensator", "underbarrel": "Sideways Grip", "other": "MP5K Stock", "ammo": "10mm Auto"}
+    }
+   ]
+  },
+  {
+   "weapon": "pdx45",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Long Barrel", "underbarrel": "Folding Grip", "other": "Default", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "weapon": "ar36c",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Light Stock", "ammo": ".300 BLK"}
+    }
+   ]
+  },
+  {
+   "weapon": "x46a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Long Barrel", "underbarrel": "Folding Grip", "other": "Default", "ammo": "5.7x28mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "mac10",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Sionics Suppressor", "underbarrel": "Sideways Grip", "other": "Extend Stock", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "weapon": "p90",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Long Barrel", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "mp9",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "X-Ring", "underbarrel": "Default", "other": "Remove Limiter", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk16socomcqb",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Medium Suppressor", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "7.62x51mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "mars",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Muffler", "underbarrel": "Potato Grip", "other": "Red Laser", "ammo": "9x30mm MARS"}
+    }
+   ]
+  },
+  {
+   "weapon": "smx9",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Long Barrel", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "xm633doe",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Long Barrel", "underbarrel": "Red Laser", "other": "Burst Grouping", "ammo": "Beta C Drum Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "l2a3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Long Barrel", "underbarrel": "Sideways Grip", "other": "Remove Stock", "ammo": ".45 ACP"}
+    }
+   ]
+  },
+  {
+   "weapon": "smx9sd",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Long Barrel", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "honeybadger",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Trash Panda", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Subsonic"}
+    }
+   ]
+  },
+  {
+   "weapon": "smx10",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Long Barrel", "underbarrel": "Skeleton Grip", "other": "Flashlight Off", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m3a1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "OSS Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "weapon": "smx910",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Long Barrel", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "uzi",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Long Barrel", "underbarrel": "Folding Grip", "other": "Light Bolt", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "weapon": "uara3para",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Long Barrel", "underbarrel": "Skeleton Grip", "other": "Default", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "weapon": "k7",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Default", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "aks74u",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Full Stock", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "ppsh41",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Obrez Barrel", "underbarrel": "Angled Grip", "other": "Remove Stock", "ammo": "35rd Box Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "falparashorty",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Folded Stock", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "vector45",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "pp19bizon",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "7.62x25mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "mp40",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Medium Suppressor", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "weapon": "x95smg",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Default", "ammo": "5.56x30mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "tommygun",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "underbarrel": "Stubby Grip", "other": "30rd Mag", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "weapon": "rama1130",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Long Barrel", "underbarrel": "Angled Grip", "other": "Default", "ammo": ".380 ACP"}
+    }
+   ]
+  },
+  {
+   "weapon": "mac31",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Drum Magazine"}
+    }
+   ]
+  },
+  {
+   "weapon": "ia2smg",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "bwc9a",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Burst Conv.", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "five0",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Full Auto Conv.", "ammo": ".45 ACP"}
+    }
+   ]
+  },
+  {
+   "weapon": "luty",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "X-Ring", "underbarrel": "Folding Grip", "other": "Full Stock", "ammo": "32rd Double Stack"}
+    }
+   ]
+  },
+  {
+   "weapon": "m416c",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Default", "ammo": "Beta C Drum Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "rattler",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "LT Kit", "ammo": ".223 Remington"}
+    }
+   ]
+  },
+  {
+   "weapon": "famascommando",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "underbarrel": "Angled Grip", "other": "Default", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "lsvm04",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Collapsible Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m249saw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Compensator", "underbarrel": "Angled Grip", "other": "Collapsible Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m60e6",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "uarhbar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Skeleton Grip", "other": "Closed Bolt Conv.", "ammo": "60RD Drum"}
+    }
+   ]
+  },
+  {
+   "weapon": "iar36",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": ".300 BLK"}
+    }
+   ]
+  },
+  {
+   "weapon": "rpk12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "l86a2lsw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Skeleton Grip", "other": "Red Laser", "ammo": "60rd Magazine"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak12br",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "rpk",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Drum Magazine"}
+    }
+   ]
+  },
+  {
+   "weapon": "mg80",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "hamriar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Muzzle Booster", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "6.8x43mm SPC"}
+    }
+   ]
+  },
+  {
+   "weapon": "rpk74",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Super Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "qjb95lsw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Skeleton Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mg3kws",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Skeleton Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "falo5041",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "PRS Full Stock", "ammo": "Drum Magazine"}
+    }
+   ]
+  },
+  {
+   "weapon": "m1918a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m27iar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Squad Barrel", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "60 Round Mag."}
+    }
+   ]
+  },
+  {
+   "weapon": "rpk16",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Super Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "pkppecheneg",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Compensator", "underbarrel": "Red Laser", "other": "PT-2 Klassika Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mgv176",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Compensator", "underbarrel": "Sideways Grip", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "weapon": "pkm",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Red Laser", "other": "Default", "ammo": "10/4.5x54mm FSDS"}
+    }
+   ]
+  },
+  {
+   "weapon": "stoner96",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Muzzle Booster", "underbarrel": "Handstop", "other": "Collapsible Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "aek999",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Carbine Barrel", "underbarrel": "Red Laser", "other": "Full Stock", "ammo": "10/4.5x54mm FSDS"}
+    }
+   ]
+  },
+  {
+   "weapon": "chainsaw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Default", "barrel": "Muzzle Booster", "underbarrel": "Red Laser", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "mg42",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Compensator", "underbarrel": "Skeleton Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "reapr338",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "kordr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m14",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "X-Ring", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "neowulfecr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "SOPMOD Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk17socom",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Red Laser", "other": "Light Stock", "ammo": "Fast Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "stg59h",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Yellow Laser", "other": "Collapsible Stock", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "gustav66",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Vertical Grip", "other": "Default", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m417a2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "fal5063para",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "henry4570",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Remove Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "fal5000",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "PRS Full Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "vz806br",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak308",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Red Laser", "other": "Red Laser", "ammo": "XM155 'SILENT'"}
+    }
+   ]
+  },
+  {
+   "weapon": "ia2br",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Collapsible Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m7ngsw",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Collapsible Stock", "ammo": "XM1188"}
+    }
+   ]
+  },
+  {
+   "weapon": "hcar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "underbarrel": "Red Laser", "other": "HCAR Open Bolt", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "doombox",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Sideways Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "shak12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Halbek Device", "underbarrel": "Angled Grip", "other": "Green Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk17ultralight",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Red Laser", "ammo": "Drum Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "rm277",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Default", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "qbu88",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Comp Aimpoint", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Default", "ammo": "D8P88"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk11mod2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Collapsible Stock", "ammo": "Fast Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "sks",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Default", "barrel": "Muzzle Booster", "underbarrel": "Handstop", "other": "Retract Stock", "ammo": ".366 Shot"}
+    }
+   ]
+  },
+  {
+   "weapon": "pl8",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Binary Trigger", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "dragunovsvu",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "9.6x53mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "vssvintorez",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Default", "underbarrel": "Folding Grip", "other": "Collapsible Stock", "ammo": "9x39 SPP"}
+    }
+   ]
+  },
+  {
+   "weapon": "jg90",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "m21",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Muzzle Brake", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "neowulftcr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Squad Barrel", "underbarrel": "Handstop", "other": "Binary Trigger", "ammo": "5.56x45mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "sa58spr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Carbine Barrel", "underbarrel": "Handstop", "other": "Buffer Tube Stock", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk20ssr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Muzzle Booster", "underbarrel": "Handstop", "other": "Light Stock", "ammo": "6.5mm Creedmoor"}
+    }
+   ]
+  },
+  {
+   "weapon": "r1022",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "saigasar",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Default", "ammo": "5.6x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "svk12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "underbarrel": "Folding Grip", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "vz806pps",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Light Stock", "ammo": "20RD Magazine"}
+    }
+   ]
+  },
+  {
+   "weapon": "uara3m2",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "ELFX", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Burst Grouping", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "regulator",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Braced Stock", "ammo": "7.62x39mm"}
+    }
+   ]
+  },
+  {
+   "weapon": "m28gdmr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Marksman Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "mk12spr",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "SPEC. Reflex", "barrel": "Comped Suppressor", "underbarrel": "Stubby Grip", "other": "Collapsible Stock", "ammo": "M855A1"}
+    }
+   ]
+  },
+  {
+   "weapon": "intervention",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "model700",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "cslr3",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "CS/OS15", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "aws",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Default", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "7.62x51mm Sub."}
+    }
+   ]
+  },
+  {
+   "weapon": "bfg50",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "NXS 8-32", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Light Stock", "ammo": ".416 Barrett"}
+    }
+   ]
+  },
+  {
+   "weapon": "awm",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": ".308 Win."}
+    }
+   ]
+  },
+  {
+   "weapon": "trg42",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "TRG-S Kit"}
+    }
+   ]
+  },
+  {
+   "weapon": "mosinnagant",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Extended Mag", "ammo": ".410 Bore"}
+    }
+   ]
+  },
+  {
+   "weapon": "dragunovsvds",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Muzzle Brake", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m110a1csass",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Muzzle Booster", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "20 Round Mag."}
+    }
+   ]
+  },
+  {
+   "weapon": "cslr4a",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "CS/OS15", "barrel": "Muzzle Booster", "underbarrel": "Handstop", "other": "Red Laser", "ammo": ".308 Win."}
+    }
+   ]
+  },
+  {
+   "weapon": "thefix",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "m1903",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "weapon": "k14",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "KOM 10x42", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": ".308 Win."}
+    }
+   ]
+  },
+  {
+   "weapon": "rcs1022",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Braced Stock", "ammo": ".17 HMR"}
+    }
+   ]
+  },
+  {
+   "weapon": "hecateii",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ft300",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Heavy Barrel", "underbarrel": "Olympic Foregrip", "other": "Red Laser", "ammo": ".308 Win."}
+    }
+   ]
+  },
+  {
+   "weapon": "m82a1",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Leupold Mark 4", "barrel": "M107 Muzzle Brake", "underbarrel": "Handstop", "other": "M107 Kit", "ammo": "M903 Slapshot"}
+    }
+   ]
+  },
+  {
+   "weapon": "ballista",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": ".300 WinMag"}
+    }
+   ]
+  },
+  {
+   "weapon": "scoutrifle",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "9.5x59MMRB"}
+    }
+   ]
+  },
+  {
+   "weapon": "wa2000",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Default", "ammo": ".300 WinMag"}
+    }
+   ]
+  },
+  {
+   "weapon": "timberwolf",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Precision Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ntw20",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "CS/OS15", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "14.5x14mm B-32"}
+    }
+   ]
+  },
+  {
+   "weapon": "dsr50",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PM II", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Light Stock", "ammo": ".416 Barrett"}
+    }
+   ]
+  },
+  {
+   "weapon": "vks",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "TA44 Acog", "barrel": "Heavy Barrel", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "ksg12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Light Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "model870",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Improved Choke", "underbarrel": "Handstop", "other": "Extended Tube", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "ak1276",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Muzzle Brake", "underbarrel": "Handstop", "other": "Full Stock", "ammo": ".410 Bore"}
+    }
+   ]
+  },
+  {
+   "weapon": "m3712g",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Mars", "barrel": "Modified Choke", "underbarrel": "Extended Tube", "other": "Teufort Grip", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "terminator12g",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Full Choke", "underbarrel": "Handstop", "other": "Retract Stock", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "ks23m",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Sporting Barrel", "underbarrel": "Handstop", "other": "Remove Stock", "ammo": "Shrapnel-25"}
+    }
+   ]
+  },
+  {
+   "weapon": "saiga12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Mars", "barrel": "Lengthened Barrel", "underbarrel": "Handstop", "other": "Remove Stock", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "stevensdb",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Default", "barrel": "Modified Choke", "underbarrel": "Handstop", "other": "Remove Stock", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "egun",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Default", "underbarrel": "Sideways Grip", "other": "Crowd Control", "ammo": "Heavy Discs"}
+    }
+   ]
+  },
+  {
+   "weapon": "scx12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Paradox Choke", "underbarrel": "Handstop", "other": "Light Stock", "ammo": "Slugs"}
+    }
+   ]
+  },
+  {
+   "weapon": "aa12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Medium Suppressor", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "20RD Drum"}
+    }
+   ]
+  },
+  {
+   "weapon": "spas12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": null, "barrel": "Improved Choke", "underbarrel": "Handstop", "other": "Red Laser", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "weapon": "dt11",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Integral Suppressor", "underbarrel": "Handstop", "other": "Olympian Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "weapon": "usas12",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Modified Choke", "underbarrel": "Angled Grip", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  }
+ ],
+ "secondaries": [
+  {
+   "name": "BOXY BUSTER",
+   "class": "Pistol",
+   "rank": "inf",
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Super Delta Sight", "barrel": "Flamethrower Mod", "other": "39rd Drum", "ammo": "Almond Milk"}
+    }
+   ]
+  },
+  {
+   "name": "G17",
+   "class": "Pistol",
+   "rank": 0,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "X-Ring", "other": "G Switch", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "M9",
+   "class": "Pistol",
+   "rank": 0,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Osprey Suppressor", "other": "Default", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "name": "M1911A1",
+   "class": "Pistol",
+   "rank": 8,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Halbek Device", "other": "Shoulder Stock", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "M17",
+   "class": "Pistol",
+   "rank": 13,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "X-Ring", "other": "Default", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "name": "DEAGLE L5",
+   "class": "Pistol",
+   "rank": 18,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Extended Barrel", "other": "Red Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "G21",
+   "class": "Pistol",
+   "rank": 21,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "X-Ring", "other": "G Switch", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "name": "G23",
+   "class": "Pistol",
+   "rank": 23,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "X-Ring", "other": "G Switch", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "M45A1",
+   "class": "Pistol",
+   "rank": 34,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Halbek Device", "other": "Shoulder Stock", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "name": "G40",
+   "class": "Pistol",
+   "rank": 40,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Muzzle Brake", "other": "G Stock", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "name": "KG-99",
+   "class": "Pistol",
+   "rank": 50,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Light Suppressor", "other": "Default", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "name": "G50",
+   "class": "Pistol",
+   "rank": 50,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Heavy Barrel", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "FIVE SEVEN",
+   "class": "Pistol",
+   "rank": 57,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "other": "Full Auto Conv.", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "ZIP 22",
+   "class": "Pistol",
+   "rank": 61,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Light Suppressor", "other": "Pro Mag", "ammo": "Rat Shot"}
+    }
+   ]
+  },
+  {
+   "name": "GI M1",
+   "class": "Pistol",
+   "rank": 73,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Halbek Device", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "HARDBALLER",
+   "class": "Pistol",
+   "rank": 84,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Halbek Device", "other": "Extended Stock", "ammo": "Plus P"}
+    }
+   ]
+  },
+  {
+   "name": "IZHEVSK PB",
+   "class": "Pistol",
+   "rank": 91,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Default", "other": "Extended Mag", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "MAKAROV PM",
+   "class": "Pistol",
+   "rank": 92,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Long Barrel", "other": "Extended Mag", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "GB-22",
+   "class": "Pistol",
+   "rank": 99,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Medium Suppressor", "other": "Default", "ammo": ".50 AE"}
+    }
+   ]
+  },
+  {
+   "name": "DEAGLE XIX",
+   "class": "Pistol",
+   "rank": 102,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Medium Suppressor", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "AUTOMAG III",
+   "class": "Pistol",
+   "rank": 109,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Medium Suppressor", "other": "Default", "ammo": ".50 AE"}
+    }
+   ]
+  },
+  {
+   "name": "GSH-18",
+   "class": "Pistol",
+   "rank": 119,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Muzzle Brake", "other": "Default", "ammo": "7N31 SAP"}
+    }
+   ]
+  },
+  {
+   "name": "GYROJET MARK I",
+   "class": "Pistol",
+   "rank": 122,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Short Barrel", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "GSP",
+   "class": "Pistol",
+   "rank": 131,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Heavy Suppressor", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "GRIZZLY",
+   "class": "Pistol",
+   "rank": 143,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Heavy Suppressor", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "M2011",
+   "class": "Pistol",
+   "rank": 146,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Long Barrel", "other": "Default", "ammo": "9mm Major"}
+    }
+   ]
+  },
+  {
+   "name": "U-416/22",
+   "class": "Pistol",
+   "rank": 152,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Coyote Sight", "barrel": "Squad Barrel", "other": "Skeleton Grip", "ammo": "30 Round Magazine"}
+    }
+   ]
+  },
+  {
+   "name": "ALIEN",
+   "class": "Pistol",
+   "rank": 179,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Medium Suppressor", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "AF2011-A1",
+   "class": "Pistol",
+   "rank": 201,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "AMT-Terminator", "barrel": "Halbek Device", "other": "Shoulder Stock", "ammo": ".45 Super"}
+    }
+   ]
+  },
+  {
+   "name": "MAC-11",
+   "class": "Machine Pistol",
+   "rank": 0,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Medium Suppressor", "other": "Extend Stock", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "G18C",
+   "class": "Machine Pistol",
+   "rank": 17,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "other": "Default", "ammo": "33rd Mag"}
+    }
+   ]
+  },
+  {
+   "name": "93R",
+   "class": "Machine Pistol",
+   "rank": 26,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "other": "Raffica Stock", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "PP-2000",
+   "class": "Machine Pistol",
+   "rank": 42,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "other": "Default", "ammo": "7N31 SAP"}
+    }
+   ]
+  },
+  {
+   "name": "TEC-9",
+   "class": "Machine Pistol",
+   "rank": 50,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "X-Ring", "other": "Full Stock", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "name": "MICRO UZI",
+   "class": "Machine Pistol",
+   "rank": 68,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OEG", "barrel": "X-Ring", "other": "Default", "ammo": "Hollow Point"}
+    }
+   ]
+  },
+  {
+   "name": "ŠKORPION VZ.61",
+   "class": "Machine Pistol",
+   "rank": 87,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Comped Suppressor", "other": "Default", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "ASMI",
+   "class": "Machine Pistol",
+   "rank": 97,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Comp Aimpoint", "barrel": "Medium Suppressor", "other": "Skeleton Grip", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "MP1911",
+   "class": "Machine Pistol",
+   "rank": 106,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Muffler", "other": "Default", "ammo": "9x19mm"}
+    }
+   ]
+  },
+  {
+   "name": "ARM PISTOL",
+   "class": "Machine Pistol",
+   "rank": 110,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Comped Suppressor", "other": "Extended Mag", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "name": "AEK-919K",
+   "class": "Machine Pistol",
+   "rank": 191,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Reflex Sight", "barrel": "Comped Suppressor", "other": "Default", "ammo": "9x18mm 7N25"}
+    }
+   ]
+  },
+  {
+   "name": "MP412 REX",
+   "class": "Revolver",
+   "rank": 4,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Carbine Barrel", "other": "Speedloader", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "MATEBA 6",
+   "class": "Revolver",
+   "rank": 29,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Cowboy Barrel", "other": "Default", "ammo": ".454 Casull"}
+    }
+   ]
+  },
+  {
+   "name": "1858 NEW ARMY",
+   "class": "Revolver",
+   "rank": 58,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Long Barrel", "other": "Red Laser", "ammo": "Snake Shot"}
+    }
+   ]
+  },
+  {
+   "name": "RH-44",
+   "class": "Revolver",
+   "rank": 83,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Cowboy Barrel", "other": "Default", "ammo": ".45 Long Colt"}
+    }
+   ]
+  },
+  {
+   "name": "JUDGE",
+   "class": "Revolver",
+   "rank": 113,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Taurus Barrel", "other": "Green Laser", "ammo": "Slugs"}
+    }
+   ]
+  },
+  {
+   "name": "EXECUTIONER",
+   "class": "Revolver",
+   "rank": 137,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "other": "Green Laser", "ammo": "Armor Piercing"}
+    }
+   ]
+  },
+  {
+   "name": "RSH-12",
+   "class": "Revolver",
+   "rank": 221,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "PKA-S", "barrel": "Long Barrel", "other": "Green Laser", "ammo": "Default"}
+    }
+   ]
+  },
+  {
+   "name": "SUPER SHORTY",
+   "class": "Other",
+   "rank": 36,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Barska Electro", "barrel": "Modified Choke", "other": "Extended Tube", "ammo": "Flechette"}
+    }
+   ]
+  },
+  {
+   "name": "STAKEOUT",
+   "class": "Other",
+   "rank": 67,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Mars", "barrel": "Improved Choke", "other": "Teufort Grip", "ammo": "Extended Tube"}
+    }
+   ]
+  },
+  {
+   "name": "SFG 50",
+   "class": "Other",
+   "rank": 75,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "other": "Red Laser", "ammo": "M903 SLAP"}
+    }
+   ]
+  },
+  {
+   "name": "M79 THUMPER",
+   "class": "Other",
+   "rank": 79,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Default", "other": "Remove Stock", "ammo": "M576 Buckshot"}
+    }
+   ]
+  },
+  {
+   "name": "COILGUN",
+   "class": "Other",
+   "rank": 87,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Delta Pro Sight", "barrel": "Default", "other": "Default", "ammo": "Heavy Discs"}
+    }
+   ]
+  },
+  {
+   "name": "SAWED OFF",
+   "class": "Other",
+   "rank": 90,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "DDHB Reflex", "barrel": "Paradox Choke", "other": "Boom Stock", "ammo": "Slugs"}
+    }
+   ]
+  },
+  {
+   "name": "SAIGA-12U",
+   "class": "Other",
+   "rank": 95,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "OKP-7", "barrel": "Improved Choke", "other": "Red Laser", "ammo": "Extended Mag"}
+    }
+   ]
+  },
+  {
+   "name": "OBREZ",
+   "class": "Other",
+   "rank": 117,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Medium Suppressor", "other": "Extended Mag", "ammo": "8x50mmR"}
+    }
+   ]
+  },
+  {
+   "name": "SASS 308",
+   "class": "Other",
+   "rank": 132,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Light Suppressor", "other": "Default", "ammo": ".358 WIN."}
+    }
+   ]
+  },
+  {
+   "name": "THUNDER",
+   "class": "Other",
+   "rank": 190,
+   "builds": [
+    {
+     "theme": "low-recoil",
+     "slots": {"optics": "Pilad 3", "barrel": "Heavy Barrel", "other": "Red Laser", "ammo": "M903 SLAP"}
+    }
+   ]
+  }
+ ]
+}
