@@ -1,0 +1,58 @@
+Weapon,Class,Unlock Rank,Max Damage,Min Damage,Range,Headshot Mult,Torso Mult,Limb Mult,Fire Rate,Fire Modes,Magazine Size,Muzzle Velocity,Reload Time,Wiki page,Wiki last edited,Reload source page,Reload source last edited
+G17,pistol,0,34,19,115,1.50,1.10,1.00,620 > 520 RPM,Semi,17,1230,2.3,G17,2026-11-02,G17/Advanced Stats,2022-05-24
+M9,pistol,0,35,20,80,1.50,1.10,,780 RPM,Semi,15,,2.2,M9,2026-10-01,M9/Advanced Stats,2022-05-24
+MAC-11,machine pistol,0,24,19,85,1.4,1.0,1.00,1300 RPM,Auto | Semi,16,980,,MAC-11,2026-03-14,,
+MP412 REX,revolver,4,44,28,110,3.00,1.40,,500 DB | 120 SI,Double Action | Single Action,6,1700,3,MP412 REX,2026-10-03,MP412 REX/Advanced Stats,2022-06-06
+M1911A1,pistol,8,48,23,140,1.60,1.15,1.00,720 > 560 RPM,Semi,8,830,2.1,M1911A1,2026-10-05,M1911A1/Advanced Stats,2022-06-01
+M17,pistol,13,36,21,95,1.50,1.10,1.0,666 > 550 RPM,Semi,17,1200,,M17,2026-05-30,,
+G18C,machine pistol,17,30,16,70,1.4,1.00,1.00,1100,Auto & Semi,19,1040,2.5,G18C,2026-12-14,G18C/Advanced Stats,2022-05-23
+Deagle L5,pistol,18,56,32,100,2,1.3,1,400 RPM,Semi,8,1700,2.4,Deagle L5,2026-05-30,Deagle L5/Advanced Stats,2026-05-30
+G21,pistol,21,44,24,120,1.8,1.1,1.0,650 RPM,Semi,13,810,2.1,G21,2026-03-21,G21/Advanced Stats,2024-12-08
+G23,pistol,23,36,22,110,1.50,1.05,1.00,700 RPM,Semi,13,1025,1.8,G23,2026-03-21,G23/Advanced Stats,2022-05-31
+93R,machine pistol,26,35,19,80,1.50,1.10,1.00,1100 B | 640 S,3x Burst | Semi,20,1200,2.5,93R,2026-12-14,93R/Advanced Stats,2022-05-26
+Mateba 6,revolver,29,46,27,112,2.20,1.25,1.00,680 > 500,Semi,6,1450,3,Mateba 6,2026-07-04,Mateba 6/Advanced Stats,2023-05-19
+M45A1,pistol,34,44,28,95,1.40,1.15,1.0,670 RPM,Semi,10,,2.3,M45A1,2026-04-08,M45A1/Advanced Stats,2022-05-24
+Super Shorty,other,36,26 x9,7 x9,140,1.20,1.10,1.00,120 RPM,Semi,2,1200,1.4,Super Shorty,2026-07-08,Super Shorty/Advanced Stats,2022-05-26
+G40,pistol,40,36,25,120,1.75,1.1,1,550 RPM,Semi,15,1350,2.1,G40,2026-03-21,G40/Advanced Stats,2022-05-31
+PP-2000,machine pistol,42,37,21,90,1.40,1.05,1.00,600,Auto | Semi,20,1350,2.2,PP-2000,2026-12-14,PP-2000/Advanced Stats,2023-05-19
+G50,pistol,50,47,23,115,2.20,1.25,1.0,600,Semi,8,1250,2.1,G50,2026-04-14,G50/Advanced Stats,2022-05-29
+KG-99,pistol,50,34,20,90,1.4,1.1,1,850 RPM,Semi,20,1500,2.1,KG-99,2026-03-17,KG-99/Advanced Stats,2022-06-05
+TEC-9,machine pistol,50,21,16,80,1.4,1,1,1500 RPM,Auto,20,1500,2.5,TEC-9,2026-08-31,TEC-9/Advanced Stats,2022-06-05
+Five Seven,pistol,57,29,22,120,1.60,1.20,1.00,700 > 580,Semi,20,2500,2.0,Five Seven,2026-07-04,Five Seven/Advanced Stats,2022-05-26
+1858 New Army,revolver,58,60,35,140,2.00,1.40,1,200,Semi,6,1000,3,1858 New Army,2026-03-18,1858 New Army/Advanced Stats,2023-05-20
+ZIP 22,pistol,61,15,12,60,2.80,1.00,1.00,1000 RPM,Semi,10,1600,1.7,ZIP 22,2026-03-21,ZIP 22/Advanced Stats,2021-07-08
+Stakeout,other,67,24,6,140,1.20,1.10,1.00,115 RPM,Semi,3,1150,,Stakeout,2026-07-04,,
+Micro Uzi,machine pistol,68,34,19,65,1.3,1,1,1200 RPM,Auto & Semi,20,2800,2.1,Micro Uzi,2026-03-17,Micro Uzi/Advanced Stats,2022-06-05
+GI M1,pistol,73,60,34,120,1.7,1.2,,500 RPM,Semi,7,875,2,GI M1,2026-03-21,GI M1/Advanced Stats,2022-05-31
+SFG 50,other,75,100,85,250,6,1.15,,22,Semi,1,2450,3.6,SFG 50,2026-03-17,SFG 50/Advanced Stats,2022-06-03
+M79 Thumper,other,79,34 x10,10 x10,130,1.5,1,1,90 RPM,Semi,1,900,1,M79 Thumper,2026-03-22,M79 Thumper/Advanced Stats,2022-06-05
+RH-44,revolver,83,59,35,100,2.5,1.25,1,400 DB | 80 SI,Double Action | Single Action,6,1700,2.5,RH-44,2026-10-03,RH-44/Advanced Stats,2025-10-05
+Hardballer,pistol,84,44,34,100,1.8,1.15,1,560 > 470 RPM,Semi,8,2000,2,Hardballer,2026-10-03,Hardballer/Advanced Stats,2022-06-02
+Coilgun,other,87,19,5,80,1.50,1.1,1,2500 B | 850 A | 850 S,Semi | Auto | Semi,25,950,,Coilgun,2026-05-14,,
+Škorpion vz. 61,machine pistol,87,34,19,90,1.4,1,1,850 RPM,Auto & Semi,20,1200,2.1,Škorpion vz. 61,2026-03-22,Škorpion vz. 61/Advanced Stats,2023-05-20
+Sawed Off,other,90,50 x8,9 x8,70,1.1,1.0,1.0,200,Semi & Instant Burst,2,1500,2.8,Sawed Off,2026-03-18,Sawed Off/Advanced Stats,2026-03-20
+Izhevsk PB,pistol,91,48,19,60,2.1,1.4,1,550 RPM,Semi,8,1800,1.7,Izhevsk PB,2026-12-14,Izhevsk PB/Advanced Stats,2023-05-19
+Makarov PM,pistol,92,36,20,105,1.4,1.2,,720 RPM,Semi,8,1700,,Makarov PM,2026-03-17,,
+Saiga-12U,other,95,27 x8,11 x8,70,1.10,1.00,,350 RPM,Semi,2,1500,2.5,Saiga-12U,2026-03-16,Saiga-12U/Advanced Stats,2023-05-19
+ASMI,machine pistol,97,32,16,90,1.60,1.25,1.00,600 RPM,Auto | 3x Burst | Semi,33,1260,2.2,ASMI,2026-12-14,ASMI/Advanced Stats,2023-05-19
+GB-22,pistol,99,20,15,90,10,1,,50 RPM,Semi,1,1900,1.7,GB-22,2026-03-21,GB-22/Advanced Stats,2023-05-19
+Deagle XIX,pistol,102,72,30,110,2.10,1.40,1.00,400 > 240 RPM,Semi,7,1425,2.4,Deagle XIX,2026-10-22,Deagle XIX/Advanced Stats,2026-05-30
+MP1911,machine pistol,106,42,22,80,1.40,0.85,1.00,1000,Auto & Semi,15,830,2.7,MP1911,2026-12-14,MP1911/Advanced Stats,2022-06-02
+Automag III,pistol,109,68,40,150,2.40,1.20,1.00,350 > 230 RPM,Semi,8,1700,2.3,Automag III,2026-07-04,Automag III/Advanced Stats,2023-01-06
+Arm Pistol,machine pistol,110,37,17,85,1.40,1.00,,800 RPM,Auto | Semi,20,2300,1.9,Arm Pistol,2026-07-08,Arm Pistol/Advanced Stats,2023-05-19
+Judge,revolver,113,51 x5,15 x5,60,1.15,1.00,1.00,320 DB | 80 SI,Double | Single,5,1450,3.5,Judge,2026-10-05,Judge/Advanced Stats,2023-05-19
+Obrez,other,117,50,40,100,3,1.25,1,90 RPM,Semi,5,1200,2.3,Obrez,2026-03-17,Obrez/Advanced Stats,2023-05-20
+GSh-18,pistol,119,35,21,120,1.60,1.20,1.00,640 > 530 RPM,Semi,18,1700,,GSh-18,2026-07-04,,
+Gyrojet Mark I,pistol,122,45,70,180,2.50,1.50,1.00,300 RPM,Semi,7,1000,,Gyrojet Mark I,2026-03-18,,
+GSP,pistol,131,30,13,150,3.34,1.20,1.00,450,Semi,5,1800,,GSP,2026-05-14,,
+SASS 308,other,132,75,70,145,3,1.333,1,50 RPM,Semi,1,3000,2.5,SASS 308,2026-07-08,SASS 308/Advanced Stats,2023-07-07
+Executioner,revolver,137,80,34,135,2.50,1.30,,265 DB | 70 SI,Double | Single,6,2000,3.5,Executioner,2026-07-14,Executioner/Advanced Stats,2022-05-24
+Grizzly,pistol,144,77,33,120,2.50,1.30,,350 > 230,Semi,7,1450,2,Grizzly,2026-07-04,Grizzly/Advanced Stats,2022-05-26
+M2011,pistol,146,29,21,130,2.40,1.15,1.00,600 RPM,Semi,20,1300,1.6,M2011,2026-12-14,M2011/Advanced Stats,2023-05-20
+U-416-22,pistol,152,20,14,180,4,1,1,650 RPM,Semi,20,1250,,U-416-22,2026-07-20,,
+Alien,pistol,179,34,16,100,2.80,1.10,1.00,550 RPM,Semi,17,1300,2.1,Alien,2026-12-14,Alien/Advanced Stats,2023-05-19
+Thunder,other,190,105,70,160,5.00,1.42,1.0,20 RPM,Semi,1,1950,,Thunder,2026-07-01,,
+AEK-919K,machine pistol,191,32,19,60,1.50,1.10,1.00,900,Auto | Semi,20,1025,,AEK-919K,2026-06-08,,
+AF2011-A1,pistol,201,44,20,100,1.50,1.20,1,999000 RPM,Instant Burst,16,1250,2.0,AF2011-A1,2026-12-14,AF2011-A1/Advanced Stats,2023-05-19
+RSh-12,revolver,221,92,43,160,2.50,1.30,,190 DB | 60 SI,Double | Single,5,870,,RSh-12,2026-12-03,,
+MTS-569,revolver,269,95,47,185,2.50,1.40,1,210 DB | 55 SI,Double | Single,5,970,,MTS-569,2026-11-29,,
