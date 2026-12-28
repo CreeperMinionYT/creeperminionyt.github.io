@@ -67,6 +67,7 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<script src="/sidebar.js" defer></script>\n'+
  '<script src="/weapons/library.js" defer></script>\n'+
  '<script src="/weapons/channel-videos.js" defer></script>\n'+
+ (/class="wp-(?:build|abuild|profile-build)[" ]/.test(inside)?'<script src="/weapons/share-card.js" defer></script>\n':'')+
  '</head><body class="wp-page"><div class="wp-shell">'+
  '<header class="wp-top"><a class="wp-brand" href="/">CREEPER<span>MINION</span></a><a class="wp-toplink" href="/statistics/">WEAPON STATISTICS ↗</a></header>\n'+
  '<nav class="wp-crumb" aria-label="Breadcrumb">'+

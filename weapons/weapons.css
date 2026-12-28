@@ -590,3 +590,33 @@ a.wp-vhead:hover strong,a.wp-vhead:focus-visible strong{color:#d9bcff}
 .wp-build-vthumb-short{width:44px;aspect-ratio:9/16}
 .wp-build-vthumb-short b{width:20px;height:20px;font-size:8px}
 @media (max-width:760px){.wp-vpage-short .wp-vpage-art{height:auto;aspect-ratio:4/5}}
+/* Build share cards (weapons/share-card.js) */
+.wp-build{position:relative}
+.wp-share-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #546f89;border-radius:999px;background:#17273b;color:#d9e6f5;font:800 11px/1.2 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.wp-share-btn:hover,.wp-share-btn:focus-visible{border-color:var(--wp-purple);background:#2a2347;color:#fff}
+.wp-share-btn:focus-visible{outline:2px solid #8ce4f0;outline-offset:2px}
+.wp-share-row{align-items:center}
+.wp-share-row .wp-share-btn{margin-left:auto}
+.wp-abuild .wp-share-btn{padding:3px 8px;font-size:10px}
+.wp-share-btn-float{position:absolute;top:10px;left:10px;z-index:1;background:rgba(16,29,48,.82);backdrop-filter:blur(4px)}
+.wp-vgroup .wp-share-btn-float{top:8px;left:8px;padding:4px 8px;font-size:10px}
+.wp-share{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #536484;border-radius:14px;background:linear-gradient(135deg,#1d2b43,#111d30);color:var(--wp-ink);box-shadow:0 24px 70px #000a}
+.wp-share::backdrop{background:rgba(5,10,18,.72);backdrop-filter:blur(3px)}
+.wp-share-box{padding:18px 20px 16px}
+.wp-share-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wp-share-top h2{margin:0;font:900 28px/1.05 Impact,"Arial Black",Arial,sans-serif;letter-spacing:.01em}
+.wp-share-x{flex:none;width:34px;height:34px;border:1px solid #546f89;border-radius:50%;background:#17273b;color:#fff;font-size:14px;cursor:pointer}
+.wp-share-x:hover{border-color:var(--wp-purple)}
+.wp-share-preview{position:relative;margin:14px 0;aspect-ratio:1200/630;border:1px solid #425a75;border-radius:10px;overflow:hidden;background:#0b1320;display:grid;place-items:center}
+.wp-share-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wp-share-preview img:not([src]){display:none}
+.wp-share-wait{margin:0;padding:0 16px;color:#9ab0c7;font-size:13px;text-align:center}
+.wp-share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.wp-share-actions button{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:1px solid #546f89;border-radius:6px;background:#17273b;color:#fff;font:850 12px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.wp-share-actions .wp-share-native,.wp-share-native[hidden]+.wp-share-dl{border-color:#ba8af5;background:linear-gradient(135deg,#7f58c9,#5a3f98)}
+.wp-share-actions button:hover:not(:disabled){border-color:#d9bcff}
+.wp-share-actions button:disabled{opacity:.5;cursor:wait}
+.wp-share-link{margin:12px 0 0}
+.wp-share-link input{width:100%;padding:9px 11px;border:1px solid #3c536e;border-radius:6px;background:#0f1b2c;color:#a9c8da;font:13px Arial,sans-serif}
+.wp-share-status{min-height:1.4em;margin:6px 0 0;color:#65e4c7;font-size:12px;font-weight:700}
+@media(max-width:520px){.wp-share-box{padding:14px}.wp-share-top h2{font-size:22px}.wp-share-actions button{flex:1 1 auto;justify-content:center;padding:11px 10px}}
