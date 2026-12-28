@@ -32,6 +32,12 @@ class SheetTabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Date must look like'):
             build_videos(rows('ID,Title,Date\na1,A,soon\n'), WEAPONS)
 
+    def test_video_status_marks_older_scripts(self):
+        v, = build_videos(rows('ID,Title,Status\na1,A,Older\n'), WEAPONS)
+        self.assertEqual(v['status'], 'older')
+        with self.assertRaisesRegex(ValueError, 'Status must be Older'):
+            build_videos(rows('ID,Title,Status\na1,A,maybe\n'), WEAPONS)
+
     def test_bad_rows_fail_loudly(self):
         with self.assertRaisesRegex(ValueError, 'Unknown weapon'):
             build_builds(rows('Weapon,Optics,Barrel,Underbarrel,Other,Ammo\nNOPE,a,b,c,d,e\n'), WEAPONS, VIDEOS)

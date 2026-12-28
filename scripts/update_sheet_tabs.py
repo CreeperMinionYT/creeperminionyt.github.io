@@ -186,6 +186,11 @@ def build_videos(data, weapons):
             if kind not in ('video', 'short'):
                 raise ValueError(f'{where}: Type must be Video or Short, not {r["type"]!r}')
             v['kind'] = kind
+        status = (r.get('status') or '').strip().casefold()
+        if status:
+            if status != 'older':
+                raise ValueError(f'{where}: Status must be Older or blank, not {r["status"]!r}')
+            v['status'] = status
         if r.get('date'):
             v['date'] = video_date(r['date'], where)
         videos.append(v)
