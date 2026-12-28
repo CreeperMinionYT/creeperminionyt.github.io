@@ -1,0 +1,65 @@
+/* ================================================================
+   ARMORY GUIDE — tap hint and gun list
+   Desktop and landscape: one small hint pill over the room.
+   Portrait phones: the room is zoomed to the gun wall, with a
+   heading, the hint and a tappable gun list underneath.
+   The room art, dimming, glow and hit areas are unchanged.
+   ================================================================ */
+#armory-guide {
+  position: fixed; left: 50%; bottom: 18px; z-index: 6;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+#armory-guide.is-done { opacity: 0; }
+.armory-guide-title, .armory-picks, .armory-all { display: none; }
+.armory-hint {
+  margin: 0; padding: 8px 15px;
+  color: #eef6fb; background: rgba(14, 26, 38, .82);
+  border: 1px solid #4f7189; border-radius: 999px;
+  font-size: 13px; letter-spacing: .02em; white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0,0,0,.45);
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  body { overflow-y: auto; overflow-x: hidden; background: #0c1117; }
+  /* Zoom to the gun wall (about 82% of the room's width). */
+  #stage { height: auto; display: block; place-items: normal; padding-top: 66px; overflow: hidden; }
+  #scene {
+    position: relative; left: 0; top: auto;
+    transform: none;
+    width: 118vw; margin-left: -9vw;
+  }
+  #armory-guide {
+    position: static; transform: none; pointer-events: auto;
+    padding: 18px 16px 34px;
+  }
+  #armory-guide.is-done { opacity: 1; }
+  .armory-guide-title {
+    display: block; margin: 0 0 4px;
+    font: 900 24px/1.1 Impact, 'Arial Narrow Bold', sans-serif; letter-spacing: .04em;
+  }
+  .armory-hint {
+    padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0;
+    color: #b7cad8; white-space: normal; font-size: 14px;
+  }
+  .armory-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .armory-pick {
+    display: grid; justify-items: start; gap: 6px; min-height: 96px;
+    padding: 10px; text-align: left; cursor: pointer;
+    color: #f2f7fb; background: #16283a; border: 1px solid #36546b;
+    font: inherit;
+  }
+  .armory-pick:active, .armory-pick:focus-visible { background: #22405a; border-color: #8db6cc; outline: none; }
+  .armory-pick img { width: 100%; height: 44px; object-fit: contain; filter: drop-shadow(0 3px 4px #0009); }
+  .armory-pick strong { font-size: 15px; }
+  .armory-pick small { color: #a7bdcc; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+  .armory-all {
+    display: block; margin-top: 14px; padding: 13px; text-align: center;
+    color: #eaf3f9; background: #294261; border: 1px solid #46688a;
+    font-size: 13px; font-weight: bold; letter-spacing: .06em; text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #armory-guide { transition: none; }
+}

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="weapon-info.css">
+  <link rel="stylesheet" href="armory/armory-guide.css">
   <script src="weapon-info.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/resources/effects.js" defer></script>
@@ -37,6 +38,13 @@
       <div id="weapons-layer"></div>
     </div>
   </main>
+  <!-- Tap hint and a plain list of the wall's guns. Filled by script.js from weapons.json. -->
+  <section id="armory-guide" aria-labelledby="armory-guide-title">
+    <h1 id="armory-guide-title" class="armory-guide-title">Armory</h1>
+    <p id="armory-hint" class="armory-hint">Tap a gun on the wall to see its stats and videos.</p>
+    <div id="armory-picks" class="armory-picks"></div>
+    <a class="armory-all" href="/weapons/">Browse every gun &rarr;</a>
+  </section>
   <!-- Reusable weapon information panel, retained from your existing HTML. -->
   <aside id="panel" hidden role="dialog" aria-modal="false" aria-labelledby="panel-title">
     <div class="panel-header">
