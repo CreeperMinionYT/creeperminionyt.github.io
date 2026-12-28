@@ -59,7 +59,13 @@ The remaining eight stats fill a two-column grid to its right, including penetra
 A fixed cross-weapon heat scale and hatched missing values are applied directly
 in the SVG. Small screens stack the multiplier block above the remaining stats
 inside the same bordered panel.
-Empty fields show an em dash; empty descriptions show an editorial placeholder.
+Empty stat and detail fields stay hidden until they have a value. Unknown hit multipliers show an em dash.
+content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
+always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
+content/community-builds.json holds one loadout per gun from T4T's Phantom Forces loadout sheet (read by hand from
+screenshots, primaries and secondaries as of the sheet's November 9, 2026 update). It fills the Community builds list
+on /builds/ and a Community build section on each profile, always credited with the sheet's name and date. Blank slots
+stay hidden. The sheet's tiers and comments are not copied. Re-read the sheet and update this file after big patches.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
 using the country mapping in scripts/country_flags.json. Both sheet sync workflows
 import any missing flags before generating profiles. Soviet Union and Yugoslavia
@@ -73,7 +79,9 @@ thumbnail precedence, stable weapon IDs and page generation are unchanged.
 ## Editorial content
 
 - Stats, unlock ranks, tiers, profile details and Description come from content/weapon-stats.json.
-- Video links come from curated entries in weapons.json.
+- Armory guns take their video links from weapons.json.
+- Videos that feature several guns go in content/weapon-videos.json: a title, a YouTube URL and
+  the weapon IDs. Entries with an empty URL stay unpublished. Run the generator after editing.
 - Local thumbnails continue following the existing custom > wiki override policy.
 - Only listed weapons are published: unentered guns are not invented.
 - Change the shared layout in scripts/weapon_page_builder.cjs and run the
@@ -88,7 +96,7 @@ separately before removing it.
 
 ## Similar weapons
 
-The existing card layout shows up to four comparable weapons using relative differences in the nine canonical statistics, a modest class preference and explicit in-game weapon families. Unlock rank and tier do not affect similarity. Matches may cross classes within the same slot. Missing values are not treated as zero; weaker matches are omitted rather than filling the grid arbitrarily. Specific verified sidegrades can be added to `SIMILARITY_OVERRIDES` in `scripts/weapon_page_builder.cjs`; general families are in `WEAPON_FAMILIES`. The Blissey Sheet is a research reference, not a runtime source; no community builds or commentary are copied. Rankings update automatically on each normal database sync. Recoil, fire mode and other unrecorded mechanics are not modeled.
+The existing card layout shows up to four comparable weapons using relative differences in the nine canonical statistics, a modest class preference and explicit in-game weapon families. Unlock rank and tier do not affect similarity. Matches may cross classes within the same slot. Missing values are not treated as zero; weaker matches are omitted rather than filling the grid arbitrarily. Specific verified sidegrades can be added to `SIMILARITY_OVERRIDES` in `scripts/weapon_page_builder.cjs`; general families are in `WEAPON_FAMILIES`. The Blissey Sheet is a research reference, not a runtime source, and nothing from it is copied. Rankings update automatically on each normal database sync. Recoil, fire mode and other unrecorded mechanics are not modeled.
 
 ## Search indexing
 

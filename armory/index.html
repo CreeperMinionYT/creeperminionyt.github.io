@@ -12,7 +12,8 @@
   <meta property="og:url" content="https://creeperminion.com/armory/">
   <meta property="og:title" content="Phantom Forces Interactive Armory | CreeperMinion">
   <meta property="og:description" content="Explore CreeperMinion's interactive Phantom Forces armory, discover featured weapons, and find related builds and gameplay videos.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://creeperminion.com/assets/resources/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- New home is /; this existing armory is now at /armory/.
        The base tag preserves your root asset/CSS/JSON paths without touching
        your customized style.css, script.js or weapons.json. -->
@@ -20,6 +21,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="weapon-info.css">
+  <link rel="stylesheet" href="armory/armory-guide.css">
   <script src="weapon-info.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/resources/effects.js" defer></script>
@@ -30,12 +32,19 @@
   <main id="stage">
     <div id="scene" aria-label="Interactive Phantom Forces armory">
       <!-- Your customized room background stays in its original folder. -->
-      <img id="room" src="assets/resources/WebpageBG1.png"
+      <img id="room" src="assets/resources/WebpageBG1.webp"
            alt="Phantom Forces Armory Room" draggable="false">
       <div id="dimmer" aria-hidden="true"></div>
       <div id="weapons-layer"></div>
     </div>
   </main>
+  <!-- Tap hint and a plain list of the wall's guns. Filled by script.js from weapons.json. -->
+  <section id="armory-guide" aria-labelledby="armory-guide-title">
+    <h1 id="armory-guide-title" class="armory-guide-title">Armory</h1>
+    <p id="armory-hint" class="armory-hint">Tap a gun on the wall to see its stats and videos.</p>
+    <div id="armory-picks" class="armory-picks"></div>
+    <a class="armory-all" href="/weapons/">Browse every gun &rarr;</a>
+  </section>
   <!-- Reusable weapon information panel, retained from your existing HTML. -->
   <aside id="panel" hidden role="dialog" aria-modal="false" aria-labelledby="panel-title">
     <div class="panel-header">

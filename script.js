@@ -198,6 +198,7 @@ function setUrlWeapon(id) {
 }
 
 function openPanel(item, updateUrl = true) {
+  guideDone();
   // One shared source for notes, stats, and the Armory's curated video links.
   // Retain this page's original small floating popup as a no-JS-module fallback.
   if (window.CMWeaponInfo) {
@@ -298,15 +299,63 @@ document.addEventListener('keydown', event => {
 closeButton.addEventListener('click', closePanel);
 window.addEventListener('resize', positionPanel);
 
+// ===== ARMORY GUIDE =====
+// Fills the phone gun list and briefly lights each gun once per visit, so
+// visitors can tell the wall is interactive. The hint pill fades after the
+// first gun is opened. Reduced-motion visitors skip the sweep.
+const guide = document.querySelector('#armory-guide');
+const picks = document.querySelector('#armory-picks');
+function buildGuide() {
+  const hint = document.querySelector('#armory-hint');
+  if (hint && window.matchMedia('(pointer: fine)').matches) {
+    hint.textContent = 'Click a gun on the wall to see its stats and videos.';
+  }
+  if (!picks) return;
+  picks.replaceChildren();
+  for (const item of weaponItems) {
+    const pick = document.createElement('button');
+    pick.type = 'button';
+    pick.className = 'armory-pick';
+    const img = document.createElement('img');
+    img.src = item.data.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    const name = document.createElement('strong');
+    name.textContent = item.data.name;
+    pick.append(img, name);
+    if (item.data.subtitle) {
+      const sub = document.createElement('small');
+      sub.textContent = item.data.subtitle;
+      pick.append(sub);
+    }
+    pick.addEventListener('click', () => openPanel(item));
+    picks.append(pick);
+  }
+}
+function sweepWeapons() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (sessionStorage.getItem('cm-armory-swept')) return; sessionStorage.setItem('cm-armory-swept', '1'); }
+  catch { /* Private mode: sweep every visit. */ }
+  const order = weaponItems.slice().sort((a, b) => a.data.position.x - b.data.position.x);
+  order.forEach((item, i) => setTimeout(() => {
+    if (selected || hovered) return;
+    weaponItems.forEach(w => w.button.classList.toggle('lit', w === item));
+    setTimeout(() => { if (!selected && !hovered) item.button.classList.remove('lit'); }, 520);
+  }, 600 + i * 560));
+}
+function guideDone() { guide?.classList.add('is-done'); }
+
 async function start() {
   try {
     const response = await fetch('weapons.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`weapons.json returned HTTP ${response.status}`);
     const data = await response.json();
     for (const weapon of data.weapons || []) addWeapon(weapon);
+    buildGuide();
     const requested = new URLSearchParams(window.location.search).get('weapon');
     const direct = weaponItems.find(item => item.data.id === requested);
     if (direct) openPanel(direct, false);
+    else sweepWeapons();
   } catch (error) {
     console.error('Armory could not load weapons.json:', error);
   }

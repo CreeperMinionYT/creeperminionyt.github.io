@@ -349,3 +349,61 @@ body.wp-page{
 .wp-tier-link {text-decoration:none;display:inline-flex}
 .wp-tier-link:hover {outline:2px solid #efdcff;outline-offset:3px;border-radius:4px}
 .wp-library-tools .wp-tier-browse {color:#d8b7ff;font-weight:700;font-size:13px;white-space:nowrap}
+
+/* Builds page and the build section on weapon profiles */
+.wp-library-hero.wp-build-hero{min-height:0}
+.wp-build-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px;margin-top:22px}
+.wp-build{scroll-margin-top:18px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #425a75;border-radius:10px;background:#132237}
+.wp-build:target{border-color:var(--wp-purple);box-shadow:0 0 0 1px var(--wp-purple)}
+.wp-build-art{position:relative;display:grid;place-items:center;height:158px;background:radial-gradient(circle at 50% 45%,#34496a,#1b2f48 40%,#101d30 82%)}
+.wp-build-art img{max-width:82%;max-height:128px;object-fit:contain;filter:drop-shadow(0 12px 10px #0009)}
+.wp-build-art .wp-tier{position:absolute;top:12px;right:12px}
+.wp-build-head{padding:17px 18px 13px}
+.wp-build-head h2{margin:0;font-size:27px;line-height:1.1}
+.wp-build-head h2 a{text-decoration:none}
+.wp-build-head h2 a:hover{color:#d9bcff}
+.wp-build-head p{margin:5px 0 0;color:#a9bfd6;font-size:13px}
+.wp-build-slots,.wp-build-stats{margin:0}
+.wp-build-slots{border:1px solid #425a75;border-radius:9px;overflow:hidden;background:#17273d}
+.wp-build .wp-build-slots{border-width:1px 0;border-radius:0}
+.wp-build-slots>div,.wp-build-stats>div{display:flex;justify-content:space-between;gap:14px;padding:9px 18px}
+.wp-build-slots>div+div{border-top:1px solid #2c425b}
+.wp-build dt,.wp-build-slots dt{color:#9ab0c7;font-size:13px}
+.wp-build dd,.wp-build-slots dd{margin:0;font-weight:800;text-align:right}
+.wp-build-stock dd{color:#8fa5bc;font-weight:500}
+.wp-build-stats{padding:9px 0 4px}
+.wp-build-stats>div{padding:5px 18px}
+.wp-build-changed dd{color:#f5d55e}
+.wp-build-stats small{display:block;color:#9ab0c7;font-size:12px;font-weight:500}
+.wp-build-range{margin:auto 0 0;padding:9px 18px 18px;color:#b4c8dc;font-size:13px}
+
+/* Community builds (content/community-builds.json) */
+.wp-build-jump{margin:14px 0 0}
+.wp-build-jump a{color:#d9bcff;font-weight:800;text-decoration:none}
+.wp-build-jump a:hover{text-decoration:underline}
+.wp-build-mine{margin-top:30px}
+.wp-community{margin-top:46px;scroll-margin-top:18px}
+.wp-community-credit{margin:8px 0 0;color:#a9bfd6;font-size:13px;line-height:1.5}
+.wp-community-credit a{color:#d9bcff}
+.wp-cbuild-slot-title{margin:30px 0 0;font-size:22px}
+.wp-cbuild-group{margin-top:20px}
+.wp-cbuild-group[hidden],.wp-cbuild[hidden],.wp-cbuild-slot-title[hidden]{display:none!important}
+.wp-cbuild-group h3{margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #3d5571;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.wp-cbuild-group h3 span{color:#94aac3;font-size:11px;margin-left:6px}
+.wp-cbuild-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.wp-cbuild{border:1px solid #344e66;border-radius:8px;background:#132237;overflow:hidden}
+.wp-cbuild-head{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.wp-cbuild-head img{width:74px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 4px #0008)}
+.wp-cbuild-head h4{margin:0;font-size:16px}
+.wp-cbuild-head h4 a{text-decoration:none}
+.wp-cbuild-head h4 a:hover{color:#d9bcff}
+.wp-cbuild-head p{margin:2px 0 0;color:#9ab0c7;font-size:12px}
+.wp-cbuild-slots{margin:0;border-top:1px solid #2c425b;background:#17273d}
+.wp-cbuild-slots>div{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;font-size:13px}
+.wp-cbuild-slots>div+div{border-top:1px solid #24384f}
+.wp-cbuild-slots dt{color:#9ab0c7}
+.wp-cbuild-slots dd{margin:0;font-weight:800;text-align:right}
+.wp-section .wp-community-credit{margin-top:10px}
+
+/* Small phones: let section links drop under their heading instead of widening the page. */
+@media(max-width:420px){.wp-section-row{flex-wrap:wrap;align-items:flex-start;gap:8px 18px}.wp-section-row>div{min-width:0}}

@@ -3,7 +3,7 @@ import csv
 import io
 import unittest
 
-from update_weapon_stats import FIELDS, SUPPLEMENTAL_FIELDS, read_csv, supplemental_columns
+from update_weapon_stats import apply_supplement, FIELDS, SUPPLEMENTAL_FIELDS, read_csv, supplemental_columns
 
 BASE = [h for h, _, _, _ in FIELDS]
 EXTRA = [h for h, _, _ in SUPPLEMENTAL_FIELDS]
@@ -84,6 +84,18 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(a['year_introduced'], 1949)
         self.assertIsNone(b['year_introduced'])
         self.assertNotIn('year_designed', a)
+
+    def test_supplement_never_overrides_the_sheet(self):
+        records = read_csv(sheet(BASE + EXTRA, [
+            {'Weapon': 'A', 'Max Damage': '35'},
+            {'Weapon': 'B', 'Max Damage': '36', 'Fire Modes': 'Semi'}]))
+        fix = {'max_damage': {'sheet': 35, 'correct': 34}}
+        a, b = apply_supplement(records, {
+            'fill': {'a': {'fire_modes': 'Auto, Semi', 'source': 'x'}, 'b': {'fire_modes': 'Auto'}},
+            'corrections': {'a': fix, 'b': fix}})
+        self.assertEqual((a['fire_modes'], a['max_damage']), ('Auto, Semi', 34))
+        self.assertEqual((b['fire_modes'], b['max_damage']), ('Semi', 36))
+        self.assertNotIn('source', a)
 
     def test_invalid_input(self):
         with self.assertRaisesRegex(ValueError, 'Duplicate weapon ID'):

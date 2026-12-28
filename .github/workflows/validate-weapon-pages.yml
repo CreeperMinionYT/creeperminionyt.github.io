@@ -27,6 +27,14 @@ on:
       - 'scripts/test_update_weapon_stats.py'
       - '.github/workflows/validate-weapon-pages.yml'
       - 'content/weapon-stats.json'
+      - 'content/weapon-videos.json'
+      - 'content/weapon-supplement.json'
+      - 'content/builds.json'
+      - 'content/community-builds.json'
+      - 'armory/**'
+      - 'script.js'
+      - 'weapons/library.js'
+      - 'builds/**'
       - 'weapons.json'
       - 'sitemap.xml'
       - '.github/workflows/sync-weapon-stats.yml'
@@ -52,6 +60,7 @@ jobs:
           node --check scripts/weapon_profile_panels.cjs
           node --check scripts/generate_weapon_pages.cjs
           node --check weapons/library.js
+          node --check script.js
           node --check daily.js
           node --check tier-lists/tiers.js
           node --check sidebar.js

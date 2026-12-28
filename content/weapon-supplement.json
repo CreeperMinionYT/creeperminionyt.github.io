@@ -1,0 +1,1305 @@
+{
+  "about": "Fills cells left blank in the master Sheet and corrects stats the user approved from the wiki. The Sheet always wins: a correction applies only while the Sheet still holds the old value.",
+  "source": "https://roblox-phantom-forces.fandom.com/",
+  "fill": {
+    "1858carbine": {
+      "fire_modes": "Semi",
+      "source": "1858 Carbine",
+      "checked_revision": "2026-10-03"
+    },
+    "aa12": {
+      "fire_modes": "Auto",
+      "source": "AA-12",
+      "checked_revision": "2026-07-08"
+    },
+    "aek971": {
+      "fire_modes": "Auto, Burst, Semi",
+      "source": "AEK-971",
+      "checked_revision": "2026-08-31"
+    },
+    "aek973s": {
+      "fire_modes": "Auto, Burst, Semi",
+      "source": "AEK-973S",
+      "checked_revision": "2026-12-14"
+    },
+    "aek999": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "AEK-999",
+      "checked_revision": "2026-12-14"
+    },
+    "ak103": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "AK-103",
+      "checked_revision": "2026-07-14"
+    },
+    "ak105": {
+      "fire_modes": "Auto, Semi",
+      "source": "AK-105",
+      "checked_revision": "2026-06-27"
+    },
+    "ak1276": {
+      "fire_modes": "Semi",
+      "source": "AK-12-76",
+      "checked_revision": "2026-12-14"
+    },
+    "ak12br": {
+      "fire_modes": "Auto, III, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "AK-12BR",
+      "checked_revision": "2026-03-16"
+    },
+    "ak12m": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "AK-12M",
+      "checked_revision": "2026-12-14"
+    },
+    "ak12u": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "AK-12U",
+      "checked_revision": "2026-12-14"
+    },
+    "ak15": {
+      "fire_modes": "Auto, Burst, Semi",
+      "source": "AK-15",
+      "checked_revision": "2026-12-14"
+    },
+    "ak19": {
+      "fire_modes": "Auto, Burst, Semi",
+      "source": "AK-19",
+      "checked_revision": "2026-12-14"
+    },
+    "ak308": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "AK-308",
+      "checked_revision": "2026-12-24"
+    },
+    "ak47": {
+      "fire_modes": "Auto, Semi",
+      "source": "AK-47",
+      "checked_revision": "2026-07-09"
+    },
+    "ak74": {
+      "fire_modes": "Auto, Semi",
+      "source": "AK-74",
+      "checked_revision": "2026-03-16"
+    },
+    "ak9": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "AK-9",
+      "checked_revision": "2026-03-16"
+    },
+    "akm": {
+      "fire_modes": "Auto, Semi",
+      "source": "AKM",
+      "checked_revision": "2026-03-16"
+    },
+    "aks74u": {
+      "fire_modes": "Auto, Semi",
+      "source": "AKS-74U",
+      "checked_revision": "2026-03-16"
+    },
+    "an94": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "AN-94",
+      "checked_revision": "2026-07-04"
+    },
+    "ar36": {
+      "fire_modes": "Auto, Semi",
+      "source": "AR36",
+      "checked_revision": "2026-10-05"
+    },
+    "ar36c": {
+      "fire_modes": "Auto, Semi",
+      "source": "AR36C",
+      "checked_revision": "2026-10-05"
+    },
+    "ar36k": {
+      "fire_modes": "Auto, Semi",
+      "source": "AR36K",
+      "checked_revision": "2026-10-05"
+    },
+    "asval": {
+      "fire_modes": "Auto, Semi",
+      "source": "AS VAL",
+      "checked_revision": "2026-10-05"
+    },
+    "awm": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.20x",
+      "limb_mult": "1.00x",
+      "source": "AWM",
+      "checked_revision": "2026-12-04"
+    },
+    "aws": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.25x",
+      "limb_mult": "1.00x",
+      "source": "AWS",
+      "checked_revision": "2026-03-17"
+    },
+    "ballista": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.30x",
+      "limb_mult": "1.00x",
+      "source": "Ballista",
+      "checked_revision": "2026-06-29"
+    },
+    "bfg50": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.50x",
+      "limb_mult": "1.00x",
+      "source": "BFG 50",
+      "checked_revision": "2026-10-30"
+    },
+    "bwc9a": {
+      "fire_modes": "Semi, Switch",
+      "source": "BWC9 A",
+      "checked_revision": "2026-07-04"
+    },
+    "c25": {
+      "fire_modes": "Auto, Semi",
+      "source": "C25",
+      "checked_revision": "2026-12-14"
+    },
+    "c7a2": {
+      "fire_modes": "Auto, Semi",
+      "source": "C7A2",
+      "checked_revision": "2026-12-14"
+    },
+    "c8a3": {
+      "fire_modes": "Auto, Semi",
+      "source": "C8A3",
+      "checked_revision": "2026-07-08"
+    },
+    "chainsaw": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "ChainSAW",
+      "checked_revision": "2026-07-08"
+    },
+    "colacannon": {
+      "fire_modes": "Semi",
+      "source": "Cola Cannon",
+      "checked_revision": "2026-07-08"
+    },
+    "cslr3": {
+      "fire_modes": "Semi",
+      "torso_mult": "2.00x",
+      "source": "CS-LR-3",
+      "checked_revision": "2026-09-19"
+    },
+    "cslr4a": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.50x",
+      "source": "CS-LR-4A",
+      "checked_revision": "2026-09-19"
+    },
+    "doombox": {
+      "fire_modes": "Auto, Semi",
+      "source": "Doombox",
+      "checked_revision": "2026-07-01"
+    },
+    "dragunovsvds": {
+      "fire_modes": "Semi",
+      "source": "SVDS",
+      "checked_revision": "2026-12-14"
+    },
+    "dragunovsvu": {
+      "fire_modes": "Semi",
+      "source": "SVU",
+      "checked_revision": "2026-12-14"
+    },
+    "dsr50": {
+      "fire_modes": "Semi",
+      "torso_mult": "2.00x",
+      "limb_mult": "1.00x",
+      "source": "DSR-50",
+      "checked_revision": "2026-09-18"
+    },
+    "dt11": {
+      "fire_modes": "Semi",
+      "source": "DT11",
+      "checked_revision": "2026-03-21"
+    },
+    "ef88": {
+      "fire_modes": "Auto, Semi",
+      "source": "EF88",
+      "checked_revision": "2026-06-27"
+    },
+    "egun": {
+      "fire_modes": "Auto, Burst, Semi",
+      "source": "E Gun",
+      "checked_revision": "2026-05-14"
+    },
+    "f90mbr": {
+      "fire_modes": "Auto, Semi",
+      "source": "F90 MBR",
+      "checked_revision": "2026-12-14"
+    },
+    "fal5000": {
+      "fire_modes": "Auto, Semi",
+      "source": "FAL 50.00",
+      "checked_revision": "2026-10-05"
+    },
+    "fal5063para": {
+      "fire_modes": "Auto, Semi",
+      "source": "FAL 50.63 Para",
+      "checked_revision": "2026-10-05"
+    },
+    "falo5041": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "FALO 50.41",
+      "checked_revision": "2026-10-05"
+    },
+    "falparashorty": {
+      "fire_modes": "Auto, Semi",
+      "source": "FAL Para Shorty",
+      "checked_revision": "2026-10-05"
+    },
+    "famascommando": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "FAMAS Commando",
+      "checked_revision": "2026-07-08"
+    },
+    "famasf1": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "FAMAS F1",
+      "checked_revision": "2026-07-06"
+    },
+    "famasg2": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "FAMAS G2",
+      "checked_revision": "2026-08-31"
+    },
+    "five0": {
+      "fire_modes": "II, Binary",
+      "source": "Five-0",
+      "checked_revision": "2026-08-31"
+    },
+    "ft300": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.33x",
+      "limb_mult": "1.00x",
+      "source": "FT300",
+      "checked_revision": "2026-03-17"
+    },
+    "gerat90": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "GERAT 90",
+      "checked_revision": "2026-07-09"
+    },
+    "groza1": {
+      "fire_modes": "Auto, Semi",
+      "source": "Groza-1",
+      "checked_revision": "2026-12-14"
+    },
+    "groza4": {
+      "fire_modes": "Auto, Semi",
+      "source": "Groza-4",
+      "checked_revision": "2026-10-05"
+    },
+    "gustav66": {
+      "fire_modes": "Auto, Semi",
+      "source": "Gustav 66",
+      "checked_revision": "2025-12-16"
+    },
+    "gyrojetcarbine": {
+      "fire_modes": "Semi",
+      "source": "Gyrojet Carbine",
+      "checked_revision": "2026-03-18"
+    },
+    "hamriar": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "HAMR IAR",
+      "checked_revision": "2026-09-26"
+    },
+    "hcar": {
+      "fire_modes": "Semi",
+      "source": "HCAR",
+      "checked_revision": "2026-07-08"
+    },
+    "hecateii": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.33x",
+      "limb_mult": "1.00x",
+      "source": "Hecate II",
+      "checked_revision": "2026-10-30"
+    },
+    "henry4570": {
+      "fire_modes": "Semi",
+      "source": "Henry 45-70",
+      "checked_revision": "2026-12-14"
+    },
+    "honeybadger": {
+      "fire_modes": "Auto, Semi",
+      "source": "Honey Badger",
+      "checked_revision": "2026-08-31"
+    },
+    "ia2ar": {
+      "fire_modes": "Auto, Semi",
+      "source": "IA2 AR",
+      "checked_revision": "2026-09-18"
+    },
+    "ia2br": {
+      "fire_modes": "Auto, Semi",
+      "source": "IA2 BR",
+      "checked_revision": "2026-09-18"
+    },
+    "ia2smg": {
+      "fire_modes": "Auto, Semi",
+      "source": "IA2 SMG",
+      "checked_revision": "2026-12-14"
+    },
+    "iar36": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "IAR36",
+      "checked_revision": "2026-10-05"
+    },
+    "intervention": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.25x",
+      "limb_mult": "1.00x",
+      "source": "Intervention",
+      "checked_revision": "2026-12-14"
+    },
+    "jg90": {
+      "fire_modes": "Semi",
+      "source": "JG-90",
+      "checked_revision": "2025-12-19"
+    },
+    "jury": {
+      "fire_modes": "Double Action, Single Action",
+      "source": "Jury",
+      "checked_revision": "2026-10-05"
+    },
+    "k14": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.25x",
+      "limb_mult": "1.00x",
+      "source": "K14",
+      "checked_revision": "2026-03-17"
+    },
+    "k1a": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "K1A",
+      "checked_revision": "2026-07-08"
+    },
+    "k2": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "K2",
+      "checked_revision": "2026-10-03"
+    },
+    "k7": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "K7",
+      "checked_revision": "2026-12-14"
+    },
+    "kordr": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "Kord-R",
+      "checked_revision": "2026-10-03"
+    },
+    "ks23m": {
+      "fire_modes": "Semi",
+      "source": "KS-23M",
+      "checked_revision": "2026-03-18"
+    },
+    "ksg12": {
+      "fire_modes": "Semi",
+      "source": "KSG 12",
+      "checked_revision": "2026-05-13"
+    },
+    "l22a2": {
+      "fire_modes": "Auto, Semi",
+      "source": "L22A2",
+      "checked_revision": "2026-12-14"
+    },
+    "l2a3": {
+      "fire_modes": "Auto",
+      "source": "L2A3",
+      "checked_revision": "2026-03-17"
+    },
+    "l85a2": {
+      "fire_modes": "Auto, Semi",
+      "source": "L85A2?",
+      "checked_revision": "2026-11-16"
+    },
+    "l85a3": {
+      "fire_modes": "Auto, Semi",
+      "source": "L85A3",
+      "checked_revision": "2026-06-27"
+    },
+    "l86a2lsw": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "L86A2 LSW",
+      "checked_revision": "2026-07-09"
+    },
+    "lsvm04": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "LSV M-04",
+      "checked_revision": "2026-07-08"
+    },
+    "luty": {
+      "fire_modes": "Auto",
+      "source": "Luty",
+      "checked_revision": "2026-07-03"
+    },
+    "m110a1csass": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.50x",
+      "limb_mult": "1.00x",
+      "source": "M110A1 CSASS",
+      "checked_revision": "2026-07-06"
+    },
+    "m14": {
+      "fire_modes": "Auto, Semi",
+      "source": "M14",
+      "checked_revision": "2026-07-04"
+    },
+    "m16a1": {
+      "fire_modes": "Auto, Semi",
+      "source": "M16A1",
+      "checked_revision": "2026-08-31"
+    },
+    "m16a2e2acr": {
+      "fire_modes": "Auto",
+      "source": "M16A2E2 ACR",
+      "checked_revision": "2026-07-08"
+    },
+    "m16a3": {
+      "fire_modes": "Auto, Semi",
+      "source": "M16A3",
+      "checked_revision": "2026-07-09"
+    },
+    "m16a4": {
+      "fire_modes": "III, Semi",
+      "source": "M16A4",
+      "checked_revision": "2026-12-14"
+    },
+    "m1903": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.25x",
+      "limb_mult": "1.00x",
+      "source": "M1903",
+      "checked_revision": "2026-03-17"
+    },
+    "m1918a2": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "M1918A2",
+      "checked_revision": "2026-12-14"
+    },
+    "m21": {
+      "fire_modes": "Semi",
+      "source": "M21",
+      "checked_revision": "2026-07-04"
+    },
+    "m231": {
+      "fire_modes": "Auto",
+      "source": "M231",
+      "checked_revision": "2026-12-14"
+    },
+    "m249saw": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "M249 SAW",
+      "checked_revision": "2026-07-04"
+    },
+    "m27iar": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "M27 IAR",
+      "checked_revision": "2026-07-06"
+    },
+    "m28gdmr": {
+      "fire_modes": "Semi",
+      "source": "M28 GDMR",
+      "checked_revision": "2026-07-06"
+    },
+    "m337": {
+      "fire_modes": "Auto, Semi",
+      "source": "M337",
+      "checked_revision": "2026-12-14"
+    },
+    "m3712g": {
+      "fire_modes": "Semi",
+      "source": "M37 12G",
+      "checked_revision": "2026-10-24"
+    },
+    "m38a7": {
+      "fire_modes": "Auto, Semi",
+      "source": "M38A7",
+      "checked_revision": "2026-12-03"
+    },
+    "m3a1": {
+      "fire_modes": "Auto",
+      "source": "M3A1",
+      "checked_revision": "2026-12-14"
+    },
+    "m4": {
+      "fire_modes": "III, Semi",
+      "source": "M4",
+      "checked_revision": "2026-12-14"
+    },
+    "m416": {
+      "fire_modes": "Auto, Semi",
+      "source": "M416",
+      "checked_revision": "2026-10-03"
+    },
+    "m416c": {
+      "fire_modes": "Auto, Semi",
+      "source": "M416C",
+      "checked_revision": "2026-07-06"
+    },
+    "m417a2": {
+      "fire_modes": "Auto, Semi",
+      "source": "M417A2",
+      "checked_revision": "2026-07-09"
+    },
+    "m4a1": {
+      "fire_modes": "Auto, Semi",
+      "source": "M4A1",
+      "checked_revision": "2026-07-09"
+    },
+    "m60e6": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "M60E6",
+      "checked_revision": "2026-12-14"
+    },
+    "m7ngsw": {
+      "fire_modes": "Auto, Semi",
+      "source": "M7 NGSW",
+      "checked_revision": "2026-12-14"
+    },
+    "m82a1": {
+      "fire_modes": "Semi",
+      "source": "M82A1",
+      "checked_revision": "2026-07-09"
+    },
+    "mac10": {
+      "fire_modes": "Auto, Semi",
+      "source": "MAC-10",
+      "checked_revision": "2026-12-14"
+    },
+    "mac15": {
+      "fire_modes": "Auto, Semi",
+      "source": "MAC-15",
+      "checked_revision": "2026-07-09"
+    },
+    "mac31": {
+      "fire_modes": "Auto, Semi",
+      "source": "MAC-31",
+      "checked_revision": "2026-12-14"
+    },
+    "mars": {
+      "fire_modes": "Auto, Semi",
+      "source": "MARS",
+      "checked_revision": "2026-12-14"
+    },
+    "mg3kws": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "MG3KWS",
+      "checked_revision": "2026-10-05"
+    },
+    "mg42": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "MG42",
+      "checked_revision": "2026-10-30"
+    },
+    "mgv176": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "0.80x",
+      "limb_mult": "1.00x",
+      "source": "MGV-176",
+      "checked_revision": "2026-07-08"
+    },
+    "minifix": {
+      "fire_modes": "Semi",
+      "source": "Mini Fix",
+      "checked_revision": "2026-06-27"
+    },
+    "mk11mod2": {
+      "fire_modes": "Semi",
+      "source": "MK11 Mod 2",
+      "checked_revision": "2026-12-22"
+    },
+    "mk12spr": {
+      "fire_modes": "Auto, Semi",
+      "source": "MK12 SPR",
+      "checked_revision": "2026-07-08"
+    },
+    "mk16socom": {
+      "fire_modes": "Auto, Semi",
+      "source": "MK16 SOCOM",
+      "checked_revision": "2026-01-04"
+    },
+    "mk16socomcqb": {
+      "fire_modes": "Auto, Semi",
+      "source": "MK16 SOCOM CQB",
+      "checked_revision": "2026-01-07"
+    },
+    "mk16socomsc": {
+      "fire_modes": "Auto, Semi",
+      "source": "MK16 SOCOM SC",
+      "checked_revision": "2026-01-04"
+    },
+    "mk17socom": {
+      "fire_modes": "Auto, Semi",
+      "source": "MK17 SOCOM",
+      "checked_revision": "2026-12-22"
+    },
+    "mk17ultralight": {
+      "fire_modes": "Binary, Semi",
+      "source": "MK17 Ultralight",
+      "checked_revision": "2026-10-23"
+    },
+    "mk20ssr": {
+      "fire_modes": "Semi",
+      "source": "MK20 SSR",
+      "checked_revision": "2026-01-04"
+    },
+    "model700": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.35x",
+      "limb_mult": "1.00x",
+      "source": "Model 700",
+      "checked_revision": "2026-12-14"
+    },
+    "model870": {
+      "fire_modes": "Semi",
+      "source": "Model 870",
+      "checked_revision": "2026-05-13"
+    },
+    "mosinnagant": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.50x",
+      "limb_mult": "1.00x",
+      "source": "Mosin Nagant",
+      "checked_revision": "2026-03-17"
+    },
+    "mp40": {
+      "fire_modes": "Auto",
+      "source": "MP40",
+      "checked_revision": "2026-03-17"
+    },
+    "mp9": {
+      "fire_modes": "Auto, Semi",
+      "source": "MP-9",
+      "checked_revision": "2026-04-08"
+    },
+    "msbsb": {
+      "fire_modes": "Auto, Semi",
+      "source": "MSBS-B",
+      "checked_revision": "2026-11-11"
+    },
+    "msbsc": {
+      "fire_modes": "Auto, Semi",
+      "source": "MSBS-C",
+      "checked_revision": "2026-11-11"
+    },
+    "mts569": {
+      "fire_modes": "Double Action, Single Action",
+      "source": "MTS-569",
+      "checked_revision": "2026-11-29"
+    },
+    "neowulfecr": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "Neowulf ECR",
+      "checked_revision": "2026-10-03"
+    },
+    "neowulftcr": {
+      "fire_modes": "Semi",
+      "source": "Neowulf TCR",
+      "checked_revision": "2026-08-31"
+    },
+    "ntw20": {
+      "fire_modes": "Semi",
+      "torso_mult": "5.00x",
+      "limb_mult": "1.00x",
+      "source": "NTW-20",
+      "checked_revision": "2026-06-04"
+    },
+    "ots126": {
+      "fire_modes": "Auto, Semi",
+      "source": "OTs-126",
+      "checked_revision": "2026-07-04"
+    },
+    "p90": {
+      "fire_modes": "Auto, Semi",
+      "source": "P90",
+      "checked_revision": "2026-03-17"
+    },
+    "pdc45": {
+      "fire_modes": "Semi",
+      "source": "PDC-45",
+      "checked_revision": "2026-07-03"
+    },
+    "pdx45": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "PDX-45",
+      "checked_revision": "2026-12-14"
+    },
+    "pkm": {
+      "fire_modes": "Auto",
+      "source": "PKM",
+      "checked_revision": "2026-12-14"
+    },
+    "pkpbychok": {
+      "fire_modes": "Auto",
+      "source": "PKP Bychok",
+      "checked_revision": "2026-06-28"
+    },
+    "pkppecheneg": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "PKP Pecheneg",
+      "checked_revision": "2026-06-28"
+    },
+    "pl8": {
+      "fire_modes": "Semi",
+      "source": "PL8",
+      "checked_revision": "2026-10-11"
+    },
+    "pp19bizon": {
+      "fire_modes": "Auto, Semi",
+      "source": "PP-19 Bizon",
+      "checked_revision": "2026-07-03"
+    },
+    "ppsh41": {
+      "fire_modes": "Auto, Semi",
+      "source": "PPSh-41",
+      "checked_revision": "2026-12-14"
+    },
+    "qbu88": {
+      "fire_modes": "Semi",
+      "source": "QBU-88",
+      "checked_revision": "2026-11-22"
+    },
+    "qbz95": {
+      "fire_modes": "Auto, Semi",
+      "source": "QBZ-95",
+      "checked_revision": "2026-12-14"
+    },
+    "qbz97a": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "QBZ-97A",
+      "checked_revision": "2026-12-14"
+    },
+    "qjb95lsw": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "QJB-95 LSW",
+      "checked_revision": "2026-12-14"
+    },
+    "r1022": {
+      "fire_modes": "Semi",
+      "source": "R-10-22",
+      "checked_revision": "2026-07-19"
+    },
+    "rama1130": {
+      "fire_modes": "Auto",
+      "source": "RAMA 1130",
+      "checked_revision": "2026-03-17"
+    },
+    "rattler": {
+      "fire_modes": "Auto, Semi",
+      "source": "Rattler",
+      "checked_revision": "2026-11-02"
+    },
+    "rcs1022": {
+      "fire_modes": "Semi",
+      "torso_mult": "0.70x",
+      "limb_mult": "1.00x",
+      "source": "RCS-10-22",
+      "checked_revision": "2026-10-05"
+    },
+    "reapr338": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.15x",
+      "limb_mult": "1.00x",
+      "source": "REAPR-338",
+      "checked_revision": "2026-12-16"
+    },
+    "regulator": {
+      "fire_modes": "Semi",
+      "source": "Regulator",
+      "checked_revision": "2026-12-22"
+    },
+    "rm277": {
+      "fire_modes": "Auto, Semi",
+      "source": "RM 277",
+      "checked_revision": "2026-11-05"
+    },
+    "rpk": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "RPK",
+      "checked_revision": "2026-08-04"
+    },
+    "rpk12": {
+      "fire_modes": "Auto, III, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "RPK-12",
+      "checked_revision": "2026-03-16"
+    },
+    "rpk16": {
+      "fire_modes": "Auto, II, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "RPK-16",
+      "checked_revision": "2026-01-04"
+    },
+    "rpk74": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "RPK-74",
+      "checked_revision": "2026-03-16"
+    },
+    "rsquared": {
+      "fire_modes": "Double Action, Single Action",
+      "source": "R Squared",
+      "checked_revision": "2026-10-03"
+    },
+    "sa58osw": {
+      "fire_modes": "Auto, Semi",
+      "source": "SA58 OSW",
+      "checked_revision": "2026-10-05"
+    },
+    "sa58spr": {
+      "fire_modes": "Semi",
+      "source": "SA58 SPR",
+      "checked_revision": "2026-10-05"
+    },
+    "saiga12": {
+      "fire_modes": "Semi",
+      "source": "Saiga-12",
+      "checked_revision": "2026-03-16"
+    },
+    "saigasar": {
+      "fire_modes": "Semi",
+      "source": "Saiga SAR",
+      "checked_revision": "2026-07-03"
+    },
+    "saltyweasel": {
+      "fire_modes": "Auto, Semi",
+      "source": "Salty Weasel",
+      "checked_revision": "2026-08-31"
+    },
+    "scoutrifle": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.40x",
+      "limb_mult": "1.00x",
+      "source": "Scout Rifle",
+      "checked_revision": "2026-07-08"
+    },
+    "scx12": {
+      "fire_modes": "Auto, Semi",
+      "source": "SCX-12",
+      "checked_revision": "2026-01-04"
+    },
+    "shak12": {
+      "fire_modes": "Auto, Semi",
+      "source": "ShAK-12",
+      "checked_revision": "2026-03-18"
+    },
+    "sks": {
+      "fire_modes": "Semi",
+      "source": "SKS",
+      "checked_revision": "2026-03-18"
+    },
+    "smx10": {
+      "fire_modes": "Auto, Semi",
+      "source": "SMX-10",
+      "checked_revision": "2026-12-14"
+    },
+    "smx9": {
+      "fire_modes": "Auto, Semi",
+      "source": "SMX-9",
+      "checked_revision": "2026-12-14"
+    },
+    "smx910": {
+      "fire_modes": "Auto, Semi",
+      "source": "SMX-9-10",
+      "checked_revision": "2026-07-04"
+    },
+    "smx9k": {
+      "fire_modes": "Auto, Semi",
+      "source": "SMX-9K",
+      "checked_revision": "2026-12-14"
+    },
+    "smx9sd": {
+      "fire_modes": "Auto, Semi",
+      "source": "SMX-9SD",
+      "checked_revision": "2026-12-14"
+    },
+    "spas12": {
+      "fire_modes": "Semi, Pump Action",
+      "source": "SPAS-12",
+      "checked_revision": "2026-10-05"
+    },
+    "spearlt": {
+      "fire_modes": "Auto, Semi",
+      "source": "Spear LT",
+      "checked_revision": "2026-12-22"
+    },
+    "sr3m": {
+      "fire_modes": "Auto, Semi",
+      "source": "SR-3M",
+      "checked_revision": "2026-10-05"
+    },
+    "stevensdb": {
+      "fire_modes": "Semi, Instant Burst",
+      "source": "Stevens DB",
+      "checked_revision": "2026-11-15"
+    },
+    "stg44": {
+      "fire_modes": "Auto, Semi",
+      "source": "StG-44",
+      "checked_revision": "2026-08-31"
+    },
+    "stg59h": {
+      "fire_modes": "Auto, Semi",
+      "source": "STG-59H",
+      "checked_revision": "2025-12-16"
+    },
+    "stg89c": {
+      "fire_modes": "Auto, Semi",
+      "source": "STG-89C",
+      "checked_revision": "2026-05-15"
+    },
+    "stoner96": {
+      "fire_modes": "Auto, Semi",
+      "torso_mult": "1.10x",
+      "limb_mult": "1.00x",
+      "source": "Stoner 96",
+      "checked_revision": "2026-07-08"
+    },
+    "svk12": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "SVK-12",
+      "checked_revision": "2026-07-09"
+    },
+    "tar21": {
+      "fire_modes": "Auto, Semi",
+      "source": "TAR-21",
+      "checked_revision": "2026-10-05"
+    },
+    "terminator12g": {
+      "fire_modes": "Semi",
+      "source": "Terminator 12G",
+      "checked_revision": "2026-04-17"
+    },
+    "thefix": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.25x",
+      "limb_mult": "1.00x",
+      "source": "The Fix",
+      "checked_revision": "2026-07-08"
+    },
+    "timberwolf": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.20x",
+      "limb_mult": "1.00x",
+      "source": "Timberwolf",
+      "checked_revision": "2026-07-08"
+    },
+    "tommygun": {
+      "fire_modes": "Auto, Semi",
+      "source": "Tommy Gun",
+      "checked_revision": "2026-08-31"
+    },
+    "trg42": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.20x",
+      "limb_mult": "1.00x",
+      "source": "TRG-42",
+      "checked_revision": "2026-10-05"
+    },
+    "type20": {
+      "fire_modes": "Auto, Semi",
+      "source": "Type 20",
+      "checked_revision": "2026-07-08"
+    },
+    "type88": {
+      "fire_modes": "Auto, Semi",
+      "source": "Type 88",
+      "checked_revision": "2026-07-09"
+    },
+    "uara1": {
+      "fire_modes": "Auto, Semi",
+      "source": "UAR A1",
+      "checked_revision": "2026-08-31"
+    },
+    "uara3": {
+      "fire_modes": "Auto, Semi",
+      "source": "UAR A3",
+      "checked_revision": "2026-07-13"
+    },
+    "uara3m2": {
+      "fire_modes": "Semi",
+      "source": "UAR A3M2",
+      "checked_revision": "2026-07-06"
+    },
+    "uara3para": {
+      "fire_modes": "Auto, III, Semi",
+      "source": "UAR A3 PARA",
+      "checked_revision": "2026-03-13"
+    },
+    "uarhbar": {
+      "fire_modes": "Auto",
+      "torso_mult": "1.00x",
+      "limb_mult": "1.00x",
+      "source": "UAR HBAR",
+      "checked_revision": "2026-07-08"
+    },
+    "usas12": {
+      "fire_modes": "Auto",
+      "source": "USAS-12",
+      "checked_revision": "2026-03-18"
+    },
+    "uzi": {
+      "fire_modes": "Auto, Semi",
+      "source": "Uzi",
+      "checked_revision": "2026-03-17"
+    },
+    "vector45": {
+      "fire_modes": "Auto, II, Semi",
+      "source": "VECTOR 45",
+      "checked_revision": "2026-12-14"
+    },
+    "vhsd2": {
+      "fire_modes": "Auto, Semi",
+      "source": "VHS-D2",
+      "checked_revision": "2026-07-01"
+    },
+    "virtus": {
+      "fire_modes": "Auto, Semi",
+      "source": "Virtus",
+      "checked_revision": "2026-12-22"
+    },
+    "vks": {
+      "fire_modes": "Semi",
+      "torso_mult": "2.00x",
+      "limb_mult": "1.00x",
+      "source": "VKS",
+      "checked_revision": "2026-12-14"
+    },
+    "vssvintorez": {
+      "fire_modes": "Auto, Semi",
+      "source": "VSS Vintorez",
+      "checked_revision": "2026-10-05"
+    },
+    "vz806br": {
+      "fire_modes": "Semi",
+      "source": "VZ. 806 BR",
+      "checked_revision": "2026-11-29"
+    },
+    "vz806pps": {
+      "fire_modes": "Semi",
+      "source": "VZ. 806 PPS",
+      "checked_revision": "2026-10-05"
+    },
+    "vz808": {
+      "fire_modes": "Auto, Semi",
+      "source": "VZ. 808",
+      "checked_revision": "2026-10-30"
+    },
+    "wa2000": {
+      "fire_modes": "Semi",
+      "torso_mult": "1.70x",
+      "limb_mult": "1.00x",
+      "source": "WA2000",
+      "checked_revision": "2026-03-17"
+    },
+    "x46a2": {
+      "fire_modes": "Auto, Semi",
+      "source": "X46A2",
+      "checked_revision": "2026-04-07"
+    },
+    "x95r": {
+      "fire_modes": "Auto, Semi",
+      "source": "X95R",
+      "checked_revision": "2026-10-05"
+    },
+    "x95smg": {
+      "fire_modes": "Auto, Semi",
+      "source": "X95 SMG",
+      "checked_revision": "2026-10-05"
+    },
+    "xm633doe": {
+      "fire_modes": "Auto, Semi",
+      "source": "XM633 DOE",
+      "checked_revision": "2026-12-14"
+    }
+  },
+  "corrections": {
+    "m4": {
+      "max_damage": {"sheet": 35, "correct": 34},
+      "min_damage": {"sheet": 19, "correct": 18}
+    },
+    "m60e6": {
+      "min_damage": {"sheet": 28, "correct": 26},
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"},
+      "fire_rate": {"sheet": 600, "correct": 550}
+    },
+    "intervention": {
+      "min_damage": {"sheet": 80, "correct": 75},
+      "range": {"sheet": 242, "correct": 200},
+      "muzzle_velocity": {"sheet": 3000, "correct": 3100}
+    },
+    "m16a4": {
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"}
+    },
+    "f90mbr": {
+      "muzzle_velocity": {"sheet": 3200, "correct": 3050}
+    },
+    "qbz95": {
+      "range": {"sheet": 160, "correct": 150}
+    },
+    "qbz97a": {
+      "range": {"sheet": 150, "correct": 140}
+    },
+    "m231": {
+      "range": {"sheet": 140, "correct": 120}
+    },
+    "c7a2": {
+      "range": {"sheet": 170, "correct": 160}
+    },
+    "ak15": {
+      "range": {"sheet": 145, "correct": 120}
+    },
+    "spearlt": {
+      "magazine_size": {"sheet": 30, "correct": 28}
+    },
+    "ak19": {
+      "muzzle_velocity": {"sheet": 3000, "correct": 2350}
+    },
+    "m16a2e2acr": {
+      "unlock_rank": {"sheet": 211, "correct": 202}
+    },
+    "henry4570": {
+      "max_damage": {"sheet": 65, "correct": 70},
+      "fire_rate": {"sheet": 100, "correct": 75},
+      "muzzle_velocity": {"sheet": 1800, "correct": 2350},
+      "range": {"sheet": 120, "correct": 180}
+    },
+    "ak308": {
+      "max_damage": {"sheet": 39, "correct": 38},
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"}
+    },
+    "c25": {
+      "range": {"sheet": 130, "correct": 120}
+    },
+    "l22a2": {
+      "max_damage": {"sheet": 30, "correct": 34}
+    },
+    "ak12u": {
+      "max_damage": {"sheet": 34, "correct": 32},
+      "min_damage": {"sheet": 18, "correct": 19},
+      "muzzle_velocity": {"sheet": 2550, "correct": 2200}
+    },
+    "aek973s": {
+      "max_damage": {"sheet": 37, "correct": 36}
+    },
+    "smx9k": {
+      "range": {"sheet": 100, "correct": 80}
+    },
+    "mac10": {
+      "max_damage": {"sheet": 38, "correct": 42},
+      "min_damage": {"sheet": 18, "correct": 19},
+      "headshot_mult": {"sheet": "1.60x", "correct": "1.40x"},
+      "torso_mult": {"sheet": "0.90x", "correct": "0.80x"}
+    },
+    "mars": {
+      "muzzle_velocity": {"sheet": 2620, "correct": 2600}
+    },
+    "smx9": {
+      "min_damage": {"sheet": 19, "correct": 17},
+      "range": {"sheet": 120, "correct": 115}
+    },
+    "smx9sd": {
+      "max_damage": {"sheet": 37, "correct": 36},
+      "headshot_mult": {"sheet": "1.40x", "correct": "1.50x"},
+      "fire_rate": {"sheet": 800, "correct": 700}
+    },
+    "smx10": {
+      "min_damage": {"sheet": 22, "correct": 19},
+      "muzzle_velocity": {"sheet": 1300, "correct": 2000},
+      "range": {"sheet": 150, "correct": 140}
+    },
+    "m3a1": {
+      "max_damage": {"sheet": 52, "correct": 60},
+      "min_damage": {"sheet": 20, "correct": 32},
+      "headshot_mult": {"sheet": "1.60x", "correct": "1.50x"},
+      "range": {"sheet": 170, "correct": 110}
+    },
+    "k7": {
+      "max_damage": {"sheet": 29, "correct": 31},
+      "range": {"sheet": 120, "correct": 110}
+    },
+    "ppsh41": {
+      "max_damage": {"sheet": 24, "correct": 33},
+      "min_damage": {"sheet": 15, "correct": 17}
+    },
+    "vector45": {
+      "range": {"sheet": 100, "correct": 80}
+    },
+    "qjb95lsw": {
+      "max_damage": {"sheet": 34, "correct": 33},
+      "min_damage": {"sheet": 22, "correct": 21},
+      "headshot_mult": {"sheet": "1.40x", "correct": "1.50x"},
+      "range": {"sheet": 175, "correct": 170}
+    },
+    "m1918a2": {
+      "max_damage": {"sheet": 54, "correct": 48},
+      "range": {"sheet": 150, "correct": 170}
+    },
+    "pkm": {
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"},
+      "range": {"sheet": 180, "correct": 150}
+    },
+    "reapr338": {
+      "min_damage": {"sheet": 30, "correct": 40},
+      "range": {"sheet": 160, "correct": 165}
+    },
+    "model700": {
+      "max_damage": {"sheet": 77, "correct": 76},
+      "min_damage": {"sheet": 59, "correct": 58}
+    },
+    "dragunovsvds": {
+      "max_damage": {"sheet": 75, "correct": 72},
+      "min_damage": {"sheet": 50, "correct": 55},
+      "headshot_mult": {"sheet": "3.00x", "correct": "2.50x"},
+      "fire_rate": {"sheet": 350, "correct": "300 → 200"}
+    },
+    "vks": {
+      "fire_rate": {"sheet": 60, "correct": 55}
+    }
+  }
+}

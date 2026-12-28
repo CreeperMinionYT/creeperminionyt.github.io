@@ -1,8 +1,9 @@
 /* Individual profile panels only. Shared visual style; no separate damage section. */
 .wp-fact-table,.wp-integrated-stats{margin:0;border:1px solid #425a75;border-radius:9px;overflow:hidden;background:#132237}
-.wp-fact-table{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#364e68}
-.wp-fact-cell{grid-column:span 2;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 19px;min-height:70px;background:#132237}
-.wp-fact-cell:nth-child(n+4){grid-column:span 3}
+.wp-fact-table{display:flex;flex-wrap:wrap;gap:1px;background:#364e68}
+.wp-fact-cell{flex:1 1 30%;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 19px;min-height:70px;background:#132237}
+.wp-fact-table:has(>:nth-child(4):last-child)>.wp-fact-cell{flex-basis:45%}
+.wp-stat-table .wp-stat-cell:last-child:nth-child(odd),.wp-under-heat .wp-stat-cell:only-child{grid-column:1/-1}
 .wp-fact-cell dt,.wp-stat-cell dt{color:#9ab0c7;font-size:11px;font-weight:800}
 .wp-fact-cell dd{margin:0;font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;color:#edf4ff}
 .wp-fact-cell .wp-empty,.wp-stat-cell .wp-empty{color:#8298af;font-weight:500}
@@ -18,7 +19,7 @@
 .wp-compact-mult dd{margin:0;font-size:17px;font-weight:900;color:#edf4ff;text-align:right;overflow-wrap:anywhere;min-width:0}
 .wp-zone-dot{width:8px;height:8px;border-radius:2px;flex:none}
 .wp-zone-dot-unknown{background-image:repeating-linear-gradient(135deg,transparent 0 2px,#78899d 2px 3px)}
-.wp-stat-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1px;margin:0;background:#364e68}
+.wp-stat-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1px;margin:0;background:#364e68}
 .wp-under-heat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1px;margin:5px -16px 0;border-top:1px solid #364e68;background:#364e68}
 .wp-under-heat .wp-stat-cell{padding:12px 14px;min-height:52px;gap:8px}
 .wp-stat-table .wp-stat-cell{min-height:58px;padding:12px 20px}

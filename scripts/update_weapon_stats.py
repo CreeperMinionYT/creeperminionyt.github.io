@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'content' / 'weapon-stats.json'
+SUPPLEMENT = ROOT / 'content' / 'weapon-supplement.json'
 FIELDS = [
     ('Thumbnail', 'thumbnail', 'image', False),
     ('Weapon', 'weapon', 'text', False),
@@ -141,6 +142,18 @@ def read_csv(text, require_expanded_schema=False):
     if not output: raise ValueError('No weapon rows found')
     return output
 
+def apply_supplement(records, supplement):
+    """Fill blank Sheet cells. Corrections stop applying once the Sheet value changes."""
+    fill, corrections = supplement.get('fill', {}), supplement.get('corrections', {})
+    for item in records:
+        for key, val in fill.get(item['id'], {}).items():
+            if key in item and item[key] in (None, ''):
+                item[key] = val
+        for key, change in corrections.get(item['id'], {}).items():
+            if item.get(key) == change['sheet']:
+                item[key] = change['correct']
+    return records
+
 def main():
     p = argparse.ArgumentParser()
     source = p.add_mutually_exclusive_group(required=True)
@@ -158,6 +171,8 @@ def main():
             csv_text = resp.read().decode('utf-8-sig')
     else: csv_text = Path(args.csv).read_text(encoding='utf-8-sig')
     records = read_csv(csv_text, require_expanded_schema=args.require_expanded_schema)
+    if SUPPLEMENT.exists():
+        apply_supplement(records, json.loads(SUPPLEMENT.read_text(encoding='utf-8')))
     # Custom files always take priority. Wiki files fill blanks; explicit Sheet images remain valid.
     for item in records:
         local = local_thumbnail(item['id'])

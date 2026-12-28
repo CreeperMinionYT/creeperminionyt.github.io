@@ -141,3 +141,37 @@
   window.addEventListener('storage', refresh);
   refresh();
 })();
+
+/* Builds page: filter the community builds by gun, class or attachment. */
+(() => {
+  'use strict';
+  const input = document.getElementById('wp-cbuild-search');
+  if (!input) return;
+  const cards = [...document.querySelectorAll('.wp-cbuild')];
+  const groups = [...document.querySelectorAll('.wp-cbuild-group')];
+  const titles = [...document.querySelectorAll('.wp-cbuild-slot-title')];
+  const count = document.getElementById('wp-cbuild-count');
+  const none = document.getElementById('wp-cbuild-noresult');
+  const run = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const card of cards) {
+      const hit = words.every(word => card.dataset.search.includes(word));
+      card.hidden = !hit;
+      if (hit) shown++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('.wp-cbuild:not([hidden])');
+    for (const title of titles) {
+      let next = title.nextElementSibling, any = false;
+      while (next && !next.matches('.wp-cbuild-slot-title, .wp-library-noresult')) {
+        if (next.matches('.wp-cbuild-group') && !next.hidden) any = true;
+        next = next.nextElementSibling;
+      }
+      title.hidden = !any;
+    }
+    count.textContent = shown + (shown === 1 ? ' BUILD' : ' BUILDS');
+    none.hidden = shown > 0;
+  };
+  input.addEventListener('input', run);
+  run();
+})();
