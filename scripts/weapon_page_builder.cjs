@@ -182,15 +182,58 @@ function buildCard(b,w){
  buildSlots(b)+'<dl class="wp-build-stats">'+rows+'</dl>'+
  '<p class="wp-build-range">'+e(b.range_note)+'</p></article>';
 }
-function makeBuilds(builds,all){
+// content/community-builds.json: one loadout per gun from a community sheet, credited on every page.
+// Optional slots may be blank; secondaries have no underbarrel and no profile page.
+const SHEET_DATE=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', '+m[1]:'';};
+const communityCredit=c=>'From <a href="'+e(c.source_url)+'" target="_blank" rel="noopener noreferrer">'+e(c.source)+' ↗</a>'+
+ (c.updated?.primaries?', updated '+e(SHEET_DATE(c.updated.primaries)):'')+'. Optics are a personal choice and lasers are optional.';
+const communitySlots=(slots,keys)=>'<dl class="wp-cbuild-slots">'+keys.filter(([k])=>slots?.[k]).map(([k,label])=>
+ '<div'+(slots[k]==='Default'?' class="wp-build-stock"':'')+'><dt>'+label+'</dt><dd>'+e(slots[k])+'</dd></div>').join('')+'</dl>';
+const SECONDARY_SLOTS=BUILD_SLOTS.filter(([k])=>k!=='underbarrel');
+function communitySection(community,all){
+ if(!community)return '';
+ const byId=new Map(all.map(w=>[w.id,w]));
+ const groups=new Map();
+ for(const b of community.primaries||[]){
+  const w=byId.get(b.weapon);if(!w)continue;
+  if(!groups.has(w.class))groups.set(w.class,[]);
+  groups.get(w.class).push([b,w]);
+ }
+ const order=['Assault Rifle','Battle Rifle','Carbine','PDW','DMR','LMG','Sniper Rifle','Shotgun'];
+ const classes=[...groups.keys()].sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99||a.localeCompare(b));
+ const row=(name,link,img,meta,slots,keys,search)=>'<article class="wp-cbuild" data-search="'+e(search.toLowerCase())+'">'+
+  '<div class="wp-cbuild-head">'+(img?'<img src="'+e(img)+'" alt="" loading="lazy">':'')+'<div><h4>'+(link?'<a href="'+link+'">'+e(name)+'</a>':e(name))+'</h4><p>'+e(meta)+'</p></div></div>'+
+  communitySlots(slots,keys)+'</article>';
+ const primary=classes.map(cls=>{
+  const items=groups.get(cls).sort((a,b)=>(a[1].unlock_rank??999)-(b[1].unlock_rank??999)||a[1].weapon.localeCompare(b[1].weapon));
+  return '<section class="wp-cbuild-group"><h3>'+e(cls)+' <span>'+items.length+'</span></h3><div class="wp-cbuild-list">'+
+   items.map(([b,w])=>row(w.weapon,href(w),safeImg(w.thumbnail),'Rank '+txt(w.unlock_rank),b.slots,BUILD_SLOTS,[w.weapon,w.class,w.previous_in_game_names,...Object.values(b.slots)].join(' '))).join('')+'</div></section>';
+ }).join('');
+ const secGroups=new Map();
+ for(const b of community.secondaries||[]){if(!secGroups.has(b.class))secGroups.set(b.class,[]);secGroups.get(b.class).push(b);}
+ const secondary=[...secGroups.entries()].map(([cls,items])=>'<section class="wp-cbuild-group"><h3>'+e(cls)+' <span>'+items.length+'</span></h3><div class="wp-cbuild-list">'+
+  items.map(b=>row(b.name,'',null,'Secondary · Rank '+txt(b.rank),b.slots,SECONDARY_SLOTS,[b.name,b.class,'secondary',...Object.values(b.slots)].join(' '))).join('')+'</div></section>').join('');
+ return '<section class="wp-community" id="community" aria-labelledby="wp-community-title"><div class="wp-section-row"><div><p class="wp-kicker">COMMUNITY SHEET</p>'+
+  '<h2 id="wp-community-title">Community builds for every gun</h2></div></div>'+
+  '<p class="wp-community-credit">'+communityCredit(community)+'</p>'+
+  '<div class="wp-library-tools"><label for="wp-cbuild-search">FIND A BUILD</label>'+
+  '<input id="wp-cbuild-search" type="search" placeholder="Gun, class or attachment…" autocomplete="off">'+
+  '<span id="wp-cbuild-count" aria-live="polite"></span></div>'+
+  '<h2 class="wp-cbuild-slot-title">Primaries</h2>'+primary+
+  (secondary?'<h2 class="wp-cbuild-slot-title">Secondaries</h2>'+secondary:'')+
+  '<p class="wp-library-noresult" id="wp-cbuild-noresult" hidden>No matching builds. Try another search.</p></section>';
+}
+function makeBuilds(builds,all,community){
  const cards=builds.map(b=>[b,all.find(w=>w.id===b.weapon)]).sort((a,b)=>(a[1].unlock_rank??999)-(b[1].unlock_rank??999));
  const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / LOADOUTS</p>'+
- '<h1>WEAPON <em>BUILDS</em></h1><p>Low-rank setups with every attachment slot and the in-game stats they give you. Good starting points, not the only way to build them.</p></section>'+
- '<div class="wp-build-grid">'+cards.map(([b,w])=>buildCard(b,w)).join('')+'</div>';
- return wrap('Phantom Forces Builds: Low-Rank Loadouts | CreeperMinion','Phantom Forces builds for low-rank guns, with all five attachment slots and the damage, range and multipliers each setup gives.','/builds/','/assets/resources/share-card.jpg','Builds',body,true)
+ '<h1>WEAPON <em>BUILDS</em></h1><p>CreeperMinion\'s low-rank setups with every attachment slot and the in-game stats they give you, then a community build for every gun.</p>'+
+ (community?'<p class="wp-build-jump"><a href="#community">Jump to community builds ↓</a></p>':'')+'</section>'+
+ '<div class="wp-section-row wp-build-mine"><div><p class="wp-kicker">CREEPERMINION</p><h2>From the videos</h2></div></div>'+
+ '<div class="wp-build-grid">'+cards.map(([b,w])=>buildCard(b,w)).join('')+'</div>'+communitySection(community,all);
+ return wrap('Phantom Forces Builds: Loadouts for Every Gun | CreeperMinion','Phantom Forces builds with all five attachment slots: CreeperMinion\'s low-rank setups and a community loadout for every primary and secondary.','/builds/','/assets/resources/share-card.jpg','Builds',body,true)
   .replace('<span aria-current="page">WEAPON LIBRARY</span>','<span aria-current="page">BUILDS</span>');
 }
-function makeProfile(w,all,curated,featured=[],build=null){
+function makeProfile(w,all,curated,featured=[],build=null,community=null,communityBuild=null){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
  const description=w.weapon+' Phantom Forces '+classText+
   (w.unlock_rank!=null?', unlock rank '+w.unlock_rank:'')+
@@ -214,7 +257,9 @@ function makeProfile(w,all,curated,featured=[],build=null){
  '<span class="wp-related-art">'+(safeImg(x.thumbnail)?'<img loading="lazy" src="'+e(safeImg(x.thumbnail))+'" alt="">':'◇')+'</span>'+
  '<strong>'+e(x.weapon)+'</strong><small>'+e(x.class||'')+'</small>'+badge(x)+'</a>').join('')+
  '</div></section>':'';
- const buildHTML=build?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">LOADOUT</p><h2 id="wp-build">'+e(w.weapon)+' build</h2></div><a href="/builds/#'+w.id+'">STATS & ALL BUILDS ↗</a></div>'+buildSlots(build)+'</section>':'';
+ const buildHTML=build?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT</p><h2 id="wp-build">'+e(w.weapon)+' build from the videos</h2></div><a href="/builds/#'+w.id+'">STATS & ALL BUILDS ↗</a></div>'+buildSlots(build)+'</section>':'';
+ const communityHTML=communityBuild?'<section class="wp-section" aria-labelledby="wp-cbuild"><div class="wp-section-row"><div><p class="wp-kicker">COMMUNITY LOADOUT</p><h2 id="wp-cbuild">Community '+e(w.weapon)+' build</h2></div><a href="/builds/#community">ALL COMMUNITY BUILDS ↗</a></div>'+
+  communitySlots(communityBuild.slots,BUILD_SLOTS).replace('wp-cbuild-slots','wp-build-slots')+'<p class="wp-community-credit">'+communityCredit(community)+'</p></section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1>'+e(w.weapon)+'</h1>'+
  '<div class="wp-badges">'+(badge(w)?'<a class="wp-tier-link" aria-label="Find '+e(w.weapon)+' on the tier list" href="/tier-lists/?weapon='+w.id+'">'+badge(w)+'</a>':'')+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
@@ -223,7 +268,7 @@ function makeProfile(w,all,curated,featured=[],build=null){
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
  classRanks(w,all);
- const content=hero+overviewSection(w)+stats(w)+buildHTML+videosHTML+details(w,originHTML)+
+ const content=hero+overviewSection(w)+stats(w)+buildHTML+communityHTML+videosHTML+details(w,originHTML)+
  related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
@@ -263,7 +308,7 @@ function makeLibrary(all){
   'Browse '+all.length+' Phantom Forces weapon profiles with stats, unlock ranks, tiers, and links to direct comparisons.',
   '/weapons/','/assets/resources/share-card.jpg', 'Weapon Library',body,true);
 }
-function generateSite(db,curated,videoSource,buildSource){
+function generateSite(db,curated,videoSource,buildSource,communitySource=null){
  const all=(Array.isArray(db?.weapons)?db.weapons:[]).filter(w=>w&&String(w.weapon||'').trim()&&/^[a-z0-9]+$/.test(w.id||''));
  if(!all.length)throw new Error('No valid weapon records');
  const ids=new Set();
@@ -272,8 +317,10 @@ function generateSite(db,curated,videoSource,buildSource){
  const extra=curated&&Array.isArray(curated.weapons)?curated.weapons:[];
  const featured=featuredVideos(videoSource,all),builds=buildSource?.builds||[];
  for(const b of builds)if(!ids.has(b.weapon))throw new Error('Unknown weapon ID '+b.weapon+' in builds.json');
- files['builds/index.html']=makeBuilds(builds,all);
- for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),builds.find(b=>b.weapon===w.id));
+ const community=communitySource&&Array.isArray(communitySource.primaries)?communitySource:null;
+ for(const b of community?.primaries||[])if(!ids.has(b.weapon))throw new Error('Unknown weapon ID '+b.weapon+' in community-builds.json');
+ files['builds/index.html']=makeBuilds(builds,all,community);
+ for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),builds.find(b=>b.weapon===w.id),community,community?.primaries.find(b=>b.weapon===w.id));
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   CORE.concat(all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+

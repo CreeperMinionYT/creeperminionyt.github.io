@@ -62,3 +62,14 @@ assert.ok(withBuild['builds/index.html'].includes('34 → 20 <small>stock 30 →
 assert.ok(withBuild['weapons/example/index.html'].includes('/builds/#example'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,weapon:'typo'}]}),/Unknown weapon ID typo/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,slots:{}}]}),/missing optics/);
+
+const community={source:'Sheet <name>',source_url:'https://docs.google.com/spreadsheets/d/x/edit',updated:{primaries:'2026-11-09'},
+ primaries:[{weapon:'example',slots:{optics:null,barrel:'Brake',underbarrel:'Grip',other:'Default',ammo:'AP <rounds>'}}],
+ secondaries:[{name:'SIDEARM',class:'Pistol',rank:4,slots:{optics:'Dot',barrel:'Default',other:'Default',ammo:'Default'}}]};
+const withCommunity=generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},community);
+const cProfile=withCommunity['weapons/example/index.html'];
+assert.ok(cProfile.includes('id="wp-cbuild"')&&cProfile.includes('AP &lt;rounds&gt;')&&cProfile.includes('Sheet &lt;name&gt;')&&cProfile.includes('updated Nov 9, 2026'));
+assert.ok(!cProfile.includes('<dt>Optics</dt>'),'Blank community slot shown');
+assert.ok(withCommunity['builds/index.html'].includes('id="community"')&&withCommunity['builds/index.html'].includes('SIDEARM'));
+assert.ok(!generateSite({weapons:[w]},{weapons:[]})['weapons/example/index.html'].includes('wp-cbuild'));
+assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{...community,primaries:[{weapon:'typo',slots:{}}]}),/Unknown weapon ID typo in community-builds/);
