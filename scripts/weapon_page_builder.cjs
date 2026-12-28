@@ -198,7 +198,7 @@ const buildSlots=b=>'<dl class="wp-build-slots">'+BUILD_SLOTS.map(([key,label])=
 // Compact card for /builds/: gun, themes and a small clickable thumbnail of the video it came from, then the slots.
 function buildCard(b,w,v){
  const url=v?(safeVideo(v.url)||CHANNEL_VIDEOS):'',img=v?videoThumb(v):'';
- const thumb=v?'<a class="wp-build-vthumb'+(img?'':' wp-build-vthumb-none')+'" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e((safeVideo(v.url)?'Watch ':'Find ')+v.title+' on YouTube')+'" title="'+e(v.title)+'">'+
+ const thumb=v?'<a class="wp-build-vthumb'+(img?'':' wp-build-vthumb-none')+(isShort(v)?' wp-build-vthumb-short':'')+'" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e((safeVideo(v.url)?'Watch ':'Find ')+v.title+' on YouTube')+'" title="'+e(v.title)+'">'+
   (img?'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></a>':'';
  return '<article class="wp-build" id="'+e(b.anchor||w.id)+'" data-theme="'+e(themesOf(b).join(' '))+'"><a class="wp-build-art" href="'+href(w)+'">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'')+badge(w)+'</a>'+
  '<div class="wp-build-head"><div class="wp-build-title">'+(themesOf(b).length?'<div class="wp-theme-row">'+themePills(b)+'</div>':'')+'<h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+thumb+'</div>'+
@@ -289,7 +289,8 @@ function videoTile(g){
  const themes=[...new Set(g.list.flatMap(([b])=>themesOf(b)))].join(' ');
  const guns=g.list.map(([,w])=>w.weapon);
  return '<a class="wp-vtile'+(short?' wp-vtile-short':'')+'" href="'+e(page)+'" data-theme="'+e(themes)+'">'+
-  '<span class="wp-vtile-art'+(img?'':' wp-vtile-gun')+'">'+(img?'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':(safeImg(gun?.thumbnail)?'<img src="'+e(safeImg(gun.thumbnail))+'" alt="" loading="lazy">':''))+
+  // A Short's portrait thumbnail sits whole over a blurred copy of itself.
+  '<span class="wp-vtile-art'+(img?(short?' wp-vtile-portrait':''):' wp-vtile-gun')+'">'+(img?(short?'<img class="wp-vtile-blur" src="'+e(img)+'" alt="" loading="lazy">':'')+'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':(safeImg(gun?.thumbnail)?'<img src="'+e(safeImg(gun.thumbnail))+'" alt="" loading="lazy">':''))+
   '<b>'+g.list.length+(g.list.length===1?' BUILD':' BUILDS')+'</b></span>'+
   '<span class="wp-vtile-text"><small>'+(short?'SHORT':'VIDEO')+'</small><strong>'+e(v.title)+'</strong><em>'+e(guns.slice(0,4).join(' · ')+(guns.length>4?' +'+(guns.length-4):''))+'</em></span></a>';
 }
@@ -313,7 +314,7 @@ function makeVideoBuilds(g,groups){
  const n=g.list.length,guns=g.list.map(([,w])=>w.weapon);
  const others=groups.filter(o=>o!==g&&o.video&&videoPage(o.video)).map(videoTile).join('');
  const body='<section class="wp-vpage-hero'+(short?' wp-vpage-short':'')+'"><a class="wp-vpage-art" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e((safeVideo(v.url)?'Watch ':'Find ')+v.title+' on YouTube')+'">'+
-  (img?'<img src="'+e(img)+'" alt="" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></a>'+
+  (img?(short?'<img class="wp-vtile-blur" src="'+e(img)+'" alt="">':'')+'<img class="wp-vpage-img" src="'+e(img)+'" alt="" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></a>'+
   '<div class="wp-vpage-copy"><p class="wp-kicker"><span class="wp-dot"></span> CREEPERMINION '+(short?'SHORT':'VIDEO')+' · '+n+(n===1?' BUILD':' BUILDS')+'</p>'+
   '<h1>'+e(v.title)+'</h1><p>'+(n===1?'The build':'All '+n+' builds')+' from this '+(short?'Short':'video')+': '+e(guns.join(', '))+'. Tap a gun for its full stats.</p>'+
   '<div class="wp-hero-links"><a class="wp-primary-button" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+(safeVideo(v.url)?'WATCH ON YOUTUBE ↗':'FIND IT ON YOUTUBE ↗')+'</a>'+

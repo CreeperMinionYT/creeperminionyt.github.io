@@ -410,6 +410,35 @@
       "stats": {},
       "theme": "long-range",
       "video": "aug-a3"
+    },
+    {
+      "weapon": "model870",
+      "slots": {
+        "optics": "Default",
+        "barrel": "Improved Choke",
+        "underbarrel": "Handstop",
+        "other": "Blue Laser",
+        "ammo": "Flechette"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "tags": [
+        "cqb"
+      ],
+      "video": "model-870"
+    },
+    {
+      "weapon": "ar36",
+      "slots": {
+        "optics": "558 Holo",
+        "barrel": "Medium Suppressor",
+        "underbarrel": "Potato Grip",
+        "other": "Blue Laser",
+        "ammo": ".300 BLK"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "ar36"
     }
   ]
 }
