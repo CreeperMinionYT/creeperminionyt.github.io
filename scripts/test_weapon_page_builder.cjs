@@ -148,3 +148,10 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  assert.ok(site['builds/old-short/index.html'].includes('wp-build'),'The Short page keeps its build');
  assert.ok(!site['weapons/'+w.id+'/index.html'].includes('Old Short'),'Gun page shows the newest one only');
 }
+// Share cards: pages with builds load the share script; pages without builds do not.
+{
+ const slots={optics:'Coyote Sight',barrel:'Default',underbarrel:'Default',other:'Default',ammo:'Default'};
+ const site=generateSite({weapons:[w]},{weapons:[]},{videos:[{id:'share-video',title:'Share Video',url:'',weapons:[w.id],date:'2026-12-28'}]},{builds:[{weapon:w.id,slots,stats:{},video:'share-video'}]},{schema_version:1,primaries:[],secondaries:[]});
+ for(const f of ['builds/index.html','builds/share-video/index.html','weapons/'+w.id+'/index.html'])assert.ok(site[f].includes('/weapons/share-card.js'),'Share script missing on '+f);
+ assert.ok(!site['weapons/index.html'].includes('/weapons/share-card.js'),'Share script loaded without builds');
+}
