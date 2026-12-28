@@ -71,6 +71,13 @@ assert.ok(aProfile.includes('id="wp-abuilds"')&&aProfile.includes('AP &lt;rounds
 assert.ok(!aProfile.includes('<dt>Optics</dt><dd></dd>'),'Blank alternate slot shown');
 assert.ok(withAlt['builds/index.html'].includes('id="alternate"')&&withAlt['builds/index.html'].includes('SIDEARM')&&withAlt['builds/index.html'].includes('Secondary / Pistol'));
 assert.ok(!generateSite({weapons:[w]},{weapons:[]})['weapons/example/index.html'].includes('wp-abuild'));
+// Secondary records link to their alternate builds by name, accents ignored, and list after primaries.
+const sec={...w,id:'skorpionvz61',weapon:'SKORPION VZ.61',slot:'Secondary',class:'Machine Pistol',unlock_rank:87};
+const secSite=generateSite({weapons:[w,sec]},{weapons:[]},null,{builds:[]},{primaries:[],secondaries:[{name:'ŠKORPION VZ.61',class:'Machine Pistol',rank:87,builds:[{theme:'mobility',slots:{optics:'Dot',barrel:'Default',other:'Default',ammo:'Default'}}]}]});
+assert.ok(secSite['weapons/skorpionvz61/index.html'].includes('id="wp-abuilds"'),'Secondary profile shows its alternate builds');
+assert.ok(secSite['builds/index.html'].includes('href="/weapons/skorpionvz61/"'),'Alternate secondary card links to its profile');
+const secRanks=secSite['ranks/index.html'];
+assert.ok(secRanks.includes('Secondary / Machine Pistol')&&secRanks.indexOf('Primary / Assault Rifle')<secRanks.indexOf('Secondary / Machine Pistol'));
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'typo',builds:[]}]}),/Unknown weapon ID typo in alternate-builds/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'speed',slots:{}}]}]}),/Unknown build theme speed/);
 const tagged=generateSite({weapons:[w]},{weapons:[]},null,{builds:[]},{primaries:[{weapon:'example',builds:[{theme:'low-recoil',tags:['stealth','wallbang'],slots:{ammo:'AP'}}]}]});
