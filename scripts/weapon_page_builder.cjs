@@ -37,6 +37,9 @@ const safeVideo=x=>{
 };
 // YouTube ID from a watch, Shorts or youtu.be link, for the video's own thumbnail.
 const videoId=x=>(String(x||'').match(/(?:[?&]v=|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/)||[])[1]||'';
+// A video's builds page lives at /builds/<ID from the Videos tab>/.
+const videoSlug=v=>/^[a-z0-9][a-z0-9-]{1,79}$/.test(String(v?.id||''))?v.id:'';
+const videoPage=v=>videoSlug(v)?'/builds/'+videoSlug(v)+'/':'';
 const isShort=v=>/\/shorts\//.test(String(v?.url||''))||/\bshort\b/i.test(String(v?.kind||''));
 const videoThumb=v=>safeImg(v?.thumbnail)||(videoId(v?.url)?'https://i.ytimg.com/vi/'+videoId(v.url)+'/hqdefault.jpg':'');
 const tiers={S:1,A:1,B:1,C:1,D:1,F:1};
@@ -271,22 +274,56 @@ function altSection(alt,all){
 }
 const themeBar=()=>'<div class="wp-theme-bar" role="group" aria-label="Filter builds by theme"><span>THEMES</span>'+
  Object.entries(THEMES).map(([k,l])=>'<button type="button" class="wp-theme wp-theme-'+k+'" data-theme-filter="'+k+'" aria-pressed="false">'+e(l)+'</button>').join('')+'</div>';
-function makeBuilds(builds,all,alt,videos){
+// Builds grouped by their video, in the Videos tab's order; builds with no video come last.
+function videoGroups(builds,all,videos){
  const vids=new Map((videos?.videos||[]).filter(v=>v.id).map(v=>[v.id,v]));
  const cards=builds.map(b=>[b,all.find(w=>w.id===b.weapon)]).sort((a,b)=>(a[1].unlock_rank??999)-(b[1].unlock_rank??999));
  const byVideo=new Map();
  for(const c of cards){const k=c[0].video||'';if(!byVideo.has(k))byVideo.set(k,[]);byVideo.get(k).push(c);}
- // Groups follow the Videos tab order; builds with no video come last.
  const order=[...vids.keys()];
- const videoBlocks=[...byVideo.entries()].sort((a,b)=>((order.indexOf(a[0])+999)%999)-((order.indexOf(b[0])+999)%999)).map(([id,list])=>'<div class="wp-vgroup">'+videoHeader(vids.get(id),list.length)+
-  '<div class="wp-build-grid">'+list.map(([b,w])=>buildCard(b,w,vids.get(b.video))).join('')+'</div></div>').join('');
+ return [...byVideo.entries()].sort((a,b)=>((order.indexOf(a[0])+999)%999)-((order.indexOf(b[0])+999)%999)).map(([id,list])=>({video:vids.get(id)||null,list}));
+}
+// One tile per video on /builds/: its thumbnail, title and guns, linking to the video's builds page.
+function videoTile(g){
+ const v=g.video,page=videoPage(v),img=videoThumb(v),gun=g.list[0][1],short=isShort(v);
+ const themes=[...new Set(g.list.flatMap(([b])=>themesOf(b)))].join(' ');
+ const guns=g.list.map(([,w])=>w.weapon);
+ return '<a class="wp-vtile'+(short?' wp-vtile-short':'')+'" href="'+e(page)+'" data-theme="'+e(themes)+'">'+
+  '<span class="wp-vtile-art'+(img?'':' wp-vtile-gun')+'">'+(img?'<img src="'+e(img)+'" alt="" loading="lazy" onerror="this.remove()">':(safeImg(gun?.thumbnail)?'<img src="'+e(safeImg(gun.thumbnail))+'" alt="" loading="lazy">':''))+
+  '<b>'+g.list.length+(g.list.length===1?' BUILD':' BUILDS')+'</b></span>'+
+  '<span class="wp-vtile-text"><small>'+(short?'SHORT':'VIDEO')+'</small><strong>'+e(v.title)+'</strong><em>'+e(guns.slice(0,4).join(' · ')+(guns.length>4?' +'+(guns.length-4):''))+'</em></span></a>';
+}
+function makeBuilds(builds,all,alt,videos){
+ const groups=videoGroups(builds,all,videos);
+ const tiles=groups.filter(g=>g.video&&videoPage(g.video)).map(videoTile).join('');
+ const loose=groups.filter(g=>!g.video||!videoPage(g.video)).flatMap(g=>g.list);
+ const looseHTML=loose.length?'<div class="wp-vgroup"><div class="wp-vhead wp-vhead-none"><small>MORE CREEPERMINION BUILDS · '+loose.length+(loose.length===1?' BUILD':' BUILDS')+'</small></div><div class="wp-build-grid">'+loose.map(([b,w])=>buildCard(b,w,null)).join('')+'</div></div>':'';
  const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / LOADOUTS</p>'+
- '<h1>WEAPON <em>BUILDS</em></h1><p>Setups from CreeperMinion videos, then alternate builds for every gun. Each build is tagged by what it is good at.</p>'+
+ '<h1>WEAPON <em>BUILDS</em></h1><p>Pick a video to see every build from it, or scroll down for alternate builds for every gun. Each build is tagged by what it is good at.</p>'+
  (alt?'<p class="wp-build-jump"><a href="#alternate">Jump to alternate builds ↓</a></p>':'')+'</section>'+themeBar()+
- '<section class="wp-library-section" aria-labelledby="wp-vbuilds"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION</p><h2 id="wp-vbuilds">From the videos</h2></div><span>'+cards.length+' BUILDS</span></div>'+videoBlocks+'</section>'+
+ '<section class="wp-library-section" aria-labelledby="wp-vbuilds"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION</p><h2 id="wp-vbuilds">From the videos</h2></div><span>'+builds.length+' BUILDS · '+groups.filter(g=>g.video&&videoPage(g.video)).length+' VIDEOS</span></div>'+
+ '<div class="wp-vtile-grid">'+tiles+'</div>'+looseHTML+'</section>'+
  altSection(alt,all);
  return wrap('Phantom Forces Builds: Loadouts for Every Gun | CreeperMinion','Phantom Forces builds with every attachment slot: setups from CreeperMinion videos and themed alternate builds for every primary and secondary.','/builds/','/assets/resources/share-card.jpg','Builds',body,true)
   .replace('<span aria-current="page">WEAPON LIBRARY</span>','<span aria-current="page">BUILDS</span>');
+}
+// /builds/<video>/: every build from one video, a link Blake can put in the video's description.
+function makeVideoBuilds(g,groups){
+ const v=g.video,page=videoPage(v),img=videoThumb(v),short=isShort(v),url=safeVideo(v.url)||CHANNEL_VIDEOS;
+ const n=g.list.length,guns=g.list.map(([,w])=>w.weapon);
+ const others=groups.filter(o=>o!==g&&o.video&&videoPage(o.video)).map(videoTile).join('');
+ const body='<section class="wp-vpage-hero'+(short?' wp-vpage-short':'')+'"><a class="wp-vpage-art" href="'+e(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e((safeVideo(v.url)?'Watch ':'Find ')+v.title+' on YouTube')+'">'+
+  (img?'<img src="'+e(img)+'" alt="" onerror="this.remove()">':'')+'<b aria-hidden="true">▶</b></a>'+
+  '<div class="wp-vpage-copy"><p class="wp-kicker"><span class="wp-dot"></span> CREEPERMINION '+(short?'SHORT':'VIDEO')+' · '+n+(n===1?' BUILD':' BUILDS')+'</p>'+
+  '<h1>'+e(v.title)+'</h1><p>'+(n===1?'The build':'All '+n+' builds')+' from this '+(short?'Short':'video')+': '+e(guns.join(', '))+'. Tap a gun for its full stats.</p>'+
+  '<div class="wp-hero-links"><a class="wp-primary-button" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+(safeVideo(v.url)?'WATCH ON YOUTUBE ↗':'FIND IT ON YOUTUBE ↗')+'</a>'+
+  '<a class="wp-secondary-button" href="https://www.youtube.com/@creeper_minion?sub_confirmation=1" target="_blank" rel="noopener noreferrer">SUBSCRIBE ↗</a></div></div></section>'+
+  '<section class="wp-library-section" aria-labelledby="wp-vbuilds"><div class="wp-section-row"><div><p class="wp-kicker">LOADOUTS</p><h2 id="wp-vbuilds">Builds from this '+(short?'Short':'video')+'</h2></div><span>'+n+(n===1?' BUILD':' BUILDS')+'</span></div>'+
+  '<div class="wp-vgroup wp-vgroup-page"><div class="wp-build-grid">'+g.list.map(([b,w])=>buildCard(b,w,null)).join('')+'</div></div></section>'+
+  '<section class="wp-library-section" aria-labelledby="wp-vmore"><div class="wp-section-row"><div><p class="wp-kicker">KEEP LOOKING</p><h2 id="wp-vmore">More video builds</h2></div><a href="/builds/#alternate">ALTERNATE BUILDS FOR EVERY GUN ↗</a></div>'+
+  '<div class="wp-vtile-grid">'+others+'</div><p class="wp-build-jump"><a href="/builds/">← All builds</a></p></section>';
+ return wrap(v.title+' Builds | CreeperMinion Phantom Forces','Every Phantom Forces build from CreeperMinion\'s '+(short?'Short':'video')+' '+v.title+': '+guns.join(', ')+'.',page,'/assets/resources/share-card.jpg','Builds',body,true)
+  .replace('<span aria-current="page">WEAPON LIBRARY</span>','<a href="/builds/">BUILDS</a><span>/</span><span aria-current="page">'+e(v.title.toUpperCase())+'</span>');
 }
 function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=null){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
@@ -314,7 +351,7 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  '</div></section>':'';
  // Every build from the videos for this gun, each with the video it came from. A single build object still works.
  const own=(Array.isArray(build)?build:build?[{...build,source:video}]:[]).filter(Boolean);
- const buildHTML=own.length?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT'+(own.length>1?'S':'')+'</p><h2 id="wp-build">'+e(w.weapon)+' build'+(own.length>1?'s':'')+' from the videos</h2></div><a href="/builds/#'+e(own[0].anchor||w.id)+'">STATS & ALL BUILDS ↗</a></div>'+
+ const buildHTML=own.length?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT'+(own.length>1?'S':'')+'</p><h2 id="wp-build">'+e(w.weapon)+' build'+(own.length>1?'s':'')+' from the videos</h2></div><a href="'+e((videoPage(own[0].source)||'/builds/')+'#'+(own[0].anchor||w.id))+'">'+(videoPage(own[0].source)?'MORE FROM THIS VIDEO ↗':'ALL BUILDS ↗')+'</a></div>'+
   own.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+buildSlots(b)+(b.source?'<div class="wp-profile-vsource">'+videoCard(b.source)+'</div>':'')+'</div>').join('')+'</section>':'';
  const altHTML=altBuilds&&altBuilds.length?'<section class="wp-section" aria-labelledby="wp-abuilds"><div class="wp-section-row"><div><p class="wp-kicker">MORE LOADOUTS</p><h2 id="wp-abuilds">Alternate '+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL ALTERNATE BUILDS ↗</a></div>'+
   '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,w.slot==='Secondary'?SECONDARY_SLOTS:BUILD_SLOTS)).join('')+'</div></section>':'';
@@ -431,13 +468,16 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  const seenAnchor=new Map();
  builds=builds.map(b=>{const n=(seenAnchor.get(b.weapon)||0)+1;seenAnchor.set(b.weapon,n);return n>1?{...b,anchor:b.weapon+'-'+n}:b;});
  files['builds/index.html']=makeBuilds(builds,all,alt,videoSource);
+ const vgroups=videoGroups(builds,all,videoSource),vpages=[];
+ for(const g of vgroups){const slug=videoSlug(g.video);if(!slug||!g.video)continue;vpages.push(slug);files['builds/'+slug+'/index.html']=makeVideoBuilds(g,vgroups);}
+ files['builds/manifest.json']=JSON.stringify({schema_version:1,video_pages:vpages},null,2)+'\n';
  files['ranks/index.html']=makeRanks(all);
  files['videos/index.html']=makeVideos(all);
  for(const w of all){const mine=builds.filter(b=>b.weapon===w.id),build=mine[0]||null;
   files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),mine.map(b=>({...b,source:b.video?vids.get(b.video):null})),(w.slot==='Secondary'?(alt?.secondaries||[]).filter(g=>nameId(g.name)===w.id):(alt?.primaries||[]).filter(g=>g.weapon===w.id)).flatMap(g=>g.builds||[]));}
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-  CORE.concat(all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+
+  CORE.concat(vpages.map(x=>'/builds/'+x+'/'),all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+
   '\n</urlset>\n';
  files['weapons/manifest.json']=JSON.stringify({schema_version:1,weapon_ids:all.map(w=>w.id)},null,2)+'\n';
  return files;

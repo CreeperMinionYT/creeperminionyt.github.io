@@ -19,7 +19,7 @@
       },
       "range_note": "Full damage to 49 studs, minimum from 163.",
       "theme": "ttk",
-      "video": "top5-low-rank-guns"
+      "video": "top-5-low-rank-guns"
     },
     {
       "weapon": "intervention",
@@ -39,7 +39,7 @@
       },
       "range_note": "Damage climbs from 70 up close to 90 between 90 and 140 studs, then settles at 75 from 200.",
       "theme": "mobility",
-      "video": "top5-low-rank-guns",
+      "video": "top-5-low-rank-guns",
       "no_stock_comparison": [
         "damage"
       ]
@@ -62,7 +62,7 @@
       },
       "range_note": "Full damage to 40 studs, minimum from 138.",
       "theme": "ttk",
-      "video": "top5-low-rank-guns"
+      "video": "top-5-low-rank-guns"
     },
     {
       "weapon": "m60e6",
@@ -85,7 +85,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "top5-low-rank-guns"
+      "video": "top-5-low-rank-guns"
     },
     {
       "weapon": "model870",
@@ -108,7 +108,7 @@
       "tags": [
         "cqb"
       ],
-      "video": "top5-low-rank-guns",
+      "video": "top-5-low-rank-guns",
       "no_stock_comparison": [
         "damage"
       ]
@@ -131,7 +131,7 @@
       },
       "range_note": "Full damage to 62 studs, minimum from 124.",
       "theme": "mobility",
-      "video": "top5-low-rank-guns"
+      "video": "top-5-low-rank-guns"
     },
     {
       "weapon": "x46a2",
@@ -151,7 +151,7 @@
       },
       "range_note": "Full damage to 51 studs, minimum from 123.",
       "theme": "low-recoil",
-      "video": "top5-low-rank-guns"
+      "video": "top-5-low-rank-guns"
     },
     {
       "weapon": "dragunovsvu",
@@ -164,7 +164,7 @@
       },
       "stats": {},
       "theme": "ttk",
-      "video": "dragunov-svu-build"
+      "video": "dragunov-svu"
     },
     {
       "weapon": "vector45",
@@ -180,7 +180,7 @@
       "tags": [
         "cqb"
       ],
-      "video": "vector-45-build"
+      "video": "vector-45"
     },
     {
       "weapon": "ak103",
@@ -196,7 +196,7 @@
       "tags": [
         "cqb"
       ],
-      "video": "ak-103-build"
+      "video": "ak-103"
     },
     {
       "weapon": "honeybadger",
@@ -212,7 +212,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "honey-badger-build"
+      "video": "honey-badger"
     },
     {
       "weapon": "m60e6",
@@ -225,7 +225,7 @@
       },
       "stats": {},
       "theme": "low-recoil",
-      "video": "m60e6-build"
+      "video": "m60e6"
     },
     {
       "weapon": "ots126",
@@ -241,7 +241,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "ots-126-build"
+      "video": "ots-126"
     },
     {
       "weapon": "c25",
@@ -254,7 +254,7 @@
       },
       "stats": {},
       "theme": "mobility",
-      "video": "c25-video"
+      "video": "c25"
     },
     {
       "weapon": "pdx45",
@@ -270,7 +270,7 @@
       "tags": [
         "cqb"
       ],
-      "video": "pdx-45-build"
+      "video": "ump45"
     },
     {
       "weapon": "ak12",
@@ -283,7 +283,7 @@
       },
       "stats": {},
       "theme": "ttk",
-      "video": "ak-12-build"
+      "video": "ak-12"
     },
     {
       "weapon": "hcar",
@@ -296,7 +296,7 @@
       },
       "stats": {},
       "theme": "ttk",
-      "video": "hcar-build"
+      "video": "hcar"
     },
     {
       "weapon": "awm",
@@ -312,7 +312,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "awp-build"
+      "video": "awp"
     },
     {
       "weapon": "an94",
@@ -325,7 +325,7 @@
       },
       "stats": {},
       "theme": "long-range",
-      "video": "an-94-build"
+      "video": "an-94"
     },
     {
       "weapon": "smx9",
@@ -341,7 +341,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "mp5-build"
+      "video": "mp5"
     },
     {
       "weapon": "ak105",
@@ -354,7 +354,7 @@
       },
       "stats": {},
       "theme": "low-recoil",
-      "video": "ak107-build"
+      "video": "ak-107"
     },
     {
       "weapon": "ak47",
@@ -367,7 +367,7 @@
       },
       "stats": {},
       "theme": "low-recoil",
-      "video": "ak47-build"
+      "video": "ak-47"
     },
     {
       "weapon": "m4a1",
@@ -383,7 +383,7 @@
       "tags": [
         "stealth"
       ],
-      "video": "m4a1-build"
+      "video": "m4a1"
     },
     {
       "weapon": "vector45",
@@ -396,7 +396,7 @@
       },
       "stats": {},
       "theme": "long-range",
-      "video": "kriss-vector-build"
+      "video": "kriss-vector-2024"
     },
     {
       "weapon": "uara3",
@@ -409,7 +409,7 @@
       },
       "stats": {},
       "theme": "long-range",
-      "video": "aug-a3-build"
+      "video": "aug-a3"
     }
   ]
 }

@@ -10,7 +10,7 @@
         "model870",
         "msbsc"
       ],
-      "id": "top5-low-rank-guns",
+      "id": "top-5-low-rank-guns",
       "thumbnail": "/assets/thumbnails/videos/top5-low-rank-guns.webp",
       "kind": "video"
     },
@@ -20,7 +20,7 @@
       "weapons": [
         "dragunovsvu"
       ],
-      "id": "dragunov-svu-build",
+      "id": "dragunov-svu",
       "kind": "short"
     },
     {
@@ -29,7 +29,7 @@
       "weapons": [
         "vector45"
       ],
-      "id": "vector-45-build",
+      "id": "vector-45",
       "kind": "short"
     },
     {
@@ -38,7 +38,7 @@
       "weapons": [
         "ak103"
       ],
-      "id": "ak-103-build",
+      "id": "ak-103",
       "kind": "short"
     },
     {
@@ -47,7 +47,7 @@
       "weapons": [
         "honeybadger"
       ],
-      "id": "honey-badger-build",
+      "id": "honey-badger",
       "kind": "short"
     },
     {
@@ -56,7 +56,7 @@
       "weapons": [
         "m60e6"
       ],
-      "id": "m60e6-build",
+      "id": "m60e6",
       "kind": "short"
     },
     {
@@ -65,7 +65,7 @@
       "weapons": [
         "ots126"
       ],
-      "id": "ots-126-build",
+      "id": "ots-126",
       "kind": "short"
     },
     {
@@ -74,7 +74,7 @@
       "weapons": [
         "c25"
       ],
-      "id": "c25-video",
+      "id": "c25",
       "kind": "video"
     },
     {
@@ -83,7 +83,7 @@
       "weapons": [
         "pdx45"
       ],
-      "id": "pdx-45-build",
+      "id": "ump45",
       "kind": "short"
     },
     {
@@ -92,7 +92,7 @@
       "weapons": [
         "ak12"
       ],
-      "id": "ak-12-build",
+      "id": "ak-12",
       "kind": "short"
     },
     {
@@ -101,7 +101,7 @@
       "weapons": [
         "hcar"
       ],
-      "id": "hcar-build",
+      "id": "hcar",
       "kind": "short"
     },
     {
@@ -110,7 +110,7 @@
       "weapons": [
         "awm"
       ],
-      "id": "awp-build",
+      "id": "awp",
       "kind": "short"
     },
     {
@@ -119,7 +119,7 @@
       "weapons": [
         "an94"
       ],
-      "id": "an-94-build",
+      "id": "an-94",
       "kind": "short"
     },
     {
@@ -128,7 +128,7 @@
       "weapons": [
         "smx9"
       ],
-      "id": "mp5-build",
+      "id": "mp5",
       "kind": "short"
     },
     {
@@ -137,7 +137,7 @@
       "weapons": [
         "ak105"
       ],
-      "id": "ak107-build",
+      "id": "ak-107",
       "kind": "short"
     },
     {
@@ -146,7 +146,7 @@
       "weapons": [
         "ak47"
       ],
-      "id": "ak47-build",
+      "id": "ak-47",
       "kind": "short"
     },
     {
@@ -155,7 +155,7 @@
       "weapons": [
         "m4a1"
       ],
-      "id": "m4a1-build",
+      "id": "m4a1",
       "kind": "short"
     },
     {
@@ -164,7 +164,7 @@
       "weapons": [
         "vector45"
       ],
-      "id": "kriss-vector-build",
+      "id": "kriss-vector-2024",
       "kind": "short"
     },
     {
@@ -173,7 +173,7 @@
       "weapons": [
         "uara3"
       ],
-      "id": "aug-a3-build",
+      "id": "aug-a3",
       "kind": "short"
     }
   ]
