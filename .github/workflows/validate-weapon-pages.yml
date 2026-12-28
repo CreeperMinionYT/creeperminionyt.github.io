@@ -76,21 +76,3 @@ jobs:
         run: python3 scripts/import_country_flags.py --check
       - name: Verify every weapon page and sitemap
         run: node scripts/generate_weapon_pages.cjs --check
-      - name: Check the published Sheet gives the same site data (temporary)
-        run: |
-          python3 scripts/update_weapon_stats.py --url "https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pub?gid=0&single=true&output=csv" --require-expanded-schema
-          python3 scripts/update_sheet_tabs.py --base-url "https://docs.google.com/spreadsheets/d/e/2PACX-1vQdCLSd7WHVOl6EV6ILqvyRDEJcJCDPANpQFjxhHO6RXRna8U7v-scL4SztLW9wIQ1AkFhteKMSzHhF/pub" --builds-gid 1001 --alternate-gid 1002 --videos-gid 1003
-          python3 - <<'PY'
-          import json, subprocess
-          old = json.loads(subprocess.check_output(['git', 'show', 'HEAD:content/weapon-stats.json']))
-          new = json.load(open('content/weapon-stats.json'))
-          bad = 0
-          for a, b in zip(old['weapons'], new['weapons']):
-              for k in a:
-                  if a[k] != b.get(k):
-                      bad += 1
-                      print('DIFF', a['id'], k, repr(a[k])[:120], '->', repr(b.get(k))[:120])
-          print('weapons', len(old['weapons']), len(new['weapons']), 'differences', bad)
-          raise SystemExit(1 if bad or len(old['weapons']) != len(new['weapons']) else 0)
-          PY
-          git diff --stat -- content
