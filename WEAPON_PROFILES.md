@@ -97,6 +97,13 @@ Removing a gun from the sheet removes its old generated index.html and sitemap
 URL on the next sync. If you change an ID, consider making a redirect for the old URL
 separately before removing it.
 
+## Shots to kill and the Rank Planner
+
+Profiles with plain-number damage and at least one known hit multiplier show a Shots to kill table: hits on a
+100 HP player at the listed max and min damage, for head, body and limb. Pellet shotguns are left out. /ranks/
+lists every gun by class, sorted by tier; visitors enter their rank to see the best five unlocked per class and the
+next five unlocks. The rank is kept in the browser and in the page address (?rank=25), so it can be shared.
+
 ## Similar weapons
 
 The existing card layout shows up to four comparable weapons using relative differences in the nine canonical statistics, a modest class preference and explicit in-game weapon families. Unlock rank and tier do not affect similarity. Matches may cross classes within the same slot. Missing values are not treated as zero; weaker matches are omitted rather than filling the grid arbitrarily. Specific verified sidegrades can be added to `SIMILARITY_OVERRIDES` in `scripts/weapon_page_builder.cjs`; general families are in `WEAPON_FAMILIES`. The Blissey Sheet is a research reference, not a runtime source, and nothing from it is copied. Rankings update automatically on each normal database sync. Recoil, fire mode and other unrecorded mechanics are not modeled.

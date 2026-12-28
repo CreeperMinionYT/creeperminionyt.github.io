@@ -194,3 +194,46 @@
   input?.addEventListener('input', run);
   run();
 })();
+
+/* Rank planner: best unlocked guns per class and the next unlocks. */
+(() => {
+  'use strict';
+  const input = document.getElementById('wp-rank-input');
+  if (!input) return;
+  const slider = document.getElementById('wp-rank-slider');
+  const summary = document.getElementById('wp-rank-summary');
+  const max = Number(input.max) || 0;
+  const PER_CLASS = 5, NEXT = 5, key = 'cm.rank.v1';
+  const read = () => {
+    const fromUrl = new URLSearchParams(location.search).get('rank');
+    let stored = null;
+    try { stored = localStorage.getItem(key); } catch {}
+    const n = Number(fromUrl ?? stored ?? 0);
+    return Number.isFinite(n) ? Math.min(Math.max(Math.round(n), 0), max) : 0;
+  };
+  const run = rank => {
+    input.value = slider.value = rank;
+    let unlocked = 0;
+    for (const section of document.querySelectorAll('.wp-rank-class')) {
+      const cards = [...section.querySelectorAll('.wp-rank-card')];
+      const have = cards.filter(c => Number(c.dataset.rank) <= rank);
+      unlocked += have.length;
+      cards.forEach(c => { c.hidden = !have.slice(0, PER_CLASS).includes(c); });
+      section.querySelector('.wp-rank-count').textContent = have.length + ' UNLOCKED';
+      section.querySelector('.wp-rank-none').hidden = have.length > 0;
+    }
+    const next = [...document.querySelectorAll('.wp-rank-next .wp-rank-card')];
+    const coming = next.filter(c => Number(c.dataset.rank) > rank).slice(0, NEXT);
+    next.forEach(c => { c.hidden = !coming.includes(c); });
+    document.getElementById('wp-next-none').hidden = coming.length > 0;
+    summary.textContent = unlocked + ' GUNS UNLOCKED';
+    try { localStorage.setItem(key, String(rank)); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('rank', rank);
+    history.replaceState(null, '', url);
+  };
+  const clamp = v => Math.min(Math.max(Math.round(Number(v) || 0), 0), max);
+  input.addEventListener('input', () => run(clamp(input.value)));
+  slider.addEventListener('input', () => run(clamp(slider.value)));
+  run(read());
+})();
