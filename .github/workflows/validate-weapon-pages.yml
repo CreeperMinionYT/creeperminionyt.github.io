@@ -35,6 +35,7 @@ on:
       - 'script.js'
       - 'weapons/library.js'
       - 'builds/**'
+      - 'ranks/**'
       - 'weapons.json'
       - 'sitemap.xml'
       - '.github/workflows/sync-weapon-stats.yml'

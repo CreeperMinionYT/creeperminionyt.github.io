@@ -81,3 +81,11 @@ assert.ok(vb2['weapons/example/index.html'].includes('href="https://youtu.be/abc
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},vsrc,{builds:[{...build,video:'nope'}]}),/Unknown video nope/);
 const longName=makeProfile({...w,weapon:'INTERVENTION'},[w],[]);
 assert.ok(longName.includes('--wp-name-len:12'));
+
+const stkPage=makeProfile({...w,max_damage:34,min_damage:25,headshot_mult:'1.50x',torso_mult:'1.00x',limb_mult:'1.00x'},[w],[]);
+const stk=stkPage.slice(stkPage.indexOf('id="wp-stk"'));
+assert.ok(stk.includes('<td>2</td><td>3</td><td>3</td>')&&stk.includes('<td>3</td><td>4</td><td>4</td>'),'Shots to kill');
+assert.ok(!makeProfile({...w,max_damage:'29 x8',min_damage:'6 x8'},[w],[]).includes('id="wp-stk"'),'Pellet shotguns get no shots-to-kill table');
+const ranks=generateSite({weapons:[w,{...w,id:'later',weapon:'LATER',unlock_rank:40}]},{weapons:[]})['ranks/index.html'];
+assert.ok(ranks.includes('id="wp-rank-input"')&&ranks.includes('data-rank="40"')&&ranks.includes('max="40"'));
+assert.ok(generateSite({weapons:[w]},{weapons:[]})['sitemap.xml'].includes('/ranks/'));

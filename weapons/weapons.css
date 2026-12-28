@@ -452,3 +452,24 @@ body.wp-page{
 .wp-alt>.wp-section-row h2{font-size:clamp(22px,2.8vw,37px);font-weight:900;line-height:1.2;margin:0;letter-spacing:-.02em}
 .wp-alt>.wp-section-row{padding-bottom:12px;border-bottom:1px solid #3d5571;margin-bottom:14px}
 @media(max-width:600px){.wp-abuild-slots{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.wp-abuild-slots>div{flex-direction:column;gap:1px}.wp-abuild-slots dd{text-align:left}}
+
+/* Shots to kill */
+.wp-stk{border:1px solid #425a75;border-radius:10px;background:#132237;overflow:hidden}
+.wp-stk table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wp-stk th,.wp-stk td{padding:12px 16px;text-align:center;border-bottom:1px solid #2c425b}
+.wp-stk thead th{color:#9ab0c7;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#17273d}
+.wp-stk tbody th{text-align:left;font-size:14px;font-weight:800;white-space:nowrap}
+.wp-stk tbody th small{display:block;color:#9ab0c7;font-size:12px;font-weight:500;margin-top:2px}
+.wp-stk td{font-size:28px;font-weight:900}
+.wp-stk td.wp-stk-one{color:#ff7a9a}
+.wp-stk p{margin:0;padding:11px 16px 13px;color:#a9bfd6;font-size:13px;line-height:1.5}
+.wp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:600px){.wp-stk th,.wp-stk td{padding:10px 8px}.wp-stk td{font-size:22px}.wp-stk tbody th{font-size:13px;white-space:normal}}
+
+/* Rank planner */
+.wp-rank-tools input[type=number]{flex:0 0 110px;min-width:0;font-size:20px;font-weight:900;text-align:center}
+.wp-rank-tools input[type=range]{flex:1;min-width:160px;height:auto;padding:0;border:0;background:none;accent-color:var(--wp-purple)}
+.wp-rank-card[hidden],.wp-rank-none[hidden]{display:none!important}
+.wp-rank-none{margin:6px 0 0;color:#9ab0c7;font-size:14px}
+.wp-rank-next .wp-rank-card small{color:#f2bf55}
+@media(max-width:600px){.wp-rank-tools input[type=range]{flex-basis:100%}}

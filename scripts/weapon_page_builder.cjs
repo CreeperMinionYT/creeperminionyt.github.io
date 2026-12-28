@@ -3,8 +3,25 @@
    Run using scripts/generate_weapon_pages.cjs or the site sync workflow. */
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
+// Shots to kill a full-health (100 HP) player at the listed max and min damage.
+// Only plain numbers are used, so pellet shotguns and unknown multipliers stay out.
+const HP=100;
+const plainNum=v=>{const t=String(v??'').trim().replace(/x$/i,'');return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(t)?Number(t):null;};
+const shots=(dmg,mult)=>dmg&&mult?Math.max(1,Math.ceil(HP/(dmg*mult)-1e-9)):null;
+function shotsToKill(w){
+ const max=plainNum(w.max_damage),min=plainNum(w.min_damage);
+ if(max==null||min==null)return '';
+ const zones=[['Head',plainNum(w.headshot_mult)],['Body',plainNum(w.torso_mult)],['Limb',plainNum(w.limb_mult)]];
+ if(!zones.some(([,m])=>m))return '';
+ const rows=[['At max damage',max],['At min damage',min]].map(([label,d])=>'<tr><th scope="row">'+label+' <small>'+e(d)+'</small></th>'+
+  zones.map(([,m])=>{const n=shots(d,m);return '<td'+(n===1?' class="wp-stk-one"':'')+'>'+(n==null?'<span class="wp-empty">—</span>':n)+'</td>';}).join('')+'</tr>').join('');
+ return '<section class="wp-section" aria-labelledby="wp-stk"><div class="wp-section-row"><div><p class="wp-kicker">BREAKPOINTS</p><h2 id="wp-stk">Shots to kill</h2></div><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE ↗</a></div>'+
+  '<div class="wp-stk"><table><thead><tr><th scope="col"><span class="wp-sr">Damage</span></th>'+zones.map(([z])=>'<th scope="col">'+z+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p>Hits needed on a full-health player (100 HP) with stock stats. Attachments and ammo can change these.</p></div></section>';
+}
+
 const SITE='https://creeperminion.com';
-const CORE=['/','/builds/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
+const CORE=['/','/builds/','/ranks/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=x=>x===null||x===undefined||String(x).trim()===''?'—':String(x);
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -285,13 +302,42 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
  classRanks(w,all);
- const content=hero+overviewSection(w)+stats(w)+buildHTML+altHTML+videosHTML+details(w,originHTML)+
+ const content=hero+overviewSection(w)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+details(w,originHTML)+
  related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
  '<aside class="wp-youtube"><div><span>MORE PHANTOM FORCES</span><strong>Find builds, reviews and gameplay on CreeperMinion</strong></div>'+
  '<a href="https://www.youtube.com/@creeper_minion" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></aside>';
  return wrap(w.weapon+' Phantom Forces Stats, Tier & Unlock | CreeperMinion',description,href(w),img,w.weapon,content);
+}
+
+// /ranks/: what a player can use at their rank. Static list, filtered by weapons/library.js.
+const TIER_ORDER={S:0,A:1,B:2,C:3,D:4,F:5};
+function makeRanks(all){
+ const classes=[...new Set(all.map(w=>w.class||'Other'))].sort(byOrder);
+ const maxRank=Math.max(...all.map(w=>Number(w.unlock_rank)||0));
+ const card=w=>'<a class="wp-library-card wp-rank-card" href="'+href(w)+'" data-rank="'+e(w.unlock_rank??0)+'" data-tier="'+e(TIER_ORDER[String(w.rating||'').toUpperCase()]??9)+'">'+
+  '<span class="wp-library-art">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'◇')+'</span>'+
+  '<strong>'+e(w.weapon)+'</strong><small>RANK '+e(txt(w.unlock_rank))+'</small>'+badge(w)+'</a>';
+ const blocks=classes.map((c,i)=>{
+  const list=all.filter(w=>(w.class||'Other')===c).sort((a,b)=>(TIER_ORDER[String(a.rating||'').toUpperCase()]??9)-(TIER_ORDER[String(b.rating||'').toUpperCase()]??9)||(a.unlock_rank??0)-(b.unlock_rank??0)||a.weapon.localeCompare(b.weapon));
+  return '<section class="wp-library-section wp-rank-class" aria-labelledby="wp-rc-'+i+'"><div class="wp-section-row"><div><p class="wp-kicker">BEST UNLOCKED</p><h2 id="wp-rc-'+i+'">Primary / '+e(c)+'</h2></div><span class="wp-rank-count"></span></div>'+
+   '<div class="wp-library-grid wp-rank-grid">'+list.map(card).join('')+'</div><p class="wp-rank-none" hidden>Nothing unlocked in this class yet.</p></section>';
+ }).join('');
+ const upcoming=all.slice().sort((a,b)=>(a.unlock_rank??0)-(b.unlock_rank??0)||a.weapon.localeCompare(b.weapon));
+ const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / PROGRESSION</p>'+
+  '<h1>RANK <em>PLANNER</em></h1><p>Enter your rank to see the best guns you already have in every class, sorted by tier, and what unlocks next.</p></section>'+
+  '<div class="wp-library-tools wp-rank-tools"><label for="wp-rank-input">YOUR RANK</label>'+
+  '<input id="wp-rank-input" type="number" inputmode="numeric" min="0" max="'+maxRank+'" value="0" aria-describedby="wp-rank-summary">'+
+  '<input id="wp-rank-slider" type="range" min="0" max="'+maxRank+'" value="0" aria-label="Your rank">'+
+  '<span id="wp-rank-summary" aria-live="polite"></span></div>'+
+  '<section class="wp-library-section" aria-labelledby="wp-next"><div class="wp-section-row"><div><p class="wp-kicker">COMING UP</p><h2 id="wp-next">Next unlocks</h2></div></div>'+
+  '<div class="wp-library-grid wp-rank-grid wp-rank-next">'+upcoming.map(card).join('')+'</div><p class="wp-rank-none" id="wp-next-none" hidden>You have every gun unlocked.</p></section>'+
+  blocks+
+  '<aside class="wp-cta"><div><p>FOUND ONE?</p><strong>Check its builds or compare it with a gun you already use</strong></div>'+
+  '<div class="wp-cta-actions"><a href="/builds/">BUILDS</a><a href="/compare/">COMPARE WEAPONS ↗</a></div></aside>';
+ return wrap('Phantom Forces Rank Planner: Best Guns at Your Rank | CreeperMinion','Enter your Phantom Forces rank to see the best unlocked gun in every class, sorted by tier, and the next guns you will unlock.','/ranks/','/assets/resources/share-card.jpg','Rank Planner',body,true)
+  .replace('<span aria-current="page">WEAPON LIBRARY</span>','<span aria-current="page">RANK PLANNER</span>');
 }
 function makeLibrary(all){
  const groups=new Map();
@@ -340,6 +386,7 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  const vids=new Map((videoSource?.videos||[]).filter(v=>v.id).map(v=>[v.id,v]));
  for(const b of builds){if(b.theme)themePill(b.theme);if(b.video&&!vids.has(b.video))throw new Error('Unknown video '+b.video+' in builds.json');}
  files['builds/index.html']=makeBuilds(builds,all,alt,videoSource);
+ files['ranks/index.html']=makeRanks(all);
  for(const w of all){const build=builds.find(b=>b.weapon===w.id);
   files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),build,(alt?.primaries||[]).filter(g=>g.weapon===w.id).flatMap(g=>g.builds||[]),build?.video?vids.get(build.video):null);}
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
