@@ -3,9 +3,12 @@ const METRICS=[['max_damage','Maximum damage'],['min_damage','Minimum damage'],[
 const UNDER_HEAT=[['fire_modes','Fire modes'],['magazine_size','Magazine size']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const value=v=>v==null||String(v).trim()===''?'<span class="wp-empty">—</span>':esc(v);
+const filled=v=>v!=null&&String(v).trim()!=='';
 const DETAIL_FIELDS=[['country_of_origin','Country of origin'],['year_introduced','Year introduced'],['previous_in_game_names','Previous in-game names'],['weapon_family','Weapon family'],['real_world_designation','Real-world designation']];
 function details(w,originHTML){
- return '<section class="wp-section wp-details-section" aria-labelledby="wp-details"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON INTEL</p><h2 id="wp-details">Weapon Details</h2></div></div><dl class="wp-fact-table">'+DETAIL_FIELDS.map(([key,label])=>'<div class="wp-fact-cell" data-field="'+key+'"><dt>'+label+'</dt><dd>'+(key==='country_of_origin'?originHTML(w[key]):value(w[key]))+'</dd></div>').join('')+'</dl></section>';
+ const fields=DETAIL_FIELDS.filter(([key])=>filled(w[key]));
+ if(!fields.length)return '';
+ return '<section class="wp-section wp-details-section" aria-labelledby="wp-details"><div class="wp-section-row"><div><p class="wp-kicker">WEAPON INTEL</p><h2 id="wp-details">Weapon Details</h2></div></div><dl class="wp-fact-table">'+fields.map(([key,label])=>'<div class="wp-fact-cell" data-field="'+key+'"><dt>'+label+'</dt><dd>'+(key==='country_of_origin'?originHTML(w[key]):value(w[key]))+'</dd></div>').join('')+'</dl></section>';
 }
 function multiplier(raw){
  const text=String(raw??'').trim(),m=text.match(/^(\d+(?:\.\d+)?|\.\d+)\s*[x×]?$/i),n=m?Number(m[1]):NaN;
@@ -13,7 +16,8 @@ function multiplier(raw){
  const color=n<1?'#465c78':n===1?'#6286ab':n<1.25?'#8f9ed4':n<1.5?'#ab8fe6':n<2?'#c18bf4':'#e3a1ff';
  return {color,fill:color,text:n.toFixed(2)+'x',unknown:false,number:n};
 }
-const statCells=(w,fields)=>fields.map(([key,label])=>'<div class="wp-stat-cell" data-stat="'+key+'"><dt>'+label+'</dt><dd>'+value(w[key])+'</dd></div>').join('');
+// Unfinished fields stay hidden until the Sheet or supplement has a value.
+const statCells=(w,fields)=>fields.filter(([key])=>filled(w[key])).map(([key,label])=>'<div class="wp-stat-cell" data-stat="'+key+'"><dt>'+label+'</dt><dd>'+value(w[key])+'</dd></div>').join('');
 function damage(raw,factor){
  const text=String(raw??'').trim();
  if(factor===undefined||!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(text))return '—';

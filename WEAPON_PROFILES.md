@@ -59,7 +59,9 @@ The remaining eight stats fill a two-column grid to its right, including penetra
 A fixed cross-weapon heat scale and hatched missing values are applied directly
 in the SVG. Small screens stack the multiplier block above the remaining stats
 inside the same bordered panel.
-Empty fields show an em dash; empty descriptions show an editorial placeholder.
+Empty stat and detail fields stay hidden until they have a value. Unknown hit multipliers show an em dash.
+content/weapon-supplement.json fills blank Sheet cells (fire modes and multipliers from the wiki). The Sheet
+always wins, and each correction stops applying once its Sheet value changes. content/builds.json drives /builds/.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
 using the country mapping in scripts/country_flags.json. Both sheet sync workflows
 import any missing flags before generating profiles. Soviet Union and Yugoslavia

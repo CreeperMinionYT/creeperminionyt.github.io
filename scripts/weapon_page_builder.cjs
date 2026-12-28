@@ -4,7 +4,7 @@
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
 const SITE='https://creeperminion.com';
-const CORE=['/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
+const CORE=['/','/builds/','/armory/','/statistics/','/wheel/','/compare/','/weapons/','/tier-lists/'];
 const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=x=>x===null||x===undefined||String(x).trim()===''?'—':String(x);
 const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
@@ -163,7 +163,34 @@ function featuredVideos(source,all){
  }
  return byWeapon;
 }
-function makeProfile(w,all,curated,featured=[]){
+const BUILD_SLOTS=[['optics','Optics'],['barrel','Barrel'],['underbarrel','Underbarrel'],['other','Other'],['ammo','Ammo']];
+const buildSlots=b=>'<dl class="wp-build-slots">'+BUILD_SLOTS.map(([key,label])=>{
+ const part=b.slots?.[key];
+ if(!part)throw new Error('Build '+b.weapon+' is missing '+key);
+ return '<div'+(part==='Default'?' class="wp-build-stock"':'')+'><dt>'+label+'</dt><dd>'+e(part)+'</dd></div>';
+}).join('')+'</dl>';
+// Stock comparisons use the live database, so they follow later balance changes.
+function buildCard(b,w){
+ const stock={damage:[w.max_damage,w.min_damage].join(' → '),headshot:w.headshot_mult,torso:w.torso_mult,magazine:w.magazine_size,fire_rate:w.fire_rate};
+ const rows=[['damage','Damage'],['headshot','Headshot'],['torso','Torso'],['magazine','Magazine'],['fire_rate','Fire rate']].map(([key,label])=>{
+  const now=b.stats[key],before=stock[key];
+  const changed=before!=null&&String(before)!==String(now)&&!(b.no_stock_comparison||[]).includes(key);
+  return '<div'+(changed?' class="wp-build-changed"':'')+'><dt>'+label+'</dt><dd>'+e(now)+(changed?' <small>stock '+e(before)+'</small>':'')+'</dd></div>';
+ }).join('');
+ return '<article class="wp-build" id="'+w.id+'"><a class="wp-build-art" href="'+href(w)+'">'+(safeImg(w.thumbnail)?'<img src="'+e(safeImg(w.thumbnail))+'" alt="" loading="lazy">':'')+badge(w)+'</a>'+
+ '<div class="wp-build-head"><h2><a href="'+href(w)+'">'+e(w.weapon)+'</a></h2><p>'+e(w.class)+' · Rank '+e(txt(w.unlock_rank))+'</p></div>'+
+ buildSlots(b)+'<dl class="wp-build-stats">'+rows+'</dl>'+
+ '<p class="wp-build-range">'+e(b.range_note)+'</p></article>';
+}
+function makeBuilds(builds,all){
+ const cards=builds.map(b=>[b,all.find(w=>w.id===b.weapon)]).sort((a,b)=>(a[1].unlock_rank??999)-(b[1].unlock_rank??999));
+ const body='<section class="wp-library-hero wp-build-hero"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / LOADOUTS</p>'+
+ '<h1>WEAPON <em>BUILDS</em></h1><p>Low-rank setups with every attachment slot and the in-game stats they give you. Good starting points, not the only way to build them.</p></section>'+
+ '<div class="wp-build-grid">'+cards.map(([b,w])=>buildCard(b,w)).join('')+'</div>';
+ return wrap('Phantom Forces Builds: Low-Rank Loadouts | CreeperMinion','Phantom Forces builds for low-rank guns, with all five attachment slots and the damage, range and multipliers each setup gives.','/builds/','/assets/resources/share-card.jpg','Builds',body,true)
+  .replace('<span aria-current="page">WEAPON LIBRARY</span>','<span aria-current="page">BUILDS</span>');
+}
+function makeProfile(w,all,curated,featured=[],build=null){
  const classText=[w.slot,w.class].filter(Boolean).join(' / ');
  const description=w.weapon+' Phantom Forces '+classText+
   (w.unlock_rank!=null?', unlock rank '+w.unlock_rank:'')+
@@ -187,6 +214,7 @@ function makeProfile(w,all,curated,featured=[]){
  '<span class="wp-related-art">'+(safeImg(x.thumbnail)?'<img loading="lazy" src="'+e(safeImg(x.thumbnail))+'" alt="">':'◇')+'</span>'+
  '<strong>'+e(x.weapon)+'</strong><small>'+e(x.class||'')+'</small>'+badge(x)+'</a>').join('')+
  '</div></section>':'';
+ const buildHTML=build?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">LOADOUT</p><h2 id="wp-build">'+e(w.weapon)+' build</h2></div><a href="/builds/#'+w.id+'">STATS & ALL BUILDS ↗</a></div>'+buildSlots(build)+'</section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1>'+e(w.weapon)+'</h1>'+
  '<div class="wp-badges">'+(badge(w)?'<a class="wp-tier-link" aria-label="Find '+e(w.weapon)+' on the tier list" href="/tier-lists/?weapon='+w.id+'">'+badge(w)+'</a>':'')+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
@@ -195,8 +223,8 @@ function makeProfile(w,all,curated,featured=[]){
  '<a class="wp-secondary-button" href="/statistics/?weapon='+encodeURIComponent(w.id)+'">VIEW IN STATISTICS</a></div></div>'+
  '<div class="wp-hero-image">'+art+'<span>CREEPERMINION / WEAPON INTEL</span></div></section>'+
  classRanks(w,all);
- const content=hero+overviewSection(w)+stats(w)+details(w,originHTML)+
- related+videosHTML+
+ const content=hero+overviewSection(w)+stats(w)+buildHTML+videosHTML+details(w,originHTML)+
+ related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+
  '<aside class="wp-youtube"><div><span>MORE PHANTOM FORCES</span><strong>Find builds, reviews and gameplay on CreeperMinion</strong></div>'+
@@ -235,15 +263,17 @@ function makeLibrary(all){
   'Browse '+all.length+' Phantom Forces weapon profiles with stats, unlock ranks, tiers, and links to direct comparisons.',
   '/weapons/','/assets/resources/share-card.jpg', 'Weapon Library',body,true);
 }
-function generateSite(db,curated,videoSource){
+function generateSite(db,curated,videoSource,buildSource){
  const all=(Array.isArray(db?.weapons)?db.weapons:[]).filter(w=>w&&String(w.weapon||'').trim()&&/^[a-z0-9]+$/.test(w.id||''));
  if(!all.length)throw new Error('No valid weapon records');
  const ids=new Set();
  for(const w of all){if(ids.has(w.id))throw new Error('Duplicate weapon ID '+w.id);ids.add(w.id);}
  const files={'weapons/index.html':makeLibrary(all)};
  const extra=curated&&Array.isArray(curated.weapons)?curated.weapons:[];
- const featured=featuredVideos(videoSource,all);
- for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id));
+ const featured=featuredVideos(videoSource,all),builds=buildSource?.builds||[];
+ for(const b of builds)if(!ids.has(b.weapon))throw new Error('Unknown weapon ID '+b.weapon+' in builds.json');
+ files['builds/index.html']=makeBuilds(builds,all);
+ for(const w of all) files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),builds.find(b=>b.weapon===w.id));
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   CORE.concat(all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+

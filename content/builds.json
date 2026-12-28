@@ -1,0 +1,137 @@
+{
+  "about": "CreeperMinion's setups, read from in-game loadout screens.",
+  "builds": [
+    {
+      "weapon": "ar36",
+      "slots": {
+        "optics": "558 Holo",
+        "barrel": "Medium Suppressor",
+        "underbarrel": "Potato Grip",
+        "other": "Blue Laser",
+        "ammo": ".300 BLK"
+      },
+      "stats": {
+        "damage": "34 → 20",
+        "headshot": "1.40x",
+        "torso": "1.15x",
+        "magazine": 30,
+        "fire_rate": 750
+      },
+      "range_note": "Full damage to 49 studs, minimum from 163."
+    },
+    {
+      "weapon": "intervention",
+      "slots": {
+        "optics": "TA33 ACOG",
+        "barrel": "Flash Hider",
+        "underbarrel": "Skeleton Grip",
+        "other": "Default",
+        "ammo": "Default"
+      },
+      "stats": {
+        "damage": "70 → 90 → 75",
+        "headshot": "5.00x",
+        "torso": "1.25x",
+        "magazine": 7,
+        "fire_rate": 40
+      },
+      "range_note": "Damage climbs from 70 up close to 90 between 90 and 140 studs, then settles at 75 from 200.",
+      "no_stock_comparison": [
+        "damage"
+      ]
+    },
+    {
+      "weapon": "m4",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Default",
+        "underbarrel": "Skeleton Grip",
+        "other": "Default",
+        "ammo": ".25-45 Sharps"
+      },
+      "stats": {
+        "damage": "34 → 18",
+        "headshot": "1.58x",
+        "torso": "1.10x",
+        "magazine": 20,
+        "fire_rate": "950B"
+      },
+      "range_note": "Full damage to 40 studs, minimum from 138."
+    },
+    {
+      "weapon": "m60e6",
+      "slots": {
+        "optics": "Pilad 3",
+        "barrel": "Comped Suppressor",
+        "underbarrel": "Folding Grip",
+        "other": "Blue Laser",
+        "ammo": "XM155 'Silent'"
+      },
+      "stats": {
+        "damage": "40 → 26",
+        "headshot": "1.40x",
+        "torso": "1.10x",
+        "magazine": 100,
+        "fire_rate": 550
+      },
+      "range_note": "Full damage to 59 studs, minimum from 189."
+    },
+    {
+      "weapon": "model870",
+      "slots": {
+        "optics": "Default",
+        "barrel": "Improved Choke",
+        "underbarrel": "Handstop",
+        "other": "Blue Laser",
+        "ammo": "Flechette"
+      },
+      "stats": {
+        "damage": "20.62 → 8 (x9 pellets)",
+        "headshot": "1.38x",
+        "torso": "1.26x",
+        "magazine": 6,
+        "fire_rate": 100
+      },
+      "range_note": "Full damage to 108 studs, minimum from 220.",
+      "no_stock_comparison": [
+        "damage"
+      ]
+    },
+    {
+      "weapon": "msbsc",
+      "slots": {
+        "optics": "Default",
+        "barrel": "Duty Suppressor",
+        "underbarrel": "Default",
+        "other": "Red Laser",
+        "ammo": "Default"
+      },
+      "stats": {
+        "damage": "33 → 19",
+        "headshot": "1.40x",
+        "torso": "1.00x",
+        "magazine": 30,
+        "fire_rate": 835
+      },
+      "range_note": "Full damage to 62 studs, minimum from 124."
+    },
+    {
+      "weapon": "x46a2",
+      "slots": {
+        "optics": "Barska Electro",
+        "barrel": "Comped Suppressor",
+        "underbarrel": "Angled Grip",
+        "other": "Tri Laser",
+        "ammo": "Default"
+      },
+      "stats": {
+        "damage": "25 → 17",
+        "headshot": "1.40x",
+        "torso": "1.10x",
+        "magazine": 30,
+        "fire_rate": 950
+      },
+      "range_note": "Full damage to 51 studs, minimum from 123."
+    }
+  ]
+}
