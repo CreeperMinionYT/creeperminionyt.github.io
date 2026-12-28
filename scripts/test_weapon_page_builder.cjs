@@ -105,3 +105,15 @@ const ch=chSite['weapons/example/index.html'];
 assert.ok(ch.includes('id="wp-channel"')&&ch.includes('data-match="example oldname other1"')&&ch.includes('/weapons/channel-videos.js'),'Channel video placeholder');
 assert.ok(chSite['videos/index.html'].includes('id="cm-videos"')&&chSite['videos/index.html'].includes('["example","Example","oldname","other1"]'),'Videos page');
 assert.ok(chSite['sitemap.xml'].includes('/videos/'));
+// Several video builds for one gun, with blank stats from the sheet and a Short as the source.
+{
+ const slots={optics:'Default',barrel:'Default',underbarrel:'Default',other:'Default',ammo:'Default'};
+ const vs={videos:[{id:'gun-short',title:'Example Build',url:'https://www.youtube.com/shorts/AbCdEfGhIj0',weapons:['example']},{id:'long',title:'Long <video>',url:'https://www.youtube.com/watch?v=ZyXwVuTsRq1',weapons:['example']}]};
+ const site=generateSite({weapons:[{...w,max_damage:30,min_damage:24,magazine_size:30}]},{weapons:[]},vs,{builds:[{weapon:'example',slots,stats:{},video:'long'},{weapon:'example',slots:{...slots,ammo:'Hollow Point'},stats:{},video:'gun-short'}]});
+ const page=site['builds/index.html'],prof=site['weapons/example/index.html'];
+ assert.ok(page.includes('id="example"')&&page.includes('id="example-2"'),'Second build of a gun gets its own anchor');
+ assert.ok(page.indexOf('Example Build')<page.indexOf('Long &lt;video&gt;'),'Video groups follow the Videos tab order');
+ assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-vhead-short')&&page.includes('FROM THE SHORT · 1 BUILD'),'Video header shows the YouTube thumbnail');
+ assert.ok(!page.includes('undefined')&&!page.includes('stock 30')&&page.includes('<dd>30</dd>'),'Blank build stats show stock values');
+ assert.ok(prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
+}

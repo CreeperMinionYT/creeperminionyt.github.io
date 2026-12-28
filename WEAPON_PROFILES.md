@@ -82,7 +82,11 @@ They get the same profile pages, categories, Rank Planner sections, statistics a
 listed after the primaries. The first secondary stats came from the Phantom Forces wiki in December 2026. Reload times
 older than 2026 on the wiki were left blank, as were values the wiki could not give reliably.
 Builds in content/builds.json may also have a theme, tags and a video, the id of an entry in content/weapon-videos.json.
-That entry's thumbnail links to its YouTube URL, or to the channel's Videos page until the URL is filled in.
+On /builds/ each video's builds sit under a header with the video's thumbnail and title, in the Videos tab's order.
+The thumbnail comes from the Thumbnail column, or from YouTube once the URL is filled in; until then the header is
+compact and links to the channel's Videos page. The Videos tab's optional Type column (Video or Short) sets the label.
+A gun can have several video builds; the second and later get anchors like /builds/#m60e6-2, and the gun's page lists
+them all. Blank build stats in the Builds tab show the gun's stock values.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py
 using the country mapping in scripts/country_flags.json. Both sheet sync workflows
 import any missing flags before generating profiles. Soviet Union and Yugoslavia
