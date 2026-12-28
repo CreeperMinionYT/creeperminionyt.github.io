@@ -1,5 +1,5 @@
 {
-  "about": "Fills cells left blank in the master Sheet. The Sheet always wins. Corrections apply only while the Sheet still holds the old value.",
+  "about": "Fills cells left blank in the master Sheet and corrects stats the user approved from the wiki. The Sheet always wins: a correction applies only while the Sheet still holds the old value.",
   "source": "https://roblox-phantom-forces.fandom.com/",
   "fill": {
     "1858carbine": {
@@ -1170,7 +1170,136 @@
     },
     "intervention": {
       "min_damage": {"sheet": 80, "correct": 75},
-      "range": {"sheet": 242, "correct": 200}
+      "range": {"sheet": 242, "correct": 200},
+      "muzzle_velocity": {"sheet": 3000, "correct": 3100}
+    },
+    "m16a4": {
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"}
+    },
+    "f90mbr": {
+      "muzzle_velocity": {"sheet": 3200, "correct": 3050}
+    },
+    "qbz95": {
+      "range": {"sheet": 160, "correct": 150}
+    },
+    "qbz97a": {
+      "range": {"sheet": 150, "correct": 140}
+    },
+    "m231": {
+      "range": {"sheet": 140, "correct": 120}
+    },
+    "c7a2": {
+      "range": {"sheet": 170, "correct": 160}
+    },
+    "ak15": {
+      "range": {"sheet": 145, "correct": 120}
+    },
+    "spearlt": {
+      "magazine_size": {"sheet": 30, "correct": 28}
+    },
+    "ak19": {
+      "muzzle_velocity": {"sheet": 3000, "correct": 2350}
+    },
+    "m16a2e2acr": {
+      "unlock_rank": {"sheet": 211, "correct": 202}
+    },
+    "henry4570": {
+      "max_damage": {"sheet": 65, "correct": 70},
+      "fire_rate": {"sheet": 100, "correct": 75},
+      "muzzle_velocity": {"sheet": 1800, "correct": 2350},
+      "range": {"sheet": 120, "correct": 180}
+    },
+    "ak308": {
+      "max_damage": {"sheet": 39, "correct": 38},
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"}
+    },
+    "c25": {
+      "range": {"sheet": 130, "correct": 120}
+    },
+    "l22a2": {
+      "max_damage": {"sheet": 30, "correct": 34}
+    },
+    "ak12u": {
+      "max_damage": {"sheet": 34, "correct": 32},
+      "min_damage": {"sheet": 18, "correct": 19},
+      "muzzle_velocity": {"sheet": 2550, "correct": 2200}
+    },
+    "aek973s": {
+      "max_damage": {"sheet": 37, "correct": 36}
+    },
+    "smx9k": {
+      "range": {"sheet": 100, "correct": 80}
+    },
+    "mac10": {
+      "max_damage": {"sheet": 38, "correct": 42},
+      "min_damage": {"sheet": 18, "correct": 19},
+      "headshot_mult": {"sheet": "1.60x", "correct": "1.40x"},
+      "torso_mult": {"sheet": "0.90x", "correct": "0.80x"}
+    },
+    "mars": {
+      "muzzle_velocity": {"sheet": 2620, "correct": 2600}
+    },
+    "smx9": {
+      "min_damage": {"sheet": 19, "correct": 17},
+      "range": {"sheet": 120, "correct": 115}
+    },
+    "smx9sd": {
+      "max_damage": {"sheet": 37, "correct": 36},
+      "headshot_mult": {"sheet": "1.40x", "correct": "1.50x"},
+      "fire_rate": {"sheet": 800, "correct": 700}
+    },
+    "smx10": {
+      "min_damage": {"sheet": 22, "correct": 19},
+      "muzzle_velocity": {"sheet": 1300, "correct": 2000},
+      "range": {"sheet": 150, "correct": 140}
+    },
+    "m3a1": {
+      "max_damage": {"sheet": 52, "correct": 60},
+      "min_damage": {"sheet": 20, "correct": 32},
+      "headshot_mult": {"sheet": "1.60x", "correct": "1.50x"},
+      "range": {"sheet": 170, "correct": 110}
+    },
+    "k7": {
+      "max_damage": {"sheet": 29, "correct": 31},
+      "range": {"sheet": 120, "correct": 110}
+    },
+    "ppsh41": {
+      "max_damage": {"sheet": 24, "correct": 33},
+      "min_damage": {"sheet": 15, "correct": 17}
+    },
+    "vector45": {
+      "range": {"sheet": 100, "correct": 80}
+    },
+    "qjb95lsw": {
+      "max_damage": {"sheet": 34, "correct": 33},
+      "min_damage": {"sheet": 22, "correct": 21},
+      "headshot_mult": {"sheet": "1.40x", "correct": "1.50x"},
+      "range": {"sheet": 175, "correct": 170}
+    },
+    "m1918a2": {
+      "max_damage": {"sheet": 54, "correct": 48},
+      "range": {"sheet": 150, "correct": 170}
+    },
+    "pkm": {
+      "headshot_mult": {"sheet": "1.50x", "correct": "1.40x"},
+      "range": {"sheet": 180, "correct": 150}
+    },
+    "reapr338": {
+      "min_damage": {"sheet": 30, "correct": 40},
+      "range": {"sheet": 160, "correct": 165}
+    },
+    "model700": {
+      "max_damage": {"sheet": 77, "correct": 76},
+      "min_damage": {"sheet": 59, "correct": 58}
+    },
+    "dragunovsvds": {
+      "max_damage": {"sheet": 75, "correct": 72},
+      "min_damage": {"sheet": 50, "correct": 55},
+      "headshot_mult": {"sheet": "3.00x", "correct": "2.50x"},
+      "fire_rate": {"sheet": 350, "correct": "300 → 200"}
+    },
+    "vks": {
+      "fire_rate": {"sheet": 60, "correct": 55}
     }
   }
 }
