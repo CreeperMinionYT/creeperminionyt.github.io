@@ -169,6 +169,11 @@ def build_videos(data, weapons):
         v = {'title': title, 'url': url, 'weapons': ids, 'id': vid}
         if r.get('thumbnail'):
             v['thumbnail'] = r['thumbnail']
+        kind = (r.get('type') or '').strip().casefold()
+        if kind:
+            if kind not in ('video', 'short'):
+                raise ValueError(f'{where}: Type must be Video or Short, not {r["type"]!r}')
+            v['kind'] = kind
         videos.append(v)
     return videos
 

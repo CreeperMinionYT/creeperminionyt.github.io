@@ -51,6 +51,12 @@ class SheetTabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'https'):
             build_videos(rows('Title,URL\nX,http://example.com\n'), WEAPONS)
 
+    def test_video_type_marks_shorts(self):
+        v, = build_videos(rows('Title,URL,Type\nA Build,,Short\n'), WEAPONS)
+        self.assertEqual(v['kind'], 'short')
+        with self.assertRaisesRegex(ValueError, 'Video or Short'):
+            build_videos(rows('Title,Type\nA,Reel\n'), WEAPONS)
+
 
 if __name__ == '__main__':
     unittest.main()

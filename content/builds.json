@@ -152,6 +152,264 @@
       "range_note": "Full damage to 51 studs, minimum from 123.",
       "theme": "low-recoil",
       "video": "top5-low-rank-guns"
+    },
+    {
+      "weapon": "dragunovsvu",
+      "slots": {
+        "optics": "DDHB Reflex",
+        "barrel": "Heavy Barrel",
+        "underbarrel": "Handstop",
+        "other": "Blue Laser",
+        "ammo": "9.6x53MM"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "dragunov-svu-build"
+    },
+    {
+      "weapon": "vector45",
+      "slots": {
+        "optics": "Barska Electro",
+        "barrel": "Long Barrel",
+        "underbarrel": "Angled Grip",
+        "other": "Default",
+        "ammo": ".45 Super"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "tags": [
+        "cqb"
+      ],
+      "video": "vector-45-build"
+    },
+    {
+      "weapon": "ak103",
+      "slots": {
+        "optics": "EXPS3 Holo",
+        "barrel": "Bars Barrel",
+        "underbarrel": "Hera CQR Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "hipfire",
+      "tags": [
+        "cqb"
+      ],
+      "video": "ak-103-build"
+    },
+    {
+      "weapon": "honeybadger",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Trash Panda",
+        "underbarrel": "Folding Grip",
+        "other": "Default",
+        "ammo": "Subsonic"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "tags": [
+        "stealth"
+      ],
+      "video": "honey-badger-build"
+    },
+    {
+      "weapon": "m60e6",
+      "slots": {
+        "optics": "Pilad 3",
+        "barrel": "Comped Suppressor",
+        "underbarrel": "Skeleton Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "video": "m60e6-build"
+    },
+    {
+      "weapon": "ots126",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Comped Suppressor",
+        "underbarrel": "Folding Grip",
+        "other": "Collapsible Stock",
+        "ammo": "7N31 SAP"
+      },
+      "stats": {},
+      "theme": "mobility",
+      "tags": [
+        "stealth"
+      ],
+      "video": "ots-126-build"
+    },
+    {
+      "weapon": "c25",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Carbine Barrel",
+        "underbarrel": "Handstop",
+        "other": "Retract Stock",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "mobility",
+      "video": "c25-video"
+    },
+    {
+      "weapon": "pdx45",
+      "slots": {
+        "optics": "Default",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Pistol Grip",
+        "other": "Blue Laser",
+        "ammo": ".45 Super"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "tags": [
+        "cqb"
+      ],
+      "video": "pdx-45-build"
+    },
+    {
+      "weapon": "ak12",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "Hollow Point"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "ak-12-build"
+    },
+    {
+      "weapon": "hcar",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "Assault Barrel",
+        "underbarrel": "Stubby Grip",
+        "other": "HCAR Open Bolt",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "hcar-build"
+    },
+    {
+      "weapon": "awm",
+      "slots": {
+        "optics": "PM II",
+        "barrel": "PBS-1 Suppressor",
+        "underbarrel": "Angled Grip",
+        "other": "Yellow Laser",
+        "ammo": ".308 Win"
+      },
+      "stats": {},
+      "theme": "long-range",
+      "tags": [
+        "stealth"
+      ],
+      "video": "awp-build"
+    },
+    {
+      "weapon": "an94",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "long-range",
+      "video": "an-94-build"
+    },
+    {
+      "weapon": "smx9",
+      "slots": {
+        "optics": "Mini Sight",
+        "barrel": "Osprey Suppressor",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "cqb",
+      "tags": [
+        "stealth"
+      ],
+      "video": "mp5-build"
+    },
+    {
+      "weapon": "ak105",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "Bars Barrel",
+        "underbarrel": "Yellow Laser",
+        "other": "Yellow Laser",
+        "ammo": "5.56x45mm"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "video": "ak107-build"
+    },
+    {
+      "weapon": "ak47",
+      "slots": {
+        "optics": "Kousaku",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Folding Grip",
+        "other": "Yellow Laser",
+        "ammo": "Armor Piercing"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "video": "ak47-build"
+    },
+    {
+      "weapon": "m4a1",
+      "slots": {
+        "optics": "Eotech 552",
+        "barrel": "PBS-4 Suppressor",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "cqb",
+      "tags": [
+        "stealth"
+      ],
+      "video": "m4a1-build"
+    },
+    {
+      "weapon": "vector45",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Long Barrel",
+        "underbarrel": "Angled Grip",
+        "other": "Yellow Laser",
+        "ammo": ".22 LR"
+      },
+      "stats": {},
+      "theme": "long-range",
+      "video": "kriss-vector-build"
+    },
+    {
+      "weapon": "uara3",
+      "slots": {
+        "optics": "TA44 ACOG",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "long-range",
+      "video": "aug-a3-build"
     }
   ]
 }

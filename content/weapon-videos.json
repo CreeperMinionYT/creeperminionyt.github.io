@@ -11,7 +11,170 @@
         "msbsc"
       ],
       "id": "top5-low-rank-guns",
-      "thumbnail": "/assets/thumbnails/videos/top5-low-rank-guns.webp"
+      "thumbnail": "/assets/thumbnails/videos/top5-low-rank-guns.webp",
+      "kind": "video"
+    },
+    {
+      "title": "Dragunov SVU Build",
+      "url": "",
+      "weapons": [
+        "dragunovsvu"
+      ],
+      "id": "dragunov-svu-build",
+      "kind": "short"
+    },
+    {
+      "title": "Vector 45 Build",
+      "url": "",
+      "weapons": [
+        "vector45"
+      ],
+      "id": "vector-45-build",
+      "kind": "short"
+    },
+    {
+      "title": "AK-103 Build",
+      "url": "",
+      "weapons": [
+        "ak103"
+      ],
+      "id": "ak-103-build",
+      "kind": "short"
+    },
+    {
+      "title": "Honey Badger Build",
+      "url": "",
+      "weapons": [
+        "honeybadger"
+      ],
+      "id": "honey-badger-build",
+      "kind": "short"
+    },
+    {
+      "title": "M60E6 Build",
+      "url": "",
+      "weapons": [
+        "m60e6"
+      ],
+      "id": "m60e6-build",
+      "kind": "short"
+    },
+    {
+      "title": "OTS-126 Build",
+      "url": "",
+      "weapons": [
+        "ots126"
+      ],
+      "id": "ots-126-build",
+      "kind": "short"
+    },
+    {
+      "title": "*UNSTOPPABLE* New Gun ANYONE CAN GET | C25 | Roblox Phantom Forces",
+      "url": "https://www.youtube.com/watch?v=Bs9qGUM0R7U",
+      "weapons": [
+        "c25"
+      ],
+      "id": "c25-video",
+      "kind": "video"
+    },
+    {
+      "title": "UMP45 Build",
+      "url": "",
+      "weapons": [
+        "pdx45"
+      ],
+      "id": "pdx-45-build",
+      "kind": "short"
+    },
+    {
+      "title": "AK-12 Build",
+      "url": "",
+      "weapons": [
+        "ak12"
+      ],
+      "id": "ak-12-build",
+      "kind": "short"
+    },
+    {
+      "title": "HCAR Build",
+      "url": "",
+      "weapons": [
+        "hcar"
+      ],
+      "id": "hcar-build",
+      "kind": "short"
+    },
+    {
+      "title": "AWP Build",
+      "url": "",
+      "weapons": [
+        "awm"
+      ],
+      "id": "awp-build",
+      "kind": "short"
+    },
+    {
+      "title": "AN-94 Build",
+      "url": "",
+      "weapons": [
+        "an94"
+      ],
+      "id": "an-94-build",
+      "kind": "short"
+    },
+    {
+      "title": "MP5 Build",
+      "url": "",
+      "weapons": [
+        "smx9"
+      ],
+      "id": "mp5-build",
+      "kind": "short"
+    },
+    {
+      "title": "AK107 Build",
+      "url": "",
+      "weapons": [
+        "ak105"
+      ],
+      "id": "ak107-build",
+      "kind": "short"
+    },
+    {
+      "title": "AK47 Build",
+      "url": "https://www.youtube.com/shorts/UnW7HUaMybI",
+      "weapons": [
+        "ak47"
+      ],
+      "id": "ak47-build",
+      "kind": "short"
+    },
+    {
+      "title": "M4A1 Build",
+      "url": "",
+      "weapons": [
+        "m4a1"
+      ],
+      "id": "m4a1-build",
+      "kind": "short"
+    },
+    {
+      "title": "Kriss Vector Build",
+      "url": "",
+      "weapons": [
+        "vector45"
+      ],
+      "id": "kriss-vector-build",
+      "kind": "short"
+    },
+    {
+      "title": "AUG A3 Build",
+      "url": "",
+      "weapons": [
+        "uara3"
+      ],
+      "id": "aug-a3-build",
+      "kind": "short"
     }
   ]
 }
