@@ -12,7 +12,8 @@
       ],
       "id": "top-5-low-rank-guns",
       "thumbnail": "/assets/thumbnails/videos/top5-low-rank-guns.webp",
-      "kind": "video"
+      "kind": "video",
+      "date": "2026-12-23"
     },
     {
       "title": "Dragunov SVU Build",
@@ -81,7 +82,8 @@
         "c25"
       ],
       "id": "c25",
-      "kind": "video"
+      "kind": "video",
+      "date": "2026-07-18"
     },
     {
       "title": "UMP45 Build",
@@ -190,7 +192,8 @@
       ],
       "id": "model-870",
       "thumbnail": "/assets/thumbnails/videos/model-870.webp",
-      "kind": "short"
+      "kind": "short",
+      "date": "2026-08-25"
     },
     {
       "title": "AR36 Build",
@@ -200,7 +203,8 @@
       ],
       "id": "ar36",
       "thumbnail": "/assets/thumbnails/videos/ar36.webp",
-      "kind": "short"
+      "kind": "short",
+      "date": "2026-12-21"
     },
     {
       "title": "Insane Automag III Build",

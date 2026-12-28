@@ -26,6 +26,12 @@ class SheetTabTests(unittest.TestCase):
         b, = build_builds(rows('Weapon,Optics,Barrel,Underbarrel,Other,Ammo\nŠKORPION VZ.61,Dot,Default,,Default,AP\n'), WEAPONS, VIDEOS)
         self.assertNotIn('underbarrel', b['slots'])
 
+    def test_video_dates_accept_sheet_formats(self):
+        v = build_videos(rows('ID,Title,Date\na1,A,2026-12-23\nb2,B,8/5/2026\n'), WEAPONS)
+        self.assertEqual([x['date'] for x in v], ['2026-12-23', '2026-08-05'])
+        with self.assertRaisesRegex(ValueError, 'Date must look like'):
+            build_videos(rows('ID,Title,Date\na1,A,soon\n'), WEAPONS)
+
     def test_bad_rows_fail_loudly(self):
         with self.assertRaisesRegex(ValueError, 'Unknown weapon'):
             build_builds(rows('Weapon,Optics,Barrel,Underbarrel,Other,Ammo\nNOPE,a,b,c,d,e\n'), WEAPONS, VIDEOS)

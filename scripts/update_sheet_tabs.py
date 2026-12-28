@@ -150,6 +150,16 @@ def build_alternate(data, weapons):
     return list(primaries.values()), list(secondaries.values())
 
 
+def video_date(text, where):
+    """The Videos tab's Date as YYYY-MM-DD; Sheets may export it as M/D/YYYY."""
+    text = text.strip()
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', text) or re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', text)
+    if not m:
+        raise ValueError(f'{where}: Date must look like 2026-12-23, not {text!r}')
+    y, mo, d = (m[1], m[2], m[3]) if len(m[1]) == 4 else (m[3], m[1], m[2])
+    return f'{int(y):04d}-{int(mo):02d}-{int(d):02d}'
+
+
 def build_videos(data, weapons):
     videos = []
     for n, r in enumerate(data, start=2):
@@ -176,6 +186,8 @@ def build_videos(data, weapons):
             if kind not in ('video', 'short'):
                 raise ValueError(f'{where}: Type must be Video or Short, not {r["type"]!r}')
             v['kind'] = kind
+        if r.get('date'):
+            v['date'] = video_date(r['date'], where)
         videos.append(v)
     return videos
 

@@ -245,12 +245,24 @@ const secondaryFor=(g,all)=>all.find(w=>w.slot==='Secondary'&&w.id===nameId(g.na
 const groupKey=w=>(w.slot||'Other')+' / '+(w.class||'Other');
 const byGroup=(a,b)=>{const [sa,ca]=a.split(' / '),[sb,cb]=b.split(' / ');return sa===sb?byOrder(ca,cb):sa.localeCompare(sb);};
 const byOrder=(a,b)=>((ORDER.indexOf(a)+99)%99)-((ORDER.indexOf(b)+99)%99)||a.localeCompare(b);
+// When a gun has the same parts in more than one video, keep the newest video's build
+// (by the Videos tab's Date; undated videos count as oldest, ties go to the later row).
+function newestBuilds(builds,videos){
+ const list=videos?.videos||[],at=new Map(list.map((v,i)=>[v.id,i])),date=new Map(list.map(v=>[v.id,v.date||'']));
+ const key=b=>b.weapon+'|'+JSON.stringify(Object.entries(b.slots||{}).filter(([,v])=>v).sort());
+ const rank=b=>[date.get(b.video)||'',at.get(b.video)??-1];
+ const newer=(a,b)=>{const [da,ia]=rank(a),[db,ib]=rank(b);return da!==db?da>db:ia>ib;};
+ const best=new Map();
+ for(const b of builds){const k=key(b),cur=best.get(k);if(!cur||newer(b,cur))best.set(k,b);}
+ const keep=new Set(best.values());
+ return builds.filter(b=>keep.has(b));
+}
 // Every gun's builds: video builds first, each linking to its video, then the alternate builds.
 function altSection(alt,all,builds=[],videos=null){
  if(!alt&&!builds.length)return '';
  const byId=new Map(all.map(w=>[w.id,w])),groups=new Map(),vids=new Map((videos?.videos||[]).filter(v=>v.id).map(v=>[v.id,v]));
  const fromVideo=new Map();
- for(const b of builds){const v=b.video?vids.get(b.video):null;if(!fromVideo.has(b.weapon))fromVideo.set(b.weapon,[]);
+ for(const b of newestBuilds(builds,videos)){const v=b.video?vids.get(b.video):null;if(!fromVideo.has(b.weapon))fromVideo.set(b.weapon,[]);
   fromVideo.get(b.weapon).push({...b,from:v?{...v,anchor:b.anchor||b.weapon}:null});}
  const withVideo=(id,list)=>[...(fromVideo.get(id)||[]),...(list||[])];
  const seen=new Set();
@@ -483,7 +495,8 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  files['builds/manifest.json']=JSON.stringify({schema_version:1,video_pages:vpages},null,2)+'\n';
  files['ranks/index.html']=makeRanks(all);
  files['videos/index.html']=makeVideos(all);
- for(const w of all){const mine=builds.filter(b=>b.weapon===w.id),build=mine[0]||null;
+ const shown=newestBuilds(builds,videoSource);
+ for(const w of all){const mine=shown.filter(b=>b.weapon===w.id),build=mine[0]||null;
   files['weapons/'+w.id+'/index.html']=makeProfile(w,all,extra,featured.get(w.id),mine.map(b=>({...b,source:b.video?vids.get(b.video):null})),(w.slot==='Secondary'?(alt?.secondaries||[]).filter(g=>nameId(g.name)===w.id):(alt?.primaries||[]).filter(g=>g.weapon===w.id)).flatMap(g=>g.builds||[]));}
  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
@@ -493,3 +506,4 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
  return files;
 }
 module.exports={generateSite,makeProfile,makeLibrary,similarWeapons};
+
