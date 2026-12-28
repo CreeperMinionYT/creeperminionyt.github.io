@@ -457,6 +457,159 @@
       "range_note": "Full damage to 20 studs, minimum from 100.",
       "theme": "ttk",
       "video": "automag-iii"
+    },
+    {
+      "weapon": "uara3para",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "PBS-4 Suppressor",
+        "underbarrel": "Folding Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "tags": [
+        "cqb",
+        "stealth"
+      ],
+      "video": "aug-a3-para-xs"
+    },
+    {
+      "weapon": "c7a2",
+      "slots": {
+        "optics": "DDHB Reflex",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Angled Grip",
+        "other": "Tri Laser",
+        "ammo": "Armor Piercing"
+      },
+      "stats": {},
+      "theme": "long-range",
+      "video": "c7a2"
+    },
+    {
+      "weapon": "lsvm04",
+      "slots": {
+        "optics": "Eotech 552",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Folding Grip",
+        "other": "Collapsible Stock",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "colt-lmg"
+    },
+    {
+      "weapon": "m416",
+      "slots": {
+        "optics": "Coyote Sight",
+        "barrel": "Muzzle Booster",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": ".300 BLK"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "hk416-v2"
+    },
+    {
+      "weapon": "m416",
+      "slots": {
+        "optics": "OKP-7",
+        "barrel": "Carbine Barrel",
+        "underbarrel": "Folding Grip",
+        "other": "Retract Stock",
+        "ammo": ".300 BLK"
+      },
+      "stats": {},
+      "theme": "ttk",
+      "video": "hk416"
+    },
+    {
+      "weapon": "k2",
+      "slots": {
+        "optics": "OKP-7",
+        "barrel": "Carbine Barrel",
+        "underbarrel": "Stubby Grip",
+        "other": "Tri Laser",
+        "ammo": ".223 Rem"
+      },
+      "stats": {},
+      "theme": "cqb",
+      "video": "k2"
+    },
+    {
+      "weapon": "l2a3",
+      "slots": {
+        "optics": "Kousaku Sight",
+        "barrel": "Short Barrel",
+        "underbarrel": "Folding Grip",
+        "other": "Remove Stock",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "mobility",
+      "tags": [
+        "hipfire"
+      ],
+      "video": "l2a3"
+    },
+    {
+      "weapon": "mosinnagant",
+      "slots": {
+        "optics": "Default",
+        "barrel": "Light Barrel",
+        "underbarrel": "Skeleton Grip",
+        "other": "Remove Stock",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "mobility",
+      "video": "mosin-nagant"
+    },
+    {
+      "weapon": "x46a2",
+      "slots": {
+        "optics": "TA44 ACOG",
+        "barrel": "Compensator",
+        "underbarrel": "Folding Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "video": "mp7-acog"
+    },
+    {
+      "weapon": "rpk12",
+      "slots": {
+        "optics": "Comp Aimpoint",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Angled Grip",
+        "other": "Blue Laser",
+        "ammo": "7.62x39mm"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "video": "rpk12"
+    },
+    {
+      "weapon": "mk16socom",
+      "slots": {
+        "optics": "TA44 ACOG",
+        "barrel": "Muzzle Brake",
+        "underbarrel": "Folding Grip",
+        "other": "Blue Laser",
+        "ammo": "Default"
+      },
+      "stats": {},
+      "theme": "low-recoil",
+      "tags": [
+        "long-range"
+      ],
+      "video": "scar-l"
     }
   ]
 }

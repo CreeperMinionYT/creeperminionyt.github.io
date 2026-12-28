@@ -90,6 +90,8 @@ The thumbnail comes from the Thumbnail column, or from YouTube once the URL is f
 compact and links to the channel's Videos page. The Videos tab's optional Type column (Video or Short) sets the label.
 The optional Date column (2026-12-23) settles duplicates: when two videos have a build with the same parts for the same
 gun, All builds and the gun page show only the newest video's build. Each video's own builds page keeps all of its builds.
+The optional Status column takes Older for a build from an old script: its tile and page say OLDER, it sorts after
+current videos, and its page notes that parts may have changed.
 A gun can have several video builds; the second and later get anchors like /builds/#m60e6-2, and the gun's page lists
 them all. Blank build stats in the Builds tab show the gun's stock values.
 Flags are stored locally in assets/flags/ and imported by scripts/import_country_flags.py

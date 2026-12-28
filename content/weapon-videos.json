@@ -215,6 +215,123 @@
       "id": "automag-iii",
       "thumbnail": "/assets/thumbnails/videos/automag-iii.webp",
       "kind": "short"
+    },
+    {
+      "title": "AUG A3 Para XS Build",
+      "url": "",
+      "weapons": [
+        "uara3para"
+      ],
+      "id": "aug-a3-para-xs",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-07-29"
+    },
+    {
+      "title": "C7A2 Build",
+      "url": "",
+      "weapons": [
+        "c7a2"
+      ],
+      "id": "c7a2",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-09-04"
+    },
+    {
+      "title": "Colt LMG Build",
+      "url": "",
+      "weapons": [
+        "lsvm04"
+      ],
+      "id": "colt-lmg",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-07-20"
+    },
+    {
+      "title": "HK416 Build (Updated)",
+      "url": "",
+      "weapons": [
+        "m416"
+      ],
+      "id": "hk416-v2",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-09-09"
+    },
+    {
+      "title": "HK416 Build",
+      "url": "",
+      "weapons": [
+        "m416"
+      ],
+      "id": "hk416",
+      "kind": "short",
+      "status": "older"
+    },
+    {
+      "title": "K2 Build",
+      "url": "",
+      "weapons": [
+        "k2"
+      ],
+      "id": "k2",
+      "kind": "short",
+      "status": "older"
+    },
+    {
+      "title": "L2A3 Build",
+      "url": "",
+      "weapons": [
+        "l2a3"
+      ],
+      "id": "l2a3",
+      "kind": "short",
+      "status": "older"
+    },
+    {
+      "title": "Mosin Nagant Build",
+      "url": "",
+      "weapons": [
+        "mosinnagant"
+      ],
+      "id": "mosin-nagant",
+      "kind": "short",
+      "status": "older"
+    },
+    {
+      "title": "MP7 ACOG BUILD | Phantom Forces Roblox",
+      "url": "",
+      "weapons": [
+        "x46a2"
+      ],
+      "id": "mp7-acog",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-07-28"
+    },
+    {
+      "title": "RPK-12 Build",
+      "url": "",
+      "weapons": [
+        "rpk12"
+      ],
+      "id": "rpk12",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-08-27"
+    },
+    {
+      "title": "SCAR-L Build",
+      "url": "",
+      "weapons": [
+        "mk16socom"
+      ],
+      "id": "scar-l",
+      "kind": "short",
+      "status": "older",
+      "date": "2023-08-06"
     }
   ]
 }
