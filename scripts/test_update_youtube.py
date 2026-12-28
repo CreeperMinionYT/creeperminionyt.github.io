@@ -47,6 +47,18 @@ class VideoRefreshTest(unittest.TestCase):
         self.assertEqual(self.request.call_count, 4)
         self.assertEqual(self.path.read_text(), self.original)
 
+    def test_archive_keeps_old_uploads_and_adds_new(self):
+        self.path.write_text(json.dumps({'featured': {'id': 'WGuXSNV8Vak', 'title': 'Previous upload'},
+            'uploads': [{'id': 'WGuXSNV8Vak', 'title': 'Previous upload', 'published': '2026-01-01T00:00:00+00:00'}]}))
+        self.request.return_value.__enter__.return_value.read.return_value = b"""
+          <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+            <yt:playlistId>UULFmqJ0S7ETaFqZtKOoJoD1yw</yt:playlistId>
+            <entry><yt:videoId>Bs9qGUM0R7U</yt:videoId><title>New upload</title><published>2026-12-01T00:00:00+00:00</published></entry>
+          </feed>"""
+        feed.main()
+        uploads = json.loads(self.path.read_text())['uploads']
+        self.assertEqual([u['id'] for u in uploads], ['Bs9qGUM0R7U', 'WGuXSNV8Vak'])
+
     def test_bad_configuration_still_fails(self):
         self.request.side_effect = HTTPError(feed.FEED, 403, 'Forbidden', {}, None)
         with self.assertRaises(HTTPError):

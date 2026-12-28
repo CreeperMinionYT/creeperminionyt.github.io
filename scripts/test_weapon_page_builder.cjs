@@ -99,3 +99,9 @@ assert.ok(!makeProfile({...w,max_damage:'29 x8',min_damage:'6 x8'},[w],[]).inclu
 const ranks=generateSite({weapons:[w,{...w,id:'later',weapon:'LATER',unlock_rank:40}]},{weapons:[]})['ranks/index.html'];
 assert.ok(ranks.includes('id="wp-rank-input"')&&ranks.includes('data-rank="40"')&&ranks.includes('max="40"'));
 assert.ok(generateSite({weapons:[w]},{weapons:[]})['sitemap.xml'].includes('/ranks/'));
+// Channel videos: every profile has a placeholder the browser fills, and /videos/ lists uploads.
+const chSite=generateSite({weapons:[{...w,previous_in_game_names:'Old Name; OTHER-1'}]},{weapons:[]});
+const ch=chSite['weapons/example/index.html'];
+assert.ok(ch.includes('id="wp-channel"')&&ch.includes('data-match="example oldname other1"')&&ch.includes('/weapons/channel-videos.js'),'Channel video placeholder');
+assert.ok(chSite['videos/index.html'].includes('id="cm-videos"')&&chSite['videos/index.html'].includes('["example","Example","oldname","other1"]'),'Videos page');
+assert.ok(chSite['sitemap.xml'].includes('/videos/'));
