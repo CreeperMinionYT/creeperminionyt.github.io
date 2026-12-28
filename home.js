@@ -65,3 +65,18 @@
     .then(applyFeed)
     .catch(e => console.warn('Using fallback video cards:', e));
 })();
+
+/* Hero counts: guns from the weapon manifest, builds from the build files, videos from the channel feed. */
+(() => {
+  'use strict';
+  const set = (id, n) => { const el = document.getElementById(id); if (el && Number.isFinite(n) && n > 0) el.textContent = n.toLocaleString('en-US'); };
+  const get = url => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('/weapons/manifest.json'), get('/content/builds.json'), get('/content/alternate-builds.json'), get('/content/latest-videos.json')])
+    .then(([manifest, builds, alt, feed]) => {
+      set('stat-guns', manifest?.weapon_ids?.length);
+      const count = list => (Array.isArray(list) ? list : []).reduce((n, g) => n + (g.builds || []).length, 0);
+      set('stat-builds', (builds?.builds?.length || 0) + count(alt?.primaries) + count(alt?.secondaries));
+      const ids = new Set([...(feed?.uploads || []), ...(feed?.shorts || [])].map(v => v && v.id).filter(Boolean));
+      set('stat-videos', ids.size);
+    });
+})();

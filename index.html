@@ -36,31 +36,42 @@
       </div>
     </header>
     <main id="home-content">
-      <nav class="home-tools" aria-label="Weapon tools">
-        <form action="/weapons/" role="search">
-          <input type="search" name="q" aria-label="Search the weapon library" placeholder="Search weapons, aliases or classes…">
-          <button type="submit">Search</button>
-        </form>
-        <a href="/weapons/?saved=1">★ Saved</a>
-        <a href="/statistics/">Statistics</a>
-        <a href="/compare/">Compare</a>
-        <a href="/builds/">Builds</a>
-        <a href="/ranks/">Rank Planner</a>
-        <a href="/tier-lists/">Tier Lists</a>
-        <a href="/wheel/">Pick my weapon ↗</a>
-      </nav>
-      <section id="daily" class="duel" aria-labelledby="duel-question" hidden>
-        <div class="duel-header">
-          <span class="home-kicker">DAILY MATCHUP</span>
-          <span id="duel-class"></span>
+      <section class="home-hero" aria-labelledby="home-hero-title">
+        <div class="home-hero-copy">
+          <p class="home-hero-kicker"><img src="assets/resources/ProfilePic2026.webp" alt="" width="34" height="34"> CREEPERMINION · PHANTOM FORCES HUB</p>
+          <h1 id="home-hero-title">Every gun. Every build. <em>Straight from the channel.</em></h1>
+          <p class="home-hero-text">Stats, builds, tier lists and rank plans for every Phantom Forces weapon, with the videos that show them in action.</p>
+          <form class="home-hero-search" action="/weapons/" role="search">
+            <input type="search" name="q" aria-label="Search the weapon library" placeholder="Search a gun, alias or class…">
+            <button type="submit">Search</button>
+          </form>
+          <div class="home-hero-actions">
+            <a class="home-cta home-cta-yt" href="https://www.youtube.com/@creeper_minion?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a>
+            <a class="home-cta" href="/ranks/">What can I use at my rank?</a>
+          </div>
+          <dl class="home-hero-stats" aria-label="On the site">
+            <div><dt>Guns</dt><dd id="stat-guns">273</dd></div>
+            <div><dt>Builds</dt><dd id="stat-builds">290+</dd></div>
+            <div><dt>Videos</dt><dd id="stat-videos">16</dd></div>
+          </dl>
         </div>
-        <h1 id="duel-question"></h1>
-        <div class="duel-pair" id="duel-pair"></div>
-        <div class="duel-footer">
-          <span id="duel-result" role="status">Pick a weapon to reveal the answer.</span>
-          <a id="duel-compare" href="/compare/">Compare both ↗</a>
+        <div class="home-hero-art" aria-hidden="true">
+          <img class="home-hero-gun home-hero-gun-1" src="assets/weapons/C25Horizontal.webp" alt="">
+          <img class="home-hero-gun home-hero-gun-2" src="assets/weapons/AK47Horizontal.webp" alt="">
+          <img class="home-hero-gun home-hero-gun-3" src="assets/weapons/AutomagIIIHorizontal.webp" alt="">
         </div>
       </section>
+      <nav class="home-tools" aria-label="Weapon tools">
+        <a href="/weapons/">Weapon Library</a>
+        <a href="/builds/">Builds</a>
+        <a href="/tier-lists/">Tier Lists</a>
+        <a href="/compare/">Compare</a>
+        <a href="/statistics/">Statistics</a>
+        <a href="/ranks/">Rank Planner</a>
+        <a href="/videos/">Videos</a>
+        <a href="/weapons/?saved=1">★ Saved</a>
+        <a href="/wheel/">Pick my weapon ↗</a>
+      </nav>
       <div class="home-section-heading">
         <div><span class="home-kicker">FROM THE CHANNEL</span><h2>Latest uploads</h2></div>
         <a class="home-more" href="https://www.youtube.com/@creeper_minion/videos" target="_blank" rel="noopener noreferrer">All videos ↗</a>
@@ -136,6 +147,22 @@
           <span class="home-tile-description">Enter your rank to see your best guns and what unlocks next.</span>
           <span class="home-tile-arrow" aria-hidden="true">↗</span>
         </a>
+      </section>
+      <div class="home-section-heading home-daily-heading">
+        <div><span class="home-kicker">TEST YOURSELF</span><h2>Daily matchup</h2></div>
+        <a class="home-more" href="/compare/">Compare any two ↗</a>
+      </div>
+      <section id="daily" class="duel" aria-labelledby="duel-question" hidden>
+        <div class="duel-header">
+          <span class="home-kicker">A NEW PAIR EVERY DAY</span>
+          <span id="duel-class"></span>
+        </div>
+        <h2 id="duel-question"></h2>
+        <div class="duel-pair" id="duel-pair"></div>
+        <div class="duel-footer">
+          <span id="duel-result" role="status">Pick a weapon to reveal the answer.</span>
+          <a id="duel-compare" href="/compare/">Compare both ↗</a>
+        </div>
       </section>
       <footer class="home-footer"><span>CREEPERMINION</span><span>Unofficial Phantom Forces creator resource</span></footer>
     </main>
