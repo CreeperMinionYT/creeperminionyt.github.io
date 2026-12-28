@@ -201,6 +201,16 @@
       "id": "ar36",
       "thumbnail": "/assets/thumbnails/videos/ar36.webp",
       "kind": "short"
+    },
+    {
+      "title": "Insane Automag III Build",
+      "url": "https://www.youtube.com/shorts/yydeKXlapq0",
+      "weapons": [
+        "automagiii"
+      ],
+      "id": "automag-iii",
+      "thumbnail": "/assets/thumbnails/videos/automag-iii.webp",
+      "kind": "short"
     }
   ]
 }

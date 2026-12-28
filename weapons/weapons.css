@@ -456,6 +456,10 @@ body.wp-page{
 .wp-abuild{border-top:1px solid #2c425b;background:#17273d;padding:9px 12px 4px}
 .wp-abuild .wp-theme{font-size:10px;padding:3px 8px 3px 7px}
 .wp-abuild-slots{margin:7px 0 0}
+.wp-abuild-video{background:linear-gradient(90deg,#2a1d45,#17273d 70%)}
+.wp-abuild-from{display:block;margin:2px 0 6px;color:#d9bcff;font-size:12px;font-weight:700;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wp-abuild-from small{color:#9ab0c7;font-size:10px;letter-spacing:.06em;margin-right:4px}
+.wp-abuild-from:hover{color:#fff}
 .wp-abuild-slots>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px}
 .wp-abuild-slots dt{color:#9ab0c7}
 .wp-abuild-slots dd{margin:0;font-weight:800;text-align:right}
