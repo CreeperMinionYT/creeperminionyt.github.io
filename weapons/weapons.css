@@ -433,11 +433,12 @@ body.wp-page{
 .wp-vsource em{font-style:normal;font-size:10px;font-weight:850;letter-spacing:.1em;color:#c69ff2}
 .wp-profile-vsource{margin-top:14px}
 /* A video build on a gun page: loadout on the left half, the video it's from on the right. */
-.wp-profile-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
-.wp-profile-split .wp-build-slots{margin:0}
-.wp-profile-split .wp-profile-vsource{margin:0;display:flex}
-.wp-profile-split .wp-vsource{max-width:none;width:100%}
-@media(max-width:760px){.wp-profile-split{grid-template-columns:1fr}}
+.wp-profile-split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid #425a75;border-radius:9px;overflow:hidden;background:#17273d}
+.wp-profile-split .wp-build-slots{margin:0;border:0;border-radius:0;background:none}
+.wp-profile-split .wp-profile-vsource{margin:0;display:flex;border-left:1px solid #2d405a}
+.wp-profile-split .wp-vsource{max-width:none;width:100%;border:0;border-radius:0;background:linear-gradient(110deg,#1c2b44,#17273d)}
+.wp-profile-split .wp-vsource:hover{background:linear-gradient(110deg,#243656,#17273d)}
+@media(max-width:760px){.wp-profile-split{grid-template-columns:1fr}.wp-profile-split .wp-profile-vsource{border-left:0;border-top:1px solid #2d405a}}
 
 /* Alternate builds */
 .wp-alt{margin-top:46px;scroll-margin-top:18px}
