@@ -37,6 +37,7 @@
     const a = document.createElement('a');
     a.className = 'cm-vcard' + (v.type === 'short' ? ' cm-vcard-short' : '');
     a.href = link(v);
+    a.dataset.vid = v.id;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     const img = document.createElement('img');
@@ -94,18 +95,19 @@
   async function gunPage(section) {
     const keys = new Set(String(section.dataset.match || '').split(/\s+/).filter(Boolean));
     const name = section.dataset.name || 'this gun';
-    const known = new Set([...document.querySelectorAll('.wp-video[href]')].map(a => (a.href.match(/[?&]v=([A-Za-z0-9_-]{11})|youtu\.be\/([A-Za-z0-9_-]{11})/) || []).slice(1).find(Boolean)));
+    const grid = section.querySelector('.cm-vgrid');
+    // Videos the page already shows as cards (from the sheet) are not added twice.
+    const known = new Set([...grid.querySelectorAll('[data-vid]')].map(a => a.dataset.vid).filter(Boolean));
     const data = await load();
     const matches = allVideos(data).filter(v => !known.has(v.id) && [...titleKeys(v.title)].some(k => keys.has(k))).slice(0, 4);
-    const grid = section.querySelector('.cm-vgrid');
-    if (matches.length) {
+    if (matches.length || known.size) {
       matches.forEach(v => grid.append(card(v)));
       section.querySelector('h2').textContent = name + ' on the channel';
     } else {
       grid.remove();
       section.querySelector('h2').textContent = 'More ' + name + ' videos are coming';
     }
-    section.append(subscribeCard(matches.length ? 'New builds, tier lists and reviews every week' : 'Subscribe so you see the next ' + name + ' build first'));
+    section.append(subscribeCard(matches.length || known.size ? 'New builds, tier lists and reviews every week' : 'Subscribe so you see the next ' + name + ' build first'));
     section.hidden = false;
   }
 

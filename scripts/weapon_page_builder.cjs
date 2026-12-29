@@ -362,12 +362,13 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  const art=img?'<img src="'+e(img)+'" alt="'+e(w.weapon)+' weapon image" loading="eager">':'<span class="wp-image-missing" aria-hidden="true">◇</span>';
  const curatedEntry=(curated||[]).find(v=>slug(v.id||v.name)===w.id);
  const videos=[...featured,...(curatedEntry?.videos||[])].filter((v,i,list)=>v.title&&safeVideo(v.url)&&list.findIndex(x=>x.url===v.url)===i);
- const videosHTML=videos.length?
- '<section class="wp-section" aria-labelledby="wp-videos"><p class="wp-kicker">CREEPERMINION VIDEOS</p>'+
- '<h2 id="wp-videos">See '+e(w.weapon)+' in action</h2><div class="wp-video-grid">'+
- videos.map(v=>'<a class="wp-video" href="'+e(safeVideo(v.url))+'" target="_blank" rel="noopener noreferrer">'+
- '<span aria-hidden="true">▶</span><strong>'+e(v.title)+'</strong><span>WATCH ↗</span></a>').join('')+
- '</div></section>':'';
+ // One videos section: the videos tied to this gun as thumbnail cards; channel-videos.js adds
+ // any other channel uploads whose titles name the gun, skipping the ones already shown.
+ const ytId=u=>(String(u).match(/(?:[?&]v=|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/)||[])[1]||'';
+ const vcard=v=>{const id=ytId(v.url),short=/\/shorts\//.test(v.url);
+  return '<a class="cm-vcard'+(short?' cm-vcard-short':'')+'" data-vid="'+e(id)+'" href="'+e(safeVideo(v.url))+'" target="_blank" rel="noopener noreferrer">'+
+  '<span class="cm-vcard-art">'+(id?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+e(id)+'/hqdefault.jpg" onerror="this.remove()">':'')+'<span class="cm-vcard-play" aria-hidden="true">▶</span></span>'+
+  '<span class="cm-vcard-text"><small>'+(short?'SHORT':'VIDEO')+'</small><strong>'+e(v.title)+'</strong><em>WATCH ON YOUTUBE ↗</em></span></a>';};
  const peers=similarWeapons(w,all);
  const related=peers.length?'<section class="wp-section" aria-labelledby="wp-related">'+
  '<div class="wp-section-row"><div><p class="wp-kicker">WEAPON LIBRARY</p><h2 id="wp-related">Similar Weapons</h2></div>'+
@@ -392,11 +393,11 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  classRanks(w,all);
  // Filled in the browser from the channel feed: videos naming this gun, then a subscribe prompt.
  const matchIds=[w.id,...String(w.previous_in_game_names||'').split(/[;,]/).map(nameId)].filter(Boolean);
- const channelHTML='<section class="wp-section" id="wp-channel" hidden data-name="'+e(w.weapon)+'" data-match="'+e([...new Set(matchIds)].join(' '))+'">'+
+ const channelHTML='<section class="wp-section" id="wp-channel"'+(videos.length?'':' hidden')+' data-name="'+e(w.weapon)+'" data-match="'+e([...new Set(matchIds)].join(' '))+'">'+
   '<div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION VIDEOS</p><h2>'+e(w.weapon)+' on the channel</h2></div><a href="/videos/">ALL VIDEOS ↗</a></div>'+
-  '<div class="cm-vgrid"></div></section>';
+  '<div class="cm-vgrid">'+videos.map(vcard).join('')+'</div></section>';
  // Who the gun is first (overview, then its details), then how it performs, then how to build it.
- const content=hero+overviewSection(w)+details(w,originHTML)+stats(w)+shotsToKill(w)+buildHTML+altHTML+videosHTML+channelHTML+
+ const content=hero+overviewSection(w)+details(w,originHTML)+stats(w)+shotsToKill(w)+buildHTML+altHTML+channelHTML+
  related+
  '<aside class="wp-cta"><div><p>WHAT SHOULD YOU USE NEXT?</p><strong>Compare guns or let the wheel pick your loadout</strong></div>'+
  '<div class="wp-cta-actions"><a href="/compare/?left='+encodeURIComponent(w.id)+'">COMPARE WEAPONS</a><a href="/wheel/">PICK MY WEAPON ↗</a></div></aside>'+

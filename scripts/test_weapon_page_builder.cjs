@@ -53,7 +53,15 @@ assert.ok(!standings.includes('Fire rate'));
 const guide=(url,weapons=['example'])=>({videos:[{title:'Guide <video>',url,weapons}]});
 const profileWith=source=>generateSite({weapons:[w]},{weapons:[]},source)['weapons/example/index.html'];
 assert.ok(profileWith(guide('https://youtu.be/abcdefghijk')).includes('Guide &lt;video&gt;'));
-for(const url of ['','https://example.com/watch'])assert.ok(!profileWith(guide(url)).includes('id="wp-videos"'));
+for(const url of ['','https://example.com/watch'])assert.ok(!profileWith(guide(url)).includes('data-vid='));
+// A gun's videos show once, as cards in the one channel section.
+{
+ const page=profileWith(guide('https://www.youtube.com/shorts/abcdefghijk'));
+ assert.ok(!page.includes('id="wp-videos"')&&!page.includes('in action'),'No separate videos list');
+ assert.equal((page.match(/data-vid="abcdefghijk"/g)||[]).length,1,'The Short shows once');
+ assert.match(page,/<section class="wp-section" id="wp-channel" data-name/,'Channel section shows without waiting for the feed');
+ assert.ok(page.includes('cm-vcard cm-vcard-short'),'Shorts use the Short card');
+}
 assert.throws(()=>profileWith(guide('https://youtu.be/abcdefghijk',['typo'])),/Unknown weapon ID typo/);
 
 const build={weapon:'example',slots:{optics:'Dot',barrel:'Default',underbarrel:'Grip',other:'Laser',ammo:'Default'},stats:{damage:'34 → 20',headshot:'1.40x',torso:'1.10x',magazine:30,fire_rate:750},range_note:'Note'};
