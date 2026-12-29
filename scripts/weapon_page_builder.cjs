@@ -4,7 +4,7 @@
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
 // Bump when weapons/*.js or weapons/*.css change, so browsers holding an old copy fetch the new one.
-const ASSET_V='20261229';
+const ASSET_V='20261229c';
 // Shots to kill a full-health (100 HP) player at the listed max and min damage.
 // Only plain numbers are used, so pellet shotguns and unknown multipliers stay out.
 const HP=100;
@@ -381,10 +381,15 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  '</div></section>':'';
  // Every build from the videos for this gun, each with the video it came from. A single build object still works.
  const own=(Array.isArray(build)?build:build?[{...build,source:video}]:[]).filter(Boolean);
- const buildHTML=own.length?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT'+(own.length>1?'S':'')+'</p><h2 id="wp-build">'+e(w.weapon)+' build'+(own.length>1?'s':'')+' from the videos</h2></div><a href="'+e((videoPage(own[0].source)||'/builds/')+'#'+(own[0].anchor||w.id))+'">'+(videoPage(own[0].source)?'MORE FROM THIS VIDEO ↗':'ALL BUILDS ↗')+'</a></div>'+
-  own.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+(b.source?'<div class="wp-profile-split">'+buildSlots(b,w)+'<div class="wp-profile-vsource">'+videoCard(b.source)+'</div></div>':buildSlots(b,w))+'</div>').join('')+'</section>':'';
- const altHTML=altBuilds&&altBuilds.length?'<section class="wp-section" aria-labelledby="wp-abuilds"><div class="wp-section-row"><div><p class="wp-kicker">MORE LOADOUTS</p><h2 id="wp-abuilds">'+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL BUILDS ↗</a></div>'+
-  '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,w.slot==='Secondary'?SECONDARY_SLOTS:BUILD_SLOTS)).join('')+'</div></section>':'';
+ // One builds section: the video builds first, each beside the video it came from, then the rest.
+ const videoBuilds=own.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+(b.source?'<div class="wp-profile-split">'+buildSlots(b,w)+'<div class="wp-profile-vsource">'+videoCard(b.source)+'</div></div>':buildSlots(b,w))+'</div>').join('');
+ // The other builds look the same, two to a row, so the section reads as one list.
+ const otherBuilds=altBuilds&&altBuilds.length?'<div class="wp-profile-others" id="wp-abuilds">'+altBuilds.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+
+  altSlots(b.slots,w.slot==='Secondary'?SECONDARY_SLOTS:BUILD_SLOTS).replace('class="wp-abuild-slots"','class="wp-build-slots"')+'</div>').join('')+'</div>':'';
+ const buildCount=own.length+(altBuilds?.length||0);
+ const buildHTML=buildCount?'<section class="wp-section wp-builds-all" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">LOADOUTS</p><h2 id="wp-build">'+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL BUILDS ↗</a></div>'+
+  videoBuilds+otherBuilds+'</section>':'';
+ const altHTML='';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
  '<p class="wp-class">'+e(classText.toUpperCase())+'</p><h1 style="--wp-name-len:'+Math.max(6,...String(w.weapon).split(/\s+/).map(x=>x.length))+'">'+e(w.weapon)+'</h1>'+
  '<div class="wp-badges">'+(badge(w)?'<a class="wp-tier-link" aria-label="Find '+e(w.weapon)+' on the tier list" href="/tier-lists/?weapon='+w.id+'">'+badge(w)+'</a>':'')+'<span class="wp-rank">UNLOCK RANK '+e(txt(w.unlock_rank))+'</span></div>'+
