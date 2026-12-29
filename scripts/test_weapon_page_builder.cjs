@@ -67,7 +67,12 @@ assert.throws(()=>profileWith(guide('https://youtu.be/abcdefghijk',['typo'])),/U
 const build={weapon:'example',slots:{optics:'Dot',barrel:'Default',underbarrel:'Grip',other:'Laser',ammo:'Default'},stats:{damage:'34 → 20',headshot:'1.40x',torso:'1.10x',magazine:30,fire_rate:750},range_note:'Note'};
 const withBuild=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},null,{builds:[build]});
 assert.ok(withBuild['builds/index.html'].includes('<dd>Dot</dd>')&&!withBuild['builds/index.html'].includes('wp-build-stats'),'Build cards list slots only');
-assert.ok(withBuild['weapons/example/index.html'].includes('/builds/#example'));
+{
+ // A gun's video builds and its other builds share one section.
+ const page=generateSite({weapons:[{...w,max_damage:30,min_damage:24}]},{weapons:[]},null,{builds:[build]},{schema_version:1,primaries:[{weapon:'example',builds:[{theme:'ttk',slots:{optics:'Holo'}}]}],secondaries:[]})['weapons/example/index.html'];
+ assert.equal((page.match(/aria-labelledby="wp-build"/g)||[]).length,1,'One builds section');
+ assert.ok(page.includes('<dd>Dot</dd>')&&page.includes('Holo')&&!page.includes('from the videos'),'Video and other builds together');
+}
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,weapon:'typo'}]}),/Unknown weapon ID typo/);
 assert.throws(()=>generateSite({weapons:[w]},{weapons:[]},null,{builds:[{...build,slots:{}}]}),/missing optics/);
 
@@ -126,7 +131,7 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  assert.ok(page.indexOf('Example Build')<page.indexOf('Long &lt;video&gt;'),'Video tiles follow the Videos tab order');
  assert.ok(page.includes('https://i.ytimg.com/vi/AbCdEfGhIj0/hqdefault.jpg')&&page.includes('wp-vtile-short')&&sp.includes('CREEPERMINION SHORT · 1 BUILD')&&sp.includes('More video builds')&&sp.includes('href="/builds/long/"'),'Video tiles and their pages');
  assert.ok(!page.includes('undefined'),'No missing values on the page');
- assert.ok(prof.includes('href="/builds/long/#example"')&&prof.includes('Example builds from the videos')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
+ assert.ok(prof.includes('Example builds</h2>')&&prof.includes('Hollow Point')&&(prof.match(/wp-profile-build"/g)||[]).length===2,'Profile lists every video build');
 }
 
 // A secondary's video build lists no underbarrel.
