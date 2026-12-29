@@ -4,7 +4,7 @@
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
 // Bump when weapons/*.js or weapons/*.css change, so browsers holding an old copy fetch the new one.
-const ASSET_V='20261229c';
+const ASSET_V='20261229d';
 // Shots to kill a full-health (100 HP) player at the listed max and min damage.
 // Only plain numbers are used, so pellet shotguns and unknown multipliers stay out.
 const HP=100;
