@@ -14,8 +14,10 @@ const videos=read('content/weapon-videos.json');
 const pages=generateSite(data,curated,videos,read('content/builds.json'),read('content/alternate-builds.json'));
 const prevPath=path.join(ROOT,'weapons','manifest.json');
 let oldIds=[];
-try{oldIds=JSON.parse(fs.readFileSync(prevPath,'utf8')).weapon_ids||[];}catch{}
-const current=new Set(JSON.parse(pages['weapons/manifest.json']).weapon_ids);
+try{const m=JSON.parse(fs.readFileSync(prevPath,'utf8'));oldIds=[...(m.weapon_ids||[]),...(m.redirect_ids||[])];}catch{}
+const manifest=JSON.parse(pages['weapons/manifest.json']);
+// Profiles and the forwarding pages for old names both stay.
+const current=new Set([...manifest.weapon_ids,...(manifest.redirect_ids||[])]);
 let drift=0;
 for(const [rel,body] of Object.entries(pages)){
  const target=path.join(ROOT,rel);
@@ -52,5 +54,5 @@ for(const slug of oldPages){
    if(!check){fs.unlinkSync(target);try{fs.rmdirSync(path.dirname(target));}catch{}}
  }
 }
-console.log((check?'Checked':'Generated')+' '+current.size+' weapon profiles. Files needing updates: '+drift);
+console.log((check?'Checked':'Generated')+' '+manifest.weapon_ids.length+' weapon profiles. Files needing updates: '+drift);
 if(check&&drift)process.exitCode=1;

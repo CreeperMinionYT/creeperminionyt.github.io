@@ -163,3 +163,11 @@ assert.ok(chSite['sitemap.xml'].includes('/videos/'));
  for(const f of ['builds/index.html','builds/share-video/index.html','weapons/'+w.id+'/index.html'])assert.ok(site[f].includes('/weapons/share-card.js'),'Share script missing on '+f);
  assert.ok(!site['weapons/index.html'].includes('/weapons/share-card.js'),'Share script loaded without builds');
 }
+
+// A renamed gun's old link forwards to its page, unless another gun uses that ID.
+{
+ const site=generateSite({weapons:[w,{...w,id:'svu',weapon:'SVU',previous_in_game_names:'DRAGUNOV SVU; EXAMPLE'}]},{weapons:[]});
+ assert.match(site['weapons/dragunovsvu/index.html'],/url=\/weapons\/svu\//,'Old name forwards');
+ assert.ok(!site['weapons/example/index.html'].includes('http-equiv="refresh"'),'No forward over a page');
+ assert.ok(JSON.parse(site['weapons/manifest.json']).redirect_ids.includes('dragunovsvu'));
+}
