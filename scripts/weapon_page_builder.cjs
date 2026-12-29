@@ -3,6 +3,8 @@
    Run using scripts/generate_weapon_pages.cjs or the site sync workflow. */
 'use strict';
 const {details,stats}=require('./weapon_profile_panels.cjs');
+// Bump when weapons/*.js or weapons/*.css change, so browsers holding an old copy fetch the new one.
+const ASSET_V='20261229';
 // Shots to kill a full-health (100 HP) player at the listed max and min damage.
 // Only plain numbers are used, so pellet shotguns and unknown multipliers stay out.
 const HP=100;
@@ -62,12 +64,12 @@ const wrap=(title,desc,path,img,heading,inside,directory=false)=>{
  '<meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(url)+'">\n'+image+
  '<meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">\n'+
  '<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</script>\n'+
- '<link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/weapons/weapons.css">\n'+
- (directory?'':'<link rel="stylesheet" href="/weapons/profile-panels.css">\n')+
+ '<link rel="stylesheet" href="/sidebar.css"><link rel="stylesheet" href="/weapons/weapons.css?v='+ASSET_V+'">\n'+
+ (directory?'':'<link rel="stylesheet" href="/weapons/profile-panels.css?v='+ASSET_V+'">\n')+
  '<script src="/sidebar.js" defer></script>\n'+
- '<script src="/weapons/library.js" defer></script>\n'+
- '<script src="/weapons/channel-videos.js" defer></script>\n'+
- (/class="wp-(?:build|abuild|profile-build)[" ]/.test(inside)?'<script src="/weapons/share-card.js" defer></script>\n':'')+
+ '<script src="/weapons/library.js?v='+ASSET_V+'" defer></script>\n'+
+ '<script src="/weapons/channel-videos.js?v='+ASSET_V+'" defer></script>\n'+
+ (/class="wp-(?:build|abuild|profile-build)[" ]/.test(inside)?'<script src="/weapons/share-card.js?v='+ASSET_V+'" defer></script>\n':'')+
  '</head><body class="wp-page"><div class="wp-shell">'+
  '<header class="wp-top"><a class="wp-brand" href="/">CREEPER<span>MINION</span></a><a class="wp-toplink" href="/statistics/">WEAPON STATISTICS ↗</a></header>\n'+
  '<nav class="wp-crumb" aria-label="Breadcrumb">'+
@@ -380,7 +382,7 @@ function makeProfile(w,all,curated,featured=[],build=null,altBuilds=null,video=n
  // Every build from the videos for this gun, each with the video it came from. A single build object still works.
  const own=(Array.isArray(build)?build:build?[{...build,source:video}]:[]).filter(Boolean);
  const buildHTML=own.length?'<section class="wp-section" aria-labelledby="wp-build"><div class="wp-section-row"><div><p class="wp-kicker">CREEPERMINION LOADOUT'+(own.length>1?'S':'')+'</p><h2 id="wp-build">'+e(w.weapon)+' build'+(own.length>1?'s':'')+' from the videos</h2></div><a href="'+e((videoPage(own[0].source)||'/builds/')+'#'+(own[0].anchor||w.id))+'">'+(videoPage(own[0].source)?'MORE FROM THIS VIDEO ↗':'ALL BUILDS ↗')+'</a></div>'+
-  own.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+buildSlots(b,w)+(b.source?'<div class="wp-profile-vsource">'+videoCard(b.source)+'</div>':'')+'</div>').join('')+'</section>':'';
+  own.map(b=>'<div class="wp-profile-build">'+(themesOf(b).length?'<p class="wp-build-theme">'+themePills(b)+'</p>':'')+(b.source?'<div class="wp-profile-split">'+buildSlots(b,w)+'<div class="wp-profile-vsource">'+videoCard(b.source)+'</div></div>':buildSlots(b,w))+'</div>').join('')+'</section>':'';
  const altHTML=altBuilds&&altBuilds.length?'<section class="wp-section" aria-labelledby="wp-abuilds"><div class="wp-section-row"><div><p class="wp-kicker">MORE LOADOUTS</p><h2 id="wp-abuilds">'+e(w.weapon)+' builds</h2></div><a href="/builds/#alternate">ALL BUILDS ↗</a></div>'+
   '<div class="wp-agun-builds">'+altBuilds.map(b=>altBuild(b,w.slot==='Secondary'?SECONDARY_SLOTS:BUILD_SLOTS)).join('')+'</div></section>':'';
  const hero='<section class="wp-hero"><div class="wp-hero-copy"><p class="wp-kicker"><span class="wp-dot"></span> PHANTOM FORCES / WEAPON PROFILE</p>'+
