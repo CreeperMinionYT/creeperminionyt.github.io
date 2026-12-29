@@ -3,7 +3,7 @@ import csv
 import io
 import unittest
 
-from update_weapon_stats import apply_supplement, FIELDS, SUPPLEMENTAL_FIELDS, read_csv, supplemental_columns
+from update_weapon_stats import slug, apply_supplement, FIELDS, SUPPLEMENTAL_FIELDS, read_csv, supplemental_columns
 
 BASE = [h for h, _, _, _ in FIELDS]
 EXTRA = [h for h, _, _ in SUPPLEMENTAL_FIELDS]
@@ -16,6 +16,9 @@ def sheet(headers, records):
     return buf.getvalue()
 
 class ImportTests(unittest.TestCase):
+    def test_ids_drop_accents(self):
+        self.assertEqual(slug('MJÖLNIR ASR'), 'mjolnirasr')
+
     def test_expanded_reordered_headers_and_types(self):
         headers = list(reversed(BASE + EXTRA + ['Weapon ID']))
         row = {'Weapon': 'Example Gun', 'Weapon ID': 'stable-id', 'Rating': 'a',

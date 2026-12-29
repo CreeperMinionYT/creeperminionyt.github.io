@@ -11,7 +11,7 @@ expanded master sheet are imported without adding new visible Statistics columns
 Never overwrite data with inferred Phantom Forces values.
 """
 from __future__ import annotations
-import argparse, csv, io, json, re
+import argparse, csv, io, json, re, unicodedata
 from pathlib import Path
 from urllib.request import urlopen, Request
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +87,8 @@ def supplemental_columns():
             for header, key, kind in SUPPLEMENTAL_FIELDS]
 
 def slug(name):
+    """Weapon ID: letters and digits only, accents dropped (MJÖLNIR ASR -> mjolnirasr)."""
+    name = unicodedata.normalize('NFD', str(name)).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '', name.lower())
 
 def local_thumbnail(weapon_id):
