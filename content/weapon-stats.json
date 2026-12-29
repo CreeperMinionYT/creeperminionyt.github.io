@@ -2903,7 +2903,7 @@
     },
     {
       "id": "mk18cqbr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mk18cqbr.webp",
       "weapon": "MK18 CQBR",
       "rating": null,
       "unlock_rank": 162,
@@ -3430,7 +3430,7 @@
     },
     {
       "id": "ssg410",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/ssg410.webp",
       "weapon": "SSG-410",
       "rating": null,
       "unlock_rank": 93,
@@ -6933,7 +6933,7 @@
     },
     {
       "id": "mjolnirasr",
-      "thumbnail": null,
+      "thumbnail": "/assets/thumbnails/wiki/mjolnirasr.webp",
       "weapon": "MJÖLNIR ASR",
       "rating": null,
       "unlock_rank": 240,
