@@ -511,7 +511,17 @@ function generateSite(db,curated,videoSource,buildSource,altSource=null){
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   CORE.concat(vpages.map(x=>'/builds/'+x+'/'),all.map(href)).map(p=>'  <url><loc>'+SITE+p+'</loc></url>').join('\n')+
   '\n</urlset>\n';
- files['weapons/manifest.json']=JSON.stringify({schema_version:1,weapon_ids:all.map(w=>w.id)},null,2)+'\n';
+ // A renamed gun keeps its old link: /weapons/<old name>/ forwards to the current page.
+ const taken=new Set(all.map(w=>w.id)),moved=[];
+ for(const w of all)for(const old of String(w.previous_in_game_names||'').split(/[;,]/).map(nameId)){
+  if(!/^[a-z0-9]+$/.test(old)||taken.has(old))continue;
+  taken.add(old);moved.push(old);
+  const to=href(w);
+  files['weapons/'+old+'/index.html']='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>'+e(w.weapon)+' | CreeperMinion</title>'+
+   '<meta name="robots" content="noindex"><link rel="canonical" href="'+SITE+to+'"><meta http-equiv="refresh" content="0; url='+to+'"></head>'+
+   '<body><p>'+e(w.weapon)+' has a new name. <a href="'+to+'">Go to the '+e(w.weapon)+' page</a>.</p></body></html>\n';
+ }
+ files['weapons/manifest.json']=JSON.stringify({schema_version:1,weapon_ids:all.map(w=>w.id),redirect_ids:moved},null,2)+'\n';
  return files;
 }
 module.exports={generateSite,makeProfile,makeLibrary,similarWeapons};
